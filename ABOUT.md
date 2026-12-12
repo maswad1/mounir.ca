@@ -16,3 +16,49 @@ Use the Portfolio Master and authorized 06 Work and Career materials to build a 
 
 ## Site structure
 About Me; Professional Journey; Leadership and dedicated Seven Habits; Technology/Projects; Cycling/Fitness; Meditation/Personal Growth; Community; Contact. Homepage templates #2 and #4 share destination pages.
+
+## Interview record and design decisions — 2026-12-12
+
+These notes capture the substantive questions asked in the site-planning interview and the owner's answers, paraphrased rather than presented as verbatim quotations. Preserve distinctions between confirmed answers, proposed features and open questions.
+
+### Purpose and site design
+- Site: personal portfolio for Mounir Aswad, covering career, leadership, technology, cycling, meditation and community.
+- Selected homepage mockup #2, Elegant Hero — Light, as default. Mockup #4, Full Background — Overlay, is the alternative. Template switching should affect only the homepage presentation, never the underlying pages or content. Future themes should be straightforward to add.
+- Pages: About Me; Professional Journey; Leadership (including a dedicated Seven Habits deep dive); Technology and Projects; Cycling/Fitness; Meditation/Personal Growth; Community; Contact.
+- Responsive desktop/tablet/mobile experience with restrained smooth animations. Codex should implement and test independently, recording progress in GitHub.
+- Professional source: Portfolio Master and authorized 06 Work and Career material. Career sequence begins with Schlumberger oilfield engineering, followed by software development, telecommunications, project management and people leadership. Dates, achievements and corporate details require verification; do not invent or publish confidential information.
+
+### Cycling interview
+**Question explored:** What does cycling mean to you beyond physical exercise, and what kind of riding feels most meaningful?
+**Owner's answer:** Cycling is freedom, escape from daily routines and complete attention to the present road. Prefers wide open roads rather than trails, riding fast with sky and road ahead. Has cycled from Mississauga to Niagara Falls multiple times, approximately annually, safely. Friendship, endurance and presence are important.
+**Story direction:** “The Road to Freedom.” Avoid treating cycling merely as a fitness metric.
+**Images discussed:** Dramatic bicycle/sky image 20210910_181235 for hero; 20220911_122814 lakeside portrait; 20220703_131514 open road; 042 (2).JPG Niagara Falls; 059 (2).JPG landscape; UNADJUSTEDNONRAW_thumb_38dd.jpg friends. Recheck source files and image rights in Drive before publication.
+
+### Meditation interview
+**Questions explored:** What tradition influenced your meditation, how do you practice, what happens when you lose count, how long do you recommend, and what has it changed for you?
+**Owner's answer:** Decades of personal exploration, particularly Buddhist meditation and Zen practice. Favors lived experience over abstract theory. Focus on the breath, quieting and observing the mind.
+**Personal breath-counting method:** Nested sets: 1-1, 1-2 ... 1-10; 2-1 ... 2-10; continue. If attention wanders and the count is lost, do not automatically restart. Notice where attention drifted, estimate the likely count and resume. The wandering itself provides insight into attention. Do not turn this into a rigid universal rule.
+**Duration:** Owner's personal recommendation is at least about 20 minutes daily, with longer sessions up to around an hour during substantial stress. Do not represent this as an established scientific threshold.
+**Desired impact:** Self-awareness, inner peace, emotional steadiness, less reactivity and more conscious engagement with life. Meditation is not an escape from living.
+**Story direction:** “The Journey Within.” An interactive breath-counting feature was suggested, not yet approved.
+**Images discussed:** Sunset hero, meditating alone, and meditating with dog Chanel in Drive meditation photos.
+
+### Leadership interview
+**Questions explored:** What foundations matter most in leadership, and which leadership framework shaped you?
+**Owner's answer:** Ethics, integrity and character come before techniques. Stephen R. Covey's *The 7 Habits of Highly Effective People* is especially influential; owner has taken courses multiple times and taught/shared the habits with others.
+**Requested site feature:** A dedicated substantial Seven Habits section explaining each habit with practical personal and professional applications:
+1. Be Proactive
+2. Begin with the End in Mind
+3. Put First Things First
+4. Think Win-Win
+5. Seek First to Understand, Then to Be Understood
+6. Synergize
+7. Sharpen the Saw
+
+**Next unanswered interview question:** What ethical principles are non-negotiable for you as a leader? Gather personal examples and interpretations before drafting definitive first-person copy.
+
+### Content and publication safeguards
+- Draft narratives are not automatically approved public copy.
+- Verify personal biography and professional claims against the Portfolio Master and owner.
+- Do not expose private Google Drive contents, contact details or confidential employer information.
+- Record further interview questions and answers in this ABOUT.md so future Codex sessions can resume without repeating questions.
