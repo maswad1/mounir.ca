@@ -137,3 +137,24 @@ The lesson extends far beyond family. It applies to careers, relationships, lear
 In the end, I want to look back knowing that I did not simply drift through life. I understood my priorities, made conscious decisions and lived in the direction of what I believed mattered most. **That, for me, is what it means to begin with the end in mind.**
 
 **Owner-approved editorial direction — 2026-12-13:** Present this as Mounir's personal interpretation of Covey's Habit 2, *Begin with the End in Mind*. Structure the article as (1) explain the principle of defining a destination and one's own priorities, (2) use the family/work situation as one practical illustration of competing priorities and deliberate tradeoffs, and (3) return to the broader message that a purposeful life does not require equal attention to everything. This supersedes the earlier family-centered framing. The direction is approved for inclusion in ABOUT.md; the exact draft wording still requires review before public publication.
+
+
+### Professional milestone — vision-led application performance redesign (interview, 2026-12-13)
+
+**Owner's recollection (draft, confirm details before publishing):** More than 25 years ago, while working as a programmer for an AT&T-associated operation in Barrie, Ontario (which the owner relates to his later Zayo career; verify exact corporate succession before describing AT&T as having simply become Zayo), he was brought in to address slow business applications. The application used Microsoft Access and repeatedly fetched/processed tables on each user's local machine, an inefficient approach. He proposed a conceptual “black box” that would perform the costly refresh once in a fast, server-adjacent environment and hand users a ready-to-use refreshed application. At first his manager dismissed the idea and challenged him to implement it himself. Following a move of operations from Barrie to Toronto and a change in manager, he had the opportunity to implement the approach: refresh the file in a location with fast server access, then distribute the prepared application to users. The owner recalls that launch time dropped from approximately **45 minutes to 45 seconds**, a roughly **60-fold improvement**. He is unsure of the precise server location/network topology during the move; do not assert it. The numbers and timeline are owner-reported and not independently measured or verified.
+
+**Leadership significance:** The owner sees this as an early example of leadership through vision: recognizing that the current approach was fundamentally inefficient, imagining the desired end state before knowing the implementation, and eventually building a practical solution despite initial skepticism. It is also a technical innovation and professional achievement; present it in both Professional Journey and Leadership as appropriate, without duplicating the full story.
+
+**Proposed website narrative (for review):**
+
+#### From 45 Minutes to 45 Seconds: Seeing the Solution Before Knowing the How
+
+Early in my programming career, I encountered an application that took far too long to open. Built on Microsoft Access, it repeatedly pulled data to each user's computer. I could see that the approach was inefficient, even before I knew exactly how to fix it.
+
+I described my idea to my manager as a “black box”: imagine refreshing the application close to the server, where access was fast, and then delivering a prepared version to everyone who needed it. The concept was met with skepticism. But I held on to the vision.
+
+Later, when our operations moved from Barrie to Toronto, I had the opportunity to put the idea into practice. I arranged for the application to be refreshed where server access was fast and then distributed the ready-to-use file to users. According to my recollection, the time required to launch the application fell from around **45 minutes to just 45 seconds**.
+
+That experience reinforced a lesson I still value: **you do not always need to know every step of the solution before you can recognize a better destination.** Vision comes first; implementation follows.
+
+**Publication safeguards:** Verify corporate naming, chronology, any confidential systems or business specifics, and permission to share before publication. Do not claim verified measurements. The owner has authorized recording this story in ABOUT.md; the proposed wording is still draft.
