@@ -224,3 +224,14 @@ Outside work, AI has helped me build FreeSyrians.ca, including a registration fo
 I do not believe in limiting myself to a single AI tool. I explore different systems and use each where it works best. For me, this is the promise of AI in practice: **it helps people learn what they do not yet know and turn ideas into useful results much faster.**
 
 **Editorial safeguards:** Keep corporate reporting examples high-level and do not publish sensitive internal material. Verify AI product name and site/publication status. User authorized inclusion of detailed examples in ABOUT.md; website copy remains draft.
+
+
+### Community service — Mississauga environmental volunteering (interview, 2026-12-13)
+
+Mounir recalls joining local environmental volunteering soon after arriving in Canada. His group planted more than 1,000 trees during one project and collected over 30 bags of garbage in a river cleanup. These were collective accomplishments, not individual totals. He also remembers a plaque recognizing his volunteer work.
+
+**Public research lead:** His LinkedIn profile lists a 2006 honour from the Board of Directors of the Volunteer Centre of Peel: a plaque in the Region of Peel Hall of Fame foyer for volunteer work with EcoSource. It also lists recognition in 2008 from Mississauga Centre and Ontario Minister of Transportation Harinder S. Takhar for volunteering. He reports organizing a community organic garden in Mississauga (2003–2007), with a garden established in 2006. These are self-reported LinkedIn entries, not independent confirmation of the plaque's current physical location. Source: https://ca.linkedin.com/in/mouniraswad . Research follow-up: seek independent records or photograph of the 2006 plaque and confirm current location.
+
+**Draft website wording:** “When I first came to Canada, I wanted to contribute to the community around me. I volunteered on environmental projects in Mississauga. Working together, our group planted over a thousand trees in one project and collected more than thirty bags of litter while cleaning a waterway in another. I was later honoured for my volunteer work, an experience that reminded me how much people can accomplish together.”
+
+Owner authorized inclusion in ABOUT.md; publication wording remains draft.
