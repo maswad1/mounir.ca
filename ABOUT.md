@@ -94,3 +94,16 @@ The owner recalled two distinct lessons from a professional seminar. The speaker
 **Spiritual dimension, approved for inclusion across the site:** The owner sees intention and attitude as moral principles beyond work. In his spiritual understanding, knowingly choosing a harmful act differs from making a mistake through lack of awareness; a person may need guidance, training and the opportunity to improve. He connects this distinction with divine or higher-power judgment and forgiveness. Present this as his personal belief and weave it naturally through appropriate sections of the website, without claiming to know how God judges any particular person. Keep the professional narrative inclusive and grounded in lived examples.
 
 **Interview direction:** Continue one question at a time, avoiding unnecessary repetition. These are draft notes for the owner's review before public publication.
+
+
+### Character, consistency and the Seven Habits — interview continuation, 2026-12-13
+
+**Personal test of consistency:** The owner says that family life, particularly raising an energetic son, was one of the strongest tests of his patience and consistency. He recognizes that he has not always been as consistent as he aspires to be. For public website copy, describe the challenge as **impatience**, not anger, and avoid identifying or characterizing his son in a way that compromises family privacy. This is a reflection on the owner's growth, not a criticism of his son.
+
+**Returning to principles:** Courses and deliberate learning help the owner reconnect with what he regards as fundamental truths and renew his practice. Stephen R. Covey's *The 7 Habits of Highly Effective People* has played a particularly important role throughout his life.
+
+**Character before technique:** In the owner's interpretation of Covey, the habits rest on enduring, broadly shared principles—such as truth, courage and peace—and those principles require strong character rather than a superficial personality or outward appearance. Without inner discipline and the ability to regulate one's reactions, applying the seven habits risks becoming mechanical or artificial. Present this as the owner's personal understanding of Covey, not a verbatim quotation or an unverified universal claim.
+
+**Approved public phrasing:** “The greatest test of my principles has often been at home, where patience and consistency matter most. Stephen Covey's Seven Habits has repeatedly helped me return to the foundation: character first, principles next, and habits as their expression.” This is proposed website copy requiring final owner approval.
+
+**Editorial requirement:** Use *impatience*, never *anger*, when describing this personal family challenge in public-facing site copy. Keep the full interview context private to the extent possible; do not add sensitive family specifics to public pages.
