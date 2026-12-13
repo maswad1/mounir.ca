@@ -242,3 +242,18 @@ Owner authorized inclusion in ABOUT.md; publication wording remains draft.
 **Revised draft website summary:** “When I first arrived in Canada, I became involved with EcoSource and local environmental volunteering in Mississauga. Alongside other volunteers, I helped plant more than a thousand trees and clean a local waterway, collecting over thirty bags of litter. I was deeply honoured when my contributions were recognized publicly, including a plaque bearing my name and an invitation to a recognition event where I received a standing ovation. Those experiences showed me the value of giving back to the community and what people can achieve by working together.”
 
 **Research follow-up:** Seek photo or official listing of plaque in Region of Peel Hall of Fame foyer, and documentation of the ceremony; location remains unconfirmed. This story is owner-reported and approved for ABOUT.md as a draft.
+
+
+### Community involvement — advocacy and awareness for Syrians (interview, 2026-12-13)
+
+**Owner's account:** Over approximately fourteen years of the Syrian uprising and subsequent conflict, Mounir devoted substantial time to participating in protests, public marches and awareness-raising activities about the suffering of Syrian people under the Assad regime. He remains involved through Free Syrians and other awareness efforts, seeking to help the wider world understand what Syrians endured during the former regime's rule. This is an enduring personal commitment, not merely a past event. The owner authorizes inclusion in his community and values section, asks for professional writing, and does not require repeated approval of section placement. Describe his participation and perspective accurately; do not imply he organized every demonstration or claim specific humanitarian work not mentioned.
+
+**Proposed website copy (draft):**
+
+#### Standing with the Syrian Community
+
+For more than a decade, I have dedicated a significant part of my time to raising awareness of the suffering of the Syrian people. Throughout the years of the Syrian uprising and conflict, I took part in demonstrations, public marches and community initiatives that sought to bring attention to what Syrians experienced under the Assad regime.
+
+That commitment did not end with the fall of the regime. I continue to support efforts, including through Free Syrians, to share the stories of those years and help people understand what Syrian communities have endured. For me, community service includes standing alongside others, making their experiences visible and refusing to let their suffering be forgotten.
+
+**Editorial notes:** Preserve the approximately fourteen-year span, demonstrations and marches, awareness of Syrian suffering, former Assad regime, and ongoing involvement. Keep tone factual, respectful and centered on Mounir's first-person experience. Draft for review before website publication.
