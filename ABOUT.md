@@ -182,3 +182,22 @@ Around 1994, while I was at university, I built an electronic phone book using O
 Today, I see artificial intelligence through the same lens. Whether it is searching for information, preparing routine material or simplifying administrative processes, automation can remove friction from everyday life. The goal is not automation for its own sake. **The goal is to give people their time back and help them move faster toward their own vision.**
 
 **Editorial linkage:** Connect this theme to the 45-minute-to-45-second application story and the broader philosophy of *Begin with the End in Mind*: first identify the human outcome, then design the process or tool that makes it possible. The user authorized inclusion in ABOUT.md; publication copy remains draft.
+
+
+### AI outlook — historic productivity shift and the mindset to adapt (interview, 2026-12-13)
+
+**Detailed interview record — preserve nuance:** The owner considers AI one of the most important developments of our time and possibly one of the most consequential in human history. He compares its potential impact to the invention of the wheel, while explicitly acknowledging uncertainty about whether AI will actually prove more consequential. His conviction is that AI could lift human productivity to levels not previously seen. He believes people who embrace AI, actively learn its tools, and look for ways to apply them to their existing work will be better positioned to succeed; people who refuse to learn or adapt risk being left behind. He used an administrative assistant/secretary as a concrete example: even someone in a role whose routine tasks AI may automate can begin using AI to do that role better. Crucially, this is not merely about retaining a current job. Even if the role is eliminated, the habit of learning and adapting can help that person acquire a new skill, build a web application, or transition to a different career. His central argument is **mindset and willingness to adapt matter more than one's current job title**. These are his personal expectations, not established predictions; avoid treating displacement as certain or belittling administrative professionals.
+
+**Proposed public-facing copy (draft for owner review):**
+
+#### AI and the Mindset That Will Shape Our Future
+
+I believe artificial intelligence is one of the most significant changes happening in our lifetime. Sometimes I wonder whether its impact might eventually be compared with inventions as transformative as the wheel. I cannot know how history will judge it, but I believe its potential to increase human productivity is extraordinary.
+
+What interests me most is not simply what AI can do. It is how people respond to it. Those who stay curious, learn new skills and find ways to use AI in their work may open doors they never expected. Those who resist learning risk missing opportunities as the world changes around them.
+
+Consider someone working in an administrative role. AI might automate some of the tasks they perform today. But that person can also start using AI to work more effectively right now. And even if their position eventually changes or disappears, the mindset they have developed—experimenting, adapting and learning—can help them move into a new field, learn a skill or even create an application of their own.
+
+**The most important skill may not be any single AI tool. It may be the willingness to keep learning and to see change as an opportunity to grow.**
+
+**Editorial notes:** Place after “Why I Have Always Believed in Automation,” as a forward-looking continuation of the same philosophy. Keep the wheel analogy explicitly speculative, preserve the example of an administrative assistant learning AI even if the job is later lost, and do not reduce the theme to a generic claim that AI replaces jobs. The owner specifically requested retaining details. The owner authorized inclusion in ABOUT.md; publication wording is a draft.
