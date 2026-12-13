@@ -257,3 +257,22 @@ For more than a decade, I have dedicated a significant part of my time to raisin
 That commitment did not end with the fall of the regime. I continue to support efforts, including through Free Syrians, to share the stories of those years and help people understand what Syrian communities have endured. For me, community service includes standing alongside others, making their experiences visible and refusing to let their suffering be forgotten.
 
 **Editorial notes:** Preserve the approximately fourteen-year span, demonstrations and marches, awareness of Syrian suffering, former Assad regime, and ongoing involvement. Keep tone factual, respectful and centered on Mounir's first-person experience. Draft for review before website publication.
+
+
+### Personal values — being humane to all living things (interview, 2026-12-13)
+
+**Owner's philosophy:** A central value is being **humane**: feeling sympathy and compassion for others and responding to suffering. He stresses that this responsibility is not limited to people. It includes animals, trees and the wider natural world. He sees a meaningful connection between the words *human* and *humane* and believes being human brings a responsibility to act humanely. He has supported an animal shelter in Syria for approximately five years or longer and remains involved. The specific shelter, form of support and dates are not yet established; do not invent them. Connect this philosophy naturally to his EcoSource environmental work and Syrian community advocacy, while retaining compassion for animals as its own example.
+
+**Proposed website passage (draft):**
+
+#### What It Means to Be Humane
+
+One of the values that guides my life is a simple belief: being human carries a responsibility to be humane.
+
+To me, that means recognizing suffering and responding with sympathy and compassion. It is not limited to the people around us. It extends to animals, trees and the natural world we share. I believe we have a responsibility to care for life beyond ourselves.
+
+That belief has shaped different parts of my community involvement—from environmental volunteering in Mississauga to raising awareness of the suffering of Syrians. For at least five years, I have also supported an animal shelter in Syria. These activities may look different, but they come from the same place: a desire to treat others, and the world around us, with care.
+
+The words *human* and *humane* are closely related. I find that connection meaningful. **For me, humanity is not only what we are; it is a responsibility in how we act.**
+
+**Editorial note:** Owner explicitly approved saving this philosophy. Keep wording inclusive and authentic; do not assert that plants experience suffering in the same way as people or animals. Publication draft remains subject to review.
