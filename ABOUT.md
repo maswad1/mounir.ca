@@ -107,3 +107,10 @@ The owner recalled two distinct lessons from a professional seminar. The speaker
 **Approved public phrasing:** “The greatest test of my principles has often been at home, where patience and consistency matter most. Stephen Covey's Seven Habits has repeatedly helped me return to the foundation: character first, principles next, and habits as their expression.” This is proposed website copy requiring final owner approval.
 
 **Editorial requirement:** Use *impatience*, never *anger*, when describing this personal family challenge in public-facing site copy. Keep the full interview context private to the extent possible; do not add sensitive family specifics to public pages.
+
+
+### Most influential Seven Habit — 2026-12-13
+
+**Interview question:** Which of Covey's seven habits has had the greatest influence on your life, and why?
+
+**Owner's answer:** **Habit 2 — Begin with the End in Mind.** The owner's explanation: “Because if you don't know where you're going, you're never going to get there.” This captures the importance of a clear destination or vision before taking action. It also connects with his earlier distinction between management (keeping operations running) and leadership (setting direction). The owner explicitly approved saving this idea to the website notes. The polished wording is a paraphrase of the spoken thought, not a verbatim quotation.
