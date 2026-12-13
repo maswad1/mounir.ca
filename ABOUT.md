@@ -161,3 +161,24 @@ That experience reinforced a lesson I still value: **you do not always need to k
 
 
 **Follow-up clarification — why the vision survived initial rejection (2026-12-13):** The owner could not proceed when his first manager blocked the idea; he did not implement it in defiance of that decision. What sustained the idea was his conviction that the existing technical approach was heading in the wrong direction and a clear mental picture of the desired result. When a later management situation gave him the opportunity, that enduring vision helped him bring the idea back to life. He explicitly links this experience to Covey's Habit 2, *Begin with the End in Mind*. **Owner-approved phrasing:** “The vision stayed with me, and when the opportunity came, it helped me bring the idea back to life.” Preserve the distinction between waiting for an opportunity and actively pursuing a blocked project.
+
+
+### Why technology — automation should give people their time back (interview, 2026-12-13)
+
+**Owner's philosophy:** From his university days to his current interest in AI, he has believed people should not spend valuable time on repetitive, mechanical work when a simpler automated method is possible. The purpose of technology is to make retrieval and work faster, reduce unnecessary effort, and free human time and energy for more productive, creative and meaningful pursuits. He sees a continuous principle connecting early programming and today's AI. He does not frame automation as an end in itself; it serves people's goals and visions.
+
+**Early example:** Around 1994, while at university, he built an electronic phone book using Oracle (the owner described it as his first application). In an era before the internet was widely accessible to him, this replaced the need to carry paper notes of people's names and contact information and made searching and retrieving information faster. The approximate year and Oracle platform are based on his recollection; do not claim this was the first-ever electronic phone book or imply there was no internet anywhere in 1994.
+
+**Modern connection:** He sees AI as the next stage of the same ambition: delegating repetitive administrative and mechanical tasks to software and automation so people can focus on higher-value activity. Avoid suggesting all administrative work is unnecessary or that human judgment and relationships can always be replaced.
+
+**Proposed website passage (draft for review):**
+
+#### Why I Have Always Believed in Automation
+
+My interest in technology began with a simple belief: **people should not waste their time doing work that could be done more easily and efficiently.** The time we save can be spent learning, creating, solving problems and pursuing what matters most to us.
+
+Around 1994, while I was at university, I built an electronic phone book using Oracle. At the time, I was keeping names and contact details on paper. I wanted a faster way to find and retrieve that information without carrying notes around. It was a modest application, but it expressed an idea that has stayed with me throughout my career: let technology handle the repetitive steps so people can concentrate on the purpose behind the work.
+
+Today, I see artificial intelligence through the same lens. Whether it is searching for information, preparing routine material or simplifying administrative processes, automation can remove friction from everyday life. The goal is not automation for its own sake. **The goal is to give people their time back and help them move faster toward their own vision.**
+
+**Editorial linkage:** Connect this theme to the 45-minute-to-45-second application story and the broader philosophy of *Begin with the End in Mind*: first identify the human outcome, then design the process or tool that makes it possible. The user authorized inclusion in ABOUT.md; publication copy remains draft.
