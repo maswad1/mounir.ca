@@ -201,3 +201,26 @@ Consider someone working in an administrative role. AI might automate some of th
 **The most important skill may not be any single AI tool. It may be the willingness to keep learning and to see change as an opportunity to grow.**
 
 **Editorial notes:** Place after “Why I Have Always Believed in Automation,” as a forward-looking continuation of the same philosophy. Keep the wheel analogy explicitly speculative, preserve the example of an administrative assistant learning AI even if the job is later lost, and do not reduce the theme to a generic claim that AI replaces jobs. The owner specifically requested retaining details. The owner authorized inclusion in ABOUT.md; publication wording is a draft.
+
+
+### How I use AI today — concrete professional and personal examples (interview, 2026-12-13)
+
+**Corporate example (owner-reported):** Before using AI, he had never created Microsoft Power BI report pages or charts. With AI assistance he independently built **more than 15 Power BI visualizations/pages**, giving his department a new professional reporting presentation. He published the work to a SharePoint site, added executive-summary material, and established **month-over-month reporting** for his manager, a senior director. This illustrates AI helping him acquire a capability he did not previously possess and produce management-ready reporting. Do not disclose company data, internal report details, or imply corporate endorsement.
+
+**Personal/community examples (owner-reported):** With AI support he created the **FreeSyrians.ca** website, including a sign-up/registration form, giving his community group a professional public presence in a matter of days. He is also developing his own **Mounir.ca** website and his wife's **Abir.ca** real-estate website with AI assistance; distinguish ongoing work from launched websites. He used a Meta-focused AI assistant (name sounded like “Muse” in speech; verify exact product before publication) to set up an Instagram page, populate pictures and information, and publish content **with his approval**. He recalls setting up the Instagram content in **one day**, and achieving a polished online presence across the related project in **a couple of days**. Preserve that he approved the actions, rather than implying autonomous publication without oversight.
+
+**Multi-tool philosophy:** He deliberately learns multiple AI tools rather than depending on one, selecting them for their strengths: ChatGPT for some development and website work, and a Meta-integrated assistant for tasks inside the Meta/Instagram ecosystem. This is a concrete extension of his philosophy that AI helps people become productive in unfamiliar areas.
+
+**Proposed website copy (draft for review):**
+
+#### Putting AI to Work — at Work and in My Community
+
+My enthusiasm for AI is based on what I have already been able to accomplish with it.
+
+At work, I had never built a Microsoft Power BI report before. With AI as a learning and problem-solving partner, I created more than fifteen Power BI charts and report pages, brought them together through SharePoint, and developed executive summaries and monthly comparisons for my senior director. What once required expertise I did not have became something I could learn and build myself.
+
+Outside work, AI has helped me build FreeSyrians.ca, including a registration form that gave our community initiative a more professional online presence. I am also working on my own website and a real-estate website for my wife. For social media, I used an AI assistant integrated with Meta's tools to help set up an Instagram presence, add photos and information, and publish content with my approval. Tasks that might otherwise have taken much longer were accomplished in days.
+
+I do not believe in limiting myself to a single AI tool. I explore different systems and use each where it works best. For me, this is the promise of AI in practice: **it helps people learn what they do not yet know and turn ideas into useful results much faster.**
+
+**Editorial safeguards:** Keep corporate reporting examples high-level and do not publish sensitive internal material. Verify AI product name and site/publication status. User authorized inclusion of detailed examples in ABOUT.md; website copy remains draft.
