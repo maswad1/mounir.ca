@@ -62,3 +62,20 @@ These notes capture the substantive questions asked in the site-planning intervi
 - Verify personal biography and professional claims against the Portfolio Master and owner.
 - Do not expose private Google Drive contents, contact details or confidential employer information.
 - Record further interview questions and answers in this ABOUT.md so future Codex sessions can resume without repeating questions.
+
+
+### Leadership and management interview — 2026-12-13
+
+The owner recalled two distinct lessons from a professional seminar. The speaker's name and country are not remembered. Treat these as the owner's recollections and interpretations, not verified quotations.
+
+#### Story 1 — Management keeps the machine running; leadership sets the direction
+**Question explored:** What experience shaped your understanding of leadership?
+**Owner's answer:** A manager can ensure that a photocopier operates correctly: maintain the equipment, solve immediate problems and keep daily operations functioning. That is management, and it matters. But leadership goes beyond keeping things running. A leader defines a vision and a direction. In a coffee shop, for example, management ensures the coffee machine works and operations run smoothly; leadership asks what the coffee shop should become, where it is going and what future it aims to create. Someone can be an effective manager but a poor leader, or a strong leader but a poor manager. These are related yet distinct abilities.
+**Core distinction to preserve:** Management focuses on making today's operation work; leadership establishes a vision for tomorrow. Do not conflate this story with the separate people-management story below.
+
+#### Story 2 — Judge the intention, not just the outcome
+**Question explored:** What did the seminar teach you about managing people and deciding on consequences?
+**Owner's answer:** Imagine an employee holding a drink while writing, accidentally knocking the cup onto the floor and spilling its contents. A manager warns the employee, but the same thing happens again. Should the manager fire the employee? The spilled drink is the same visible outcome in two scenarios, but the intention and circumstances may be very different. If the employee deliberately looks at the cup and throws it on the floor, that intentional conduct may justify dismissal. If the cup falls accidentally because of how the employee moves while working, the appropriate response may instead be coaching or training to prevent another spill.
+**Core distinction to preserve:** This is primarily a lesson about *management of people*, not the definition of leadership. Good managers do not automatically impose identical consequences for identical visible mistakes. They investigate intent and circumstances, distinguishing deliberate misconduct from an unintentional error, and respond accordingly. The owner's example contrasts possible dismissal for intentional misconduct with training for an accident; it is not a universal employment-law rule or an instruction to dismiss without due process.
+
+**Interview status:** Continue collecting the owner's personal leadership and management stories. These are draft interpretations for owner review, not yet approved website copy.
