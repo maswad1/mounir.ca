@@ -20,7 +20,7 @@ Build a personal portfolio site using Codex, with switchable homepage designs (#
 - Preserve existing Drive folders and contents; do not reorganize or delete without reviewing them.
 
 ## Action Items
-1. Ensure the two selected mockup reference images are accessible to Codex in GitHub (and optionally keep originals/references in Drive). Confirm source image files, especially an authentic portrait; do not use generated likenesses as the owner's portrait.
+1. **[HIGH PRIORITY | Not Started] Recover the original Mounir.ca homepage mockup pictures** (Professional/Elegant Light #2 and Personal/Photographic #4) from the archived ChatGPT conversation, son, or friend. Save all recovered versions to Google Drive `Mounir.ca/design-refs`, then make the selected reference images available to Codex in GitHub. The original image files have not yet been recovered. Confirm an authentic portrait separately; do not use generated likenesses as the owner's portrait.
 2. Implement professional-first homepage and clearly labeled reversible style switch; then implement photographic alternate using shared internal pages.
 3. Build sections: About, Professional Journey, Leadership/Seven Habits, Technology/Projects, Cycling, Meditation, Community and Contact.
 4. Verify deployment and domain status; test mobile/tablet/desktop.
