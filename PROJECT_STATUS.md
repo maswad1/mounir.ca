@@ -19,7 +19,7 @@ Build a personal portfolio site using Codex, with switchable homepage designs (#
 - A periodic GitHub-to-Drive repository backup is **recommended but NOT configured**. Do not claim automatic synchronization or backups are active.
 - Preserve existing Drive folders and contents; do not reorganize or delete without reviewing them.
 
-## To Do
+## Action Items
 1. Ensure the two selected mockup reference images are accessible to Codex in GitHub (and optionally keep originals/references in Drive). Confirm source image files, especially an authentic portrait; do not use generated likenesses as the owner's portrait.
 2. Implement professional-first homepage and clearly labeled reversible style switch; then implement photographic alternate using shared internal pages.
 3. Build sections: About, Professional Journey, Leadership/Seven Habits, Technology/Projects, Cycling, Meditation, Community and Contact.
