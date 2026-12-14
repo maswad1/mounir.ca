@@ -10,3 +10,11 @@
 - Ensure responsive placement and readability on mobile, tablet, and desktop. Avoid text overlapping the face, important imagery, navigation, or the Professional/Personal switch.
 - Both homepage designs must retain the same internal pages and content, with a clear reversible Professional/Personal switch.
 - Keep the original reference mockup images unchanged. Final typography and positioning should be assessed on the live website.
+
+## Image quality and optimization
+
+- Use the highest-resolution authentic source photographs available for the portrait, cycling, meditation, and other website imagery. Prefer originals over enlarged mockup screenshots.
+- Prepare crisp, properly cropped images for both selected homepage designs and internal pages; preserve the subject's identity, natural appearance, and approved composition.
+- Generate appropriately sized responsive image variants and modern web formats (such as WebP/AVIF with fallback where needed), balancing visual sharpness with fast loading.
+- Avoid stretching low-resolution files. Upscaling alone cannot restore missing detail; flag assets that require a better original or owner approval before AI enhancement.
+- Check image quality and loading on mobile, tablet, desktop, and high-density screens. Preserve untouched originals in Google Drive and commit approved optimized website assets to GitHub.
