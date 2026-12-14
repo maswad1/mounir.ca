@@ -276,3 +276,22 @@ That belief has shaped different parts of my community involvement—from enviro
 The words *human* and *humane* are closely related. I find that connection meaningful. **For me, humanity is not only what we are; it is a responsibility in how we act.**
 
 **Editorial note:** Owner explicitly approved saving this philosophy. Keep wording inclusive and authentic; do not assert that plants experience suffering in the same way as people or animals. Publication draft remains subject to review.
+
+
+### Interview continuation — leadership, balance, and homepage philosophy (2026-12-14)
+
+**Schlumberger formative decision:** As a young wireline field engineer, Mounir learned from a cement bond log (CBL) operation: after replacing a malfunctioning tool, he agreed under a trainee's pressure to pull the second tool before allowing enough time for it to begin recording. The replacement was working. The lasting lesson is to listen to colleagues without surrendering informed judgment to urgency; do not portray this as a late-career event or as reckless incompetence.
+
+**Applying the lesson at Free Syrians:** Immediately before a tightly scheduled community event, another organizer pressed to add the Canadian national anthem. Mounir calmly decided not to make a last-minute change to an already finalized program, felt immediately confident in his judgment, and experienced a sense of peace. He explicitly connected this with the earlier Schlumberger lesson. Present this as a personal account, not as a general objection to the anthem.
+
+**People leadership since late 2016:** Mounir leads approximately 10–12 people in access management, disconnects and telecom audit. Sustained one-on-one relationships taught him to be approachable and respectful while maintaining professional boundaries. Different personalities and difficult situations require patience, fairness and accountability. Avoid identifiable employee anecdotes or descriptions that could lead employees to think they are being criticized publicly.
+
+**Responsibility and growth:** He regards his first duty as serving the organization that entrusted him to lead the team and protecting the team's effectiveness and well-being. Helping individual employees grow is important, but development requires their own willingness and collaboration. He emphasizes doing this respectfully, never with contempt.
+
+**Life philosophy and balance:** The website should express a whole life, not just a résumé: professional responsibility, leadership, skills and education, meditation, community, relationships and continual self-improvement. Life is finite, so he wants to use it meaningfully. This connects with his personal interpretation of Covey's *Begin with the End in Mind*: balance need not mean equal time in every domain; it means deliberate priorities and conscious tradeoffs.
+
+**Owner-selected defining quotation and prominent placement:** Seneca, *On the Shortness of Life*: “It is not that we have a short time to live, but that we waste a lot of it.” The owner confirmed this is the quotation he remembered (not Einstein) and explicitly requested its inclusion. It is, in his words, perhaps the best description of his journey. **Homepage design priority:** show the quotation prominently in the hero near his photograph, with his name and a short introduction, without discarding the existing mockups. Default remains homepage mockup #2 (Elegant Hero — Light), alternative #4 (Full Background — Overlay); preserve switchable themes and existing destinations. Attribute the quotation to Seneca; check translation wording and rights before publication.
+
+**Proposed short homepage line (draft):** “A journey of continuous learning, leadership, mindfulness, and making the most of life.”
+
+**Editorial status:** These are authorized notes and design direction, not automatic approval of final public wording. Preserve these details for Codex and future interview sessions.
