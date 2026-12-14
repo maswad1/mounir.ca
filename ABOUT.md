@@ -2,6 +2,9 @@
 
 These are draft interpretations of the owner's interview, not final public copy. Verify personal facts before publishing.
 
+## Project Vision
+Mounir.ca is intended to present Mounir Aswad as a whole person: his professional journey and leadership philosophy alongside technology projects, cycling, meditation, personal growth, and community involvement. The site should connect these dimensions in a clear, authentic, and welcoming personal portfolio, with information and personal claims verified before publication. This is a working vision for review, not approved public-facing copy.
+
 ## Cycling — The Road to Freedom
 Cycling represents freedom: open, wide roads, the sky and the road ahead. Prefers road cycling to trails, with attention fully on riding and a sense of distance from routine challenges. Has ridden from Mississauga to Niagara Falls several times, approximately annually, with friends and attention to safety. Cycle photographs are in Drive Assets/Pictures/Cycle.
 
