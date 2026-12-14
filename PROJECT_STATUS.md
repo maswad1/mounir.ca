@@ -20,10 +20,22 @@ Build a personal portfolio site using Codex, with switchable homepage designs (#
 - Preserve existing Drive folders and contents; do not reorganize or delete without reviewing them.
 
 ## Action Items
-1. **[HIGH PRIORITY | Not Started] Recover the original Mounir.ca homepage mockup pictures** (Professional/Elegant Light #2 and Personal/Photographic #4) from the archived ChatGPT conversation, son, or friend. Save all recovered versions to Google Drive `Mounir.ca/design-refs`, then make the selected reference images available to Codex in GitHub. The original image files have not yet been recovered. Confirm an authentic portrait separately; do not use generated likenesses as the owner's portrait.
-2. Implement professional-first homepage and clearly labeled reversible style switch; then implement photographic alternate using shared internal pages.
-3. Build sections: About, Professional Journey, Leadership/Seven Habits, Technology/Projects, Cycling, Meditation, Community and Contact.
-4. Verify deployment and domain status; test mobile/tablet/desktop.
-5. Confirm missing public facts/content before publishing; plan independent backups separately.
+
+Each action has one accountable owner: **Mounir**, **ChatGPT**, or **Codex**. Use priority (High / Medium / Low) and status (Not Started / In Progress / Completed). If work changes hands, create or update the corresponding owner's action; don't obscure who is responsible.
+
+### Mounir
+1. **[High | Not Started] Recover original homepage mockup pictures** — locate Professional/Elegant Light #2 and Personal/Photographic #4 in archived ChatGPT conversations or obtain copies from son/friend. Share all recovered versions for filing in Google Drive `Mounir.ca/design-refs`.
+2. **[Medium | Not Started] Provide authentic portrait and confirm any missing public biographical facts** before publication.
+
+### ChatGPT
+1. **[High | Blocked: awaiting Mounir's images] Organize recovered mockups** — save all received versions in Google Drive `Mounir.ca/design-refs`, identify the selected references, and make those available in GitHub for Codex.
+2. **[Medium | Not Started] Verify deployment/domain status** — check GitHub Pages, Namespro DNS, and HTTPS when the site is ready.
+3. **[Medium | Not Started] Plan independent GitHub-to-Drive backups** — document and implement only after confirming the intended schedule and method.
+
+### Codex
+1. **[High | Not Started] Implement the professional-first homepage** — follow approved design references once available; build an obvious, reversible Professional/Personal style switch with shared internal pages.
+2. **[Medium | Not Started] Build site sections** — About, Professional Journey, Leadership/Seven Habits, Technology/Projects, Cycling, Meditation, Community, and Contact.
+3. **[Medium | Not Started] Implement photographic alternate and test responsive layouts** — mobile, tablet, desktop; coordinate deployment testing with ChatGPT.
+
 
 Maintain this file after every substantive milestone, recording evidence and unresolved items.
