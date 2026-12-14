@@ -295,3 +295,11 @@ The words *human* and *humane* are closely related. I find that connection meani
 **Proposed short homepage line (draft):** “A journey of continuous learning, leadership, mindfulness, and making the most of life.”
 
 **Editorial status:** These are authorized notes and design direction, not automatic approval of final public wording. Preserve these details for Codex and future interview sessions.
+
+
+### Homepage template switcher — owner decision (2026-12-14)
+
+- **Initial default:** professional-first presentation using existing mockup #2, Elegant Hero — Light. This is a provisional default, not a final choice; owner wants to see both implemented before deciding.
+- **Alternative:** existing mockup #4, Full Background — Overlay, a more personal/photographic presentation.
+- **Explicit UX requirement:** Make switching between the two homepage templates obvious yet elegant. Provide a clearly labeled, unobtrusive control near the top of the homepage, such as a two-option segmented switch labeled **Professional** and **Personal / Photo**, with visible active selection. Switching should be immediate and reversible, without losing the visitor's place or changing the content/destination pages. Ensure keyboard access, accessible labels, and mobile-friendly placement. Do not hide the control behind settings or an unexplained icon.
+- The owner wants to compare the rendered versions before selecting a permanent default. Preserve the ability to add more templates later.
