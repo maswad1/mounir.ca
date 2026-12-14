@@ -1,21 +1,29 @@
 # Mounir.ca — Project status
 
-Last reviewed: 2026-12-12. Repository: maswad1/mounir.ca; branch: main.
+Last reviewed: 2026-12-14. Repository: maswad1/mounir.ca; branch: main.
 
 ## Goal
-Build a personal portfolio site using Codex, with switchable homepage designs (#2 default, #4 alternative) sharing the same internal pages. Codex should perform most implementation work.
+Build a personal portfolio site using Codex, with switchable homepage designs (#2 Professional/Elegant Light initially selected; #4 Personal/Photographic alternative) sharing the same internal pages. Codex should perform most implementation work.
 
 ## Verified / reported state
-- Repository exists; README initially contained only the site name.
-- Mockups and portfolio materials were reviewed in earlier conversations; verify current Drive files before implementation.
+- Repository exists; project documentation includes ABOUT.md, PROJECT_STATUS.md, CHANGELOG.md, AGENTS.md and TECHNICAL_SETUP.md.
+- ABOUT.md contains accumulated interview material, including leadership, career, technology, community, personal values, and the owner's chosen Seneca quotation: “It is not that we have a short time to live, but that we waste a lot of it.” The quotation is a priority for the homepage hero near the owner's actual portrait.
+- Two new illustrative mockup images were generated in the ChatGPT conversation on 2026-12-14 (Professional light and Personal photographic); these have **not** been confirmed uploaded to GitHub or Google Drive. Generated portraits are illustrative, not the owner's actual photograph.
+- Owner wants an obvious but elegant Professional/Personal homepage style switch; Professional is the **provisional** default until both live versions can be compared. Both styles must share content/navigation pages.
+- Connected Google Drive (maswad@gmail.com) contains a Mounir.ca folder with Portfolio, Mockups, and Assets. Portfolio includes Resume and 'Mounir Aswad - Professional Portfolio Master'. Mockups is currently empty. Assets/Pictures contains Meditation and Cycle folders, both currently empty, as verified on 2026-12-14.
 - Owner reports GitHub Pages configured and a DNS request sent to Namespro; actual live deployment, DNS and HTTPS have not been independently verified in this review.
-- Content interviews completed for cycling and meditation; leadership is in progress.
+
+## Source-of-truth and backup decision (2026-12-14)
+- **GitHub is the single source of truth** for website source code, published content, implementation instructions, and optimized approved images. Codex works against GitHub. Avoid two separately editable masters.
+- **Google Drive is for original high-resolution photographs, supporting/reference materials and independent repository backups**, not a competing website master. Approved/optimized assets should be copied into the GitHub repo for deployment.
+- A periodic GitHub-to-Drive repository backup is **recommended but NOT configured**. Do not claim automatic synchronization or backups are active.
+- Preserve existing Drive folders and contents; do not reorganize or delete without reviewing them.
 
 ## Next actions
-1. Verify Drive mockups, portraits and portfolio source access in Codex environment.
-2. Plan and implement homepage template switching and shared navigation/content.
+1. Ensure the two selected mockup reference images are accessible to Codex in GitHub (and optionally keep originals/references in Drive). Confirm source image files, especially an authentic portrait; do not use generated likenesses as the owner's portrait.
+2. Implement professional-first homepage and clearly labeled reversible style switch; then implement photographic alternate using shared internal pages.
 3. Build sections: About, Professional Journey, Leadership/Seven Habits, Technology/Projects, Cycling, Meditation, Community and Contact.
 4. Verify deployment and domain status; test mobile/tablet/desktop.
-5. Ask owner to confirm any missing public facts and content before publishing.
+5. Confirm missing public facts/content before publishing; plan independent backups separately.
 
 Maintain this file after every substantive milestone, recording evidence and unresolved items.
