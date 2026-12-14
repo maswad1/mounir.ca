@@ -33,9 +33,10 @@ Each action has one accountable owner: **Mounir**, **ChatGPT**, or **Codex**. Us
 3. **[Medium | Not Started] Plan independent GitHub-to-Drive backups** — document and implement only after confirming the intended schedule and method.
 
 ### Codex
-1. **[High | Not Started] Rebuild Seneca quotation as readable live text in both homepage designs** — follow `PROJECT_CONTENT.md`; use HTML/CSS (not image-embedded lettering), improve font size and contrast, and verify mobile/tablet/desktop legibility while preserving approved layouts.
-1. **[High | Not Started] Implement the professional-first homepage** — follow approved design references once available; build an obvious, reversible Professional/Personal style switch with shared internal pages.
-2. **[Medium | Not Started] Build site sections** — About, Professional Journey, Leadership/Seven Habits, Technology/Projects, Cycling, Meditation, Community, and Contact.
-3. **[Medium | Not Started] Implement photographic alternate and test responsive layouts** — mobile, tablet, desktop; coordinate deployment testing with ChatGPT.
+1. **[High | Not Started] Improve and optimize website image quality** — follow `PROJECT_CONTENT.md`; use best original portrait, cycling, meditation and other photos, create sharp responsive assets for both homepage styles and internal pages, optimize formats and loading, and flag low-resolution sources needing replacement.
+2. **[High | Not Started] Rebuild Seneca quotation as readable live text in both homepage designs** — follow `PROJECT_CONTENT.md`; use HTML/CSS (not image-embedded lettering), improve font size and contrast, and verify mobile/tablet/desktop legibility while preserving approved layouts.
+3. **[High | Not Started] Implement the professional-first homepage** — follow approved design references once available; build an obvious, reversible Professional/Personal style switch with shared internal pages.
+4. **[Medium | Not Started] Build site sections** — About, Professional Journey, Leadership/Seven Habits, Technology/Projects, Cycling, Meditation, Community, and Contact.
+5. **[Medium | Not Started] Implement photographic alternate and test responsive layouts** — mobile, tablet, desktop; coordinate deployment testing with ChatGPT.
 
 
