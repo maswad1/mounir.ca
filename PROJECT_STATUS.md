@@ -1,6 +1,6 @@
 # Mounir.ca — Project Status
 
-Last reviewed: 2026-12-14. Repository: maswad1/mounir.ca; branch: main.
+Last reviewed: 2026-12-17. Repository: maswad1/mounir.ca; branch: main.
 
 ## Goal
 Build a personal portfolio site using Codex, with switchable homepage designs (#2 Professional/Elegant Light initially selected; #4 Personal/Photographic alternative) sharing the same internal pages. Codex should perform most implementation work.
@@ -8,15 +8,17 @@ Build a personal portfolio site using Codex, with switchable homepage designs (#
 ## Current Status
 - Repository exists; project documentation includes ABOUT.md, PROJECT_STATUS.md, CHANGELOG.md, AGENTS.md and TECHNICAL_SETUP.md.
 - ABOUT.md contains accumulated interview material, including leadership, career, technology, community, personal values, and the owner's chosen Seneca quotation: “It is not that we have a short time to live, but that we waste a lot of it.” The quotation is a priority for the homepage hero near the owner's actual portrait.
-- Two new illustrative mockup images were generated in the ChatGPT conversation on 2026-12-14 (Professional light and Personal photographic); these have **not** been confirmed uploaded to GitHub or Google Drive. Generated portraits are illustrative, not the owner's actual photograph.
+- The Drive `design-refs` folder contains seven inventoried mockup files: four individual designs, a combined original, and two Seneca variants. The two Seneca variants were renamed `SELECTED_Mockup-02-Elegant-Hero-Light-Seneca.png` and `SELECTED_Mockup-04-Full-Background-Overlay-Seneca.png` for **owner review, not final approval**. They have not been copied to GitHub. Generated portraits are illustrative, not the owner's actual photograph.
 - Owner wants an obvious but elegant Professional/Personal homepage style switch; Professional is the **provisional** default until both live versions can be compared. Both styles must share content/navigation pages.
-- Connected Google Drive (maswad@gmail.com) Mounir.ca folder was reorganized on 2026-12-14 into four top-level folders: `assets-originals` (formerly Assets; contains Pictures/Meditation and Pictures/Cycle), `design-refs` (formerly Mockups; currently empty), `github-backups` (new; backup automation not configured), and `notes` (new; contains the preserved Portfolio folder with Resume and 'Mounir Aswad - Professional Portfolio Master'). No files were deleted.
-- Owner reports GitHub Pages configured and a DNS request sent to Namespro; actual live deployment, DNS and HTTPS have not been independently verified in this review.
+- Connected Google Drive (maswad@gmail.com) Mounir.ca folder was reorganized on 2026-12-14 into four top-level folders: `assets-originals` (formerly Assets; contains Pictures/Meditation and Pictures/Cycle), `design-refs` (formerly Mockups; contains the seven inventoried mockup files), `github-backups` (new; backup automation not configured), and `notes` (new; contains the preserved Portfolio folder with Resume and 'Mounir Aswad - Professional Portfolio Master'). No files were deleted.
+- Namespro support ticket 790547096, replies dated Dec 12–14, confirms `mounir.ca`, `abir.ca`, and `freesyrians.ca` have four apex A records and one www CNAME associated with GitHub; screenshots of zone records were supplied at `https://www.namespro.ca/tmp/img/20261214-130322-F7ZfLp.png` (mounir.ca), `https://www.namespro.ca/tmp/img/20261214-130357-5DRdTP.png` (abir.ca), and `https://www.namespro.ca/tmp/img/20261214-130322-8o8RXG.png` (freesyrians.ca). Exact values in screenshots, authoritative nameservers, live website resolution and HTTPS still require independent verification. No DNS changes authorized.
+- Namespro also confirms `freesyrians.ca` email MX `mailroot8.namespro.ca`, SPF `v=spf1 a mx include:_spf.mailroots.namespro.ca ~all`, DMARC `v=DMARC1; p=none;`, and configured forwarding of `info@freesyrians.ca` to `maswad@gmail.com`. Delivery/sending not independently tested. `freesyrians.msoftsolutions.com` has no DNS records and is not resolvable. `msoftsolutions.com` root/www forward to `https://mouniraswad.blogspot.com/`. `dailyhubapp.ca` and `thedailyhubapp.com` are parked without custom records.
+- Namespro expiry dates: `dailyhubapp.ca` 2027-10-16; `msoftsolutions.com` 2027-11-08; `thedailyhubapp.com` 2028-10-27; `freesyrians.ca` 2029-01-09; `abir.ca` 2032-06-05; `mounir.ca` 2033-01-06.
 
 ## Source of Truth and Backups
 - **GitHub is the single source of truth** for website source code, published content, implementation instructions, and optimized approved images. Codex works against GitHub. Avoid two separately editable masters.
 - **Google Drive is for original high-resolution photographs, supporting/reference materials and independent repository backups**, not a competing website master. Approved/optimized assets should be copied into the GitHub repo for deployment.
-- A periodic GitHub-to-Drive repository backup is **recommended but NOT configured**. Do not claim automatic synchronization or backups are active.
+- GitHub-to-Drive daily mirror workflow and `BACKUP_SETUP.md` have been prepared on branch `feature/automated-repository-backup`, draft PR #1 (`https://github.com/maswad1/mounir.ca/pull/1`). **Not operational**: Mounir must authorize rclone/Google Drive, configure the GitHub Actions secret and destination folder variable, review/merge PR, and verify a successful backup. No automatic synchronization is active.
 - Preserve existing Drive folders and contents; do not reorganize or delete without reviewing them.
 
 ## Action Items
@@ -24,15 +26,15 @@ Build a personal portfolio site using Codex, with switchable homepage designs (#
 Each action has one accountable owner: **Mounir**, **ChatGPT**, or **Codex**. Use priority (High / Medium / Low) and status (Not Started / In Progress / Completed). If work changes hands, create or update the corresponding owner's action; don't obscure who is responsible.
 
 ### Mounir
-1. **[High | Not Started] Recover original homepage mockup pictures** — locate Professional/Elegant Light #2 and Personal/Photographic #4 in archived ChatGPT conversations or obtain copies from son/friend. Share all recovered versions for filing in Google Drive `Mounir.ca/design-refs`.
+1. **[High | In Progress] Review selected homepage mockups** — inspect the two `SELECTED_` Seneca versions in Drive and approve or request changes before GitHub transfer.
 2. **[Medium | Not Started] Provide authentic portrait and confirm any missing public biographical facts** before publication.
 
 3. **[High | Not Started] Start Codex development safely** — when ready, ask Codex: “Work on Mounir.ca in a separate GitHub branch and open a pull request for review before merging into `main`. Do not deploy or merge until I approve.”
 
 ### ChatGPT
-1. **[High | Blocked: awaiting Mounir's images] Organize recovered mockups** — save all received versions in Google Drive `Mounir.ca/design-refs`, identify the selected references, and make those available in GitHub for Codex.
-2. **[Medium | Not Started] Verify deployment/domain status** — check GitHub Pages, Namespro DNS, and HTTPS when the site is ready.
-3. **[Medium | Not Started] Plan independent GitHub-to-Drive backups** — document and implement only after confirming the intended schedule and method.
+1. **[High | In Progress] Prepare selected mockups for Codex** — inventory complete and files marked `SELECTED_`; await Mounir's approval before copying to GitHub.
+2. **[Medium | In Progress] Verify deployment/domain status** — Namespro's GitHub DNS routing confirmation documented; independently verify actual records, GitHub Pages, root/www and HTTPS.
+3. **[High | In Progress] Activate and test GitHub-to-Drive backups** — workflow and instructions prepared in draft PR #1; needs Google authorization and GitHub Actions configuration, merge and successful test.
 
 ### Codex
 1. **[High | Not Started] Use a reviewable GitHub workflow** — create a separate feature branch for implementation, commit changes there, and open a pull request into `main` so Mounir and ChatGPT can review the code and preview before approval. Do not merge or deploy without approval.
