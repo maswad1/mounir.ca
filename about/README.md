@@ -1,3 +1,7 @@
+> **Maintained by:** Mounir + ChatGPT  
+> **Update when:** When Mounir supplies, verifies, or approves personal information  
+> **Last reviewed:** 2026-12-22 (ownership and location only; underlying facts require separate verification)
+
 # Mounir.ca — About and website content draft
 
 These are draft interpretations of the owner's interview, not final public copy. Verify personal facts before publishing.

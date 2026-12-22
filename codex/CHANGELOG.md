@@ -1,3 +1,7 @@
+> **Maintained by:** Codex  
+> **Update when:** After each completed implementation change or PR  
+> **Last reviewed:** 2026-12-22 (ownership and location only; underlying facts require separate verification)
+
 # Mounir.ca — Changelog
 
 ## 2026-12-12 — Shared project documentation

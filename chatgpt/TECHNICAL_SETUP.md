@@ -1,3 +1,7 @@
+> **Maintained by:** ChatGPT  
+> **Update when:** When verified Namespro, DNS, hosting, or technical decisions change  
+> **Last reviewed:** 2026-12-22 (ownership and location only; underlying facts require separate verification)
+
 # Mounir.ca — Technical setup
 
 ## Domain and hosting

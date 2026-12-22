@@ -1,3 +1,7 @@
+> **Maintained by:** ChatGPT  
+> **Update when:** When content/design requirements change  
+> **Last reviewed:** 2026-12-22 (ownership and location only; underlying facts require separate verification)
+
 # Mounir.ca — Project Content
 
 ## Homepage design references and Seneca quotation
