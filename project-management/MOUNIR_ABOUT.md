@@ -1,6 +1,6 @@
 > **Maintained by:** Mounir + ChatGPT  
 > **Update when:** When Mounir supplies, verifies, or approves personal information  
-> **Last reviewed:** 2026-12-22 (ownership and location only; underlying facts require separate verification)
+> **Last reviewed:** 2026-12-23 (reviewed for publication readiness; interview statements remain draft)
 
 # Mounir.ca — About and website content draft
 
@@ -310,3 +310,6 @@ The words *human* and *humane* are closely related. I find that connection meani
 - **Alternative:** existing mockup #4, Full Background — Overlay, a more personal/photographic presentation.
 - **Explicit UX requirement:** Make switching between the two homepage templates obvious yet elegant. Provide a clearly labeled, unobtrusive control near the top of the homepage, such as a two-option segmented switch labeled **Professional** and **Personal / Photo**, with visible active selection. Switching should be immediate and reversible, without losing the visitor's place or changing the content/destination pages. Ensure keyboard access, accessible labels, and mobile-friendly placement. Do not hide the control behind settings or an unexplained icon.
 - The owner wants to compare the rendered versions before selecting a permanent default. Preserve the ability to add more templates later.
+
+## Pre-publication confirmations — 2026-12-23
+The interview material above is valuable but not automatically approved as first-person public copy. Before launch, confirm the final biography and career timeline against the Portfolio Master, select public-safe leadership stories and personal images, and approve the public contact method. A focused follow-up interview should ask for (1) three defining professional achievements with dates and measurable outcomes, (2) two or three non-negotiable leadership principles with publishable examples, and (3) preferred introduction/closing message. These are open questions, not facts to invent.

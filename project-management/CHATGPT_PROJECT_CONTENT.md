@@ -1,6 +1,6 @@
 > **Maintained by:** ChatGPT  
 > **Update when:** When content/design requirements change  
-> **Last reviewed:** 2026-12-22 (ownership and location only; underlying facts require separate verification)
+> **Last reviewed:** 2026-12-23 (requirements reviewed; visual mockups and photos still need owner approval)
 
 # Mounir.ca — Project Content
 
@@ -22,3 +22,8 @@
 - Generate appropriately sized responsive image variants and modern web formats (such as WebP/AVIF with fallback where needed), balancing visual sharpness with fast loading.
 - Avoid stretching low-resolution files. Upscaling alone cannot restore missing detail; flag assets that require a better original or owner approval before AI enhancement.
 - Check image quality and loading on mobile, tablet, desktop, and high-density screens. Preserve untouched originals in Google Drive and commit approved optimized website assets to GitHub.
+
+## Publication readiness
+- Confirm the authentic portrait and photo selections before public deployment; illustrative mockup faces must not be mistaken for the owner.
+- Obtain approval of final homepage mockup #2 and #4 layouts, public contact channel, and first-person About copy.
+- Use placeholder copy and images during Codex scaffolding rather than guessing facts or publishing private Drive materials.
