@@ -27,3 +27,9 @@
 - Confirm the authentic portrait and photo selections before public deployment; illustrative mockup faces must not be mistaken for the owner.
 - Obtain approval of final homepage mockup #2 and #4 layouts, public contact channel, and first-person About copy.
 - Use placeholder copy and images during Codex scaffolding rather than guessing facts or publishing private Drive materials.
+
+## Approved portrait selections — 2026-12-23
+- Owner approved the recent grey-suit/purple-tie portrait as the professional homepage portrait and the seated white-shirt/dark-vest photograph as the personal homepage alternative.
+- Name the selected website images consistently (e.g. `portrait-professional.webp` and `portrait-personal.webp`), with the source originals preserved. Do not overwrite or delete any existing photos.
+- Owner wants the Drive assets collection and GitHub website assets to align as selected photos are approved. Review and brainstorm from originals first; only later, with explicit approval, clean out unused assets. No cleanup is authorized now.
+- **Asset transfer still pending:** uploaded chat images have not yet been copied into Google Drive or GitHub. Do not claim they are in either folder until verified. Codex must use actual approved image bytes rather than mockup-generated faces.
