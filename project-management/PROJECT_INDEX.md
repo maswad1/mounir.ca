@@ -1,4 +1,4 @@
-# Mounir.ca — Project overview
+# Mounir.ca — Project index
 
 Website code belongs outside `project-management/`. This folder contains the project administrative documents.
 
