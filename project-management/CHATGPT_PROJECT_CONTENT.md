@@ -1,6 +1,6 @@
 > **Maintained by:** ChatGPT  
 > **Update when:** When content/design requirements change  
-> **Last reviewed:** 2026-12-24 (selected gallery assets verified; privacy route recorded)
+> **Last reviewed:** 2026-12-24 (selected gallery assets verified; privacy and meditation tool requirements recorded)
 
 # Mounir.ca — Project Content
 
@@ -39,6 +39,18 @@
 - Cycling: use all nine distinct selected photographs (01–09) verified on main in `src/assets/images/cycling/`. Exclude the duplicate photo 11. Preserve descriptive filenames and avoid presenting numeric file ordering as gallery content.
 - Meditation: the approved nature image is `src/assets/images/meditation/meditation-nature-bodhi-tree-leaves.png`; use it as the chosen meditation visual, preserving original proportions and accessible text treatment. Other reference nature images remain in Drive unless separately approved.
 - Keep original photos in Drive and optimize approved copies for the site; do not publish unrelated personal photographs.
+
+## Meditation — The Journey Within: interactive practice tool
+
+**Owner approved 2026-12-24.** Build an optional, interactive breath-counting and meditation timer on the Meditation/Personal Growth page. Use the approved Bodhi leaves visual as a calm visual backdrop, preserving readable controls and accessible contrast.
+
+- Explain Mounir's personal Zen-inspired practice using nested breath counts: 1-1 through 1-10, then 2-1 through 2-10, and so on. If attention wanders, notice it, choose the most plausible remembered count, and resume instead of requiring a restart. Present this as Mounir's personal practice, not mandatory guidance.
+- Include a customizable meditation timer with start, pause/resume and reset controls. Use 20 minutes as the editable suggested default, consistent with Mounir's personal recommendation, not a clinical threshold.
+- Provide an optional breath-counting control that advances the inner count through ten and then the outer set; allow the practitioner to adjust their remembered count and continue. The visitor may also meditate without interacting or following an externally imposed breathing rhythm.
+- Include an optional gentle, silent breathing animation; make it independently disableable, respect reduced-motion settings, and do not require sound, breath holds or a fixed breathing pace.
+- Ensure keyboard operation, meaningful labels, legible time/count display, responsive layout and accessible focus states. The session should work without requiring account creation or storing personal data.
+- Test timer, pause/resume, reset, nested count transitions, count correction, optional animation, reduced motion, and mobile/tablet/desktop layouts. Keep the tool and its copy in the same shared Meditation page for both homepage designs.
+- This is a **Codex implementation requirement**, not a claim that the feature is already built. Final public copy and release remain subject to owner review.
 
 ## Privacy
 
