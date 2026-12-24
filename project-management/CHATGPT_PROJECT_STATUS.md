@@ -1,10 +1,10 @@
 > **Maintained by:** ChatGPT  
 > **Update when:** After substantive project work or changed blockers  
-> **Last reviewed:** 2026-12-23 (repository structure verified; image/publication readiness remains open)
+> **Last reviewed:** 2026-12-24 (cycling and meditation asset inventory verified)
 
 # Mounir.ca — Project Status
 
-Last reviewed: 2026-12-23. Repository: maswad1/mounir.ca; branch: main.
+Last reviewed: 2026-12-24. Repository: maswad1/mounir.ca; branch: main.
 
 ## Goal
 Build a personal portfolio site using Codex, with switchable homepage designs (#2 Professional/Elegant Light initially selected; #4 Personal/Photographic alternative) sharing the same internal pages. Codex should perform most implementation work.
@@ -57,3 +57,16 @@ Each action has one accountable owner: **Mounir**, **ChatGPT**, or **Codex**. Us
 6. **[Medium | Not Started] Implement photographic alternate and test responsive layouts** — mobile, tablet, desktop; coordinate deployment testing with ChatGPT.
 
 
+
+## Asset checkpoint — 2026-12-24
+- Cycling: all nine selected files (01–09) are present in Drive and GitHub main at `src/assets/images/cycling/`. Their complete downloaded Drive bytes produce identical Git blob SHA-1 hashes to the repository entries. Duplicate 11 is excluded; no missing files in the current Drive Cycle folder. Several originals are large (up to approximately 12 MB); Codex should produce responsive optimized variants before public deployment.
+- Meditation: four reference images exist in Drive. Only the owner-selected Bodhi tree leaves image is in GitHub main, `src/assets/images/meditation/meditation-nature-bodhi-tree-leaves.png`, and its content hash matches the Drive original. Keep the other three reference images in Drive until explicitly selected. No additional image was uploaded in this checkpoint.
+- Portraits: two candidate files exist in both locations by filename; actual published selection and responsive optimization still need verification.
+- Privacy: add the `/privacy` route and footer link, with content reviewed against actual site behavior before publication.
+
+### Repeatable Drive-to-GitHub asset transfer procedure
+1. List intended Drive folder and target GitHub branch directory. Include only explicitly approved assets. Keep originals in Drive and record stable descriptive filenames; do not publish private source IDs or credentials.
+2. Download raw files via the Drive connector's authenticated file reference (not a text fetch or inline base64 response). Retrieve complete bytes into a temporary workspace and verify size and image format. This retrieval was tested against all nine cycling originals and the selected meditation image.
+3. Compute Git blob SHA-1 over the binary bytes (the UTF-8 header `blob <byte_length>\\0` plus bytes); compare it with the destination GitHub directory entry. Skip exact matches. Flag different bytes at an existing path for owner review rather than overwrite silently. For approved optimization, preserve the original, create responsive variants, strip unnecessary metadata, and compare optimized hashes separately.
+4. For genuinely missing approved files, use GitHub blob creation with base64 binary content, then tree creation with current base tree, one commit on a review branch, and a non-forced branch-ref update. Read back the branch/commit and compare each file's Git blob hash with the expected bytes before reporting success. Submit a PR; owner approves merging/deployment. Smaller files can be transferred individually if the connector imposes request limits; never silently drop files.
+5. Today's batch read-back and duplicate detection succeeded for 10 files. No new assets were required, so no new batch write was attempted. Prior single-image uploads succeeded; a multi-image batch write remains unverified. Validate the next approved new batch on a feature branch before calling the workflow fully automated.
