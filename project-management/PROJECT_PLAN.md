@@ -34,8 +34,8 @@ Render wording as real selectable HTML, never baked into a mockup image. Ensure 
 | Page | Direction |
 | --- | --- |
 | About Me | Whole-person profile; use owner-reviewed interview material and approved public facts. |
-| Professional Journey | Career from oilfield engineering through software, telecom and people leadership. Verify dates, credentials and claims against authorized source records. |
-| Leadership | Ethical character, intention, attitude, collaboration and Mounir's interpretations/practical applications of Stephen Covey's Seven Habits; include a dedicated Seven Habits deep dive. |
+| Professional Journey | Career from oilfield engineering through software, telecom and people leadership. Reuse the approved grey-suit portrait and present the career progression as a responsive, accessible HTML timeline. Verify dates, credentials and claims against authorized source records. |
+| Leadership | Ethical character, intention, attitude, collaboration and Mounir's interpretations/practical applications of Stephen Covey's Seven Habits; include a dedicated Seven Habits deep dive. Use the approved conceptual shared-journey visual; it represents leadership through teamwork and mutual growth, not Mounir or his actual colleagues. |
 | Technology / Projects | Showcase approved public projects, descriptions and links. No confidential information. |
 | Cycling / Fitness | “The Road to Freedom”; all nine distinct selected cycling photos. Preserve descriptive names; do not display numeric ordering as gallery content. |
 | Meditation / Personal Growth | “The Journey Within”; Mounir's personal approach to Zen-inspired practice and the approved interactive tool described below. |
@@ -64,7 +64,9 @@ Owner approved 2026-12-24. Build an optional interactive practice tool using the
 | Homepage portraits | Both approved genuine photos verified in Drive and GitHub with matching SHA hashes. Their actual format is WebP (original extension misleadingly `.jpg`); repository paths standardized to `src/assets/images/portraits/portrait-professional.webp` and `src/assets/images/portraits/portrait-personal.webp` without changing image bytes. Original Drive copies preserved. |
 | Cycling | All nine distinct images (01–09) verified on main in `src/assets/images/cycling/`; exclude duplicate photo 11; no reupload. |
 | Meditation | Owner-selected `src/assets/images/meditation/meditation-nature-bodhi-tree-leaves.png` verified in Drive and GitHub with matching bytes. Other nature references remain in Drive unless separately approved. |
-| Professional journey / leadership / technology / community | Select appropriate authentic, public-safe visuals one category at a time; do not assume every picture is already sourced or approved. |
+| Professional Journey | Reuse `src/assets/images/portraits/portrait-professional.webp` with a visual career timeline; no duplicate photo needed. Owner approved 2026-12-24. |
+| Leadership | Owner approved conceptual visual direction 2026-12-24. Generated illustration selected for that direction: `src/assets/images/portfolio/leadership-shared-journey.webp`, optimized from the original PNG kept in [Drive/Pictures/Leadership](https://drive.google.com/drive/folders/1AgT_hzzgiuq1nref4GBUQGrsU5P7fU8t). A group walking forward together toward sunrise symbolizes guidance, cooperation and growth. Do not present it as a real workplace image or identify the people as Mounir or his team. |
+| Technology / projects and community | Next asset categories; select appropriate authentic, public-safe visuals one category at a time. |
 
 **Asset rules:** Preserve original high-resolution photos in Google Drive; commit only approved optimized website copies to GitHub. Use crisp responsive crops/variants and WebP/AVIF with fallback where appropriate, preserving identity and approved composition. Avoid upscaling poor originals; flag needed replacements or AI enhancement for approval. Verify display on mobile/tablet/desktop and high-density screens. Do not overwrite/delete originals, use generated mockup portraits as actual photos, or publish unrelated/private photos. No cleanup of unused originals without explicit approval.
 
@@ -84,7 +86,7 @@ Maintain this as one concise project-level plan, with one accountable owner per 
 
 | Priority | Owner | Next action / state |
 | --- | --- | --- |
-| High | ChatGPT | Both real portraits and both selected reference mockups verified and in GitHub. Continue remaining photo categories, starting with the Professional Journey / Leadership image selection. |
+| High | ChatGPT | Both homepage mockups, real portraits, cycling and meditation images ready. Professional Journey / Leadership visual direction completed; continue remaining photo categories, starting with Technology / Projects. |
 | High | Codex | Inspect repository source, framework/build/CI; scaffold a non-public reviewable preview on a feature branch. Implement BOTH homepage styles and switch, using live text for Seneca quote and shared internal pages. Test style switching and responsive/accessibility. |
 | High | Mounir | Compare working homepage designs, confirm final default and public copy/asset permissions. Confirm missing facts and approved contact details when requested, one decision at a time. |
 | Medium | ChatGPT | Continue remaining photo categories and page content one at a time with Mounir’s approval; verify public-safe facts from authorized sources. |
