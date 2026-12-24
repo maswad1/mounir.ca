@@ -7,7 +7,7 @@
 ## Responsibilities
 - `project-management/MOUNIR_ABOUT.md`: Mounir approves personal information; ChatGPT maintains drafts.
 - `project-management/CHATGPT_*.md`: ChatGPT maintains project status, requirements, Google Drive references, and technical setup.
-- `project-management/CODEX_*.md`: Codex maintains implementation notes and development changelog.
+- `project-management/CODEX_PROGRESS.md`: Codex maintains its single rolling development handoff. No separate changelog or implementation journal; see `AGENTS.md` for the update rules.
 - Root `AGENTS.md`: ChatGPT maintains the single canonical development-agent instructions; `project-management/PROJECT_INDEX.md` is navigation only.
 - Website source code and tests: Codex implements and verifies. Prefer `src/` for application code once the framework is chosen; keep framework-required root files and public assets in their appropriate locations.
 - Root `CNAME`: GitHub Pages custom domain configuration.

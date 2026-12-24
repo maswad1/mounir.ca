@@ -8,7 +8,6 @@ Website code belongs outside `project-management/`. This folder contains the pro
 - [CHATGPT_TECHNICAL_SETUP.md](CHATGPT_TECHNICAL_SETUP.md) — Domain, DNS and hosting reference.
 - [CHATGPT_GOOGLE_DRIVE_REFERENCE.md](CHATGPT_GOOGLE_DRIVE_REFERENCE.md) — Locations of original assets and references.
 - [CHATGPT_PROJECT_GUIDELINES.md](CHATGPT_PROJECT_GUIDELINES.md) — Ownership and publication rules.
-- [CODEX_CHANGELOG.md](CODEX_CHANGELOG.md) — Codex implementation change history.
-- [CODEX_IMPLEMENTATION_NOTES.md](CODEX_IMPLEMENTATION_NOTES.md) — Architecture and implementation notes.
+- [CODEX_PROGRESS.md](CODEX_PROGRESS.md) — Codex's single rolling development handoff: current verified state and immediate next step.
 
 Root files: [AGENTS.md](../AGENTS.md) is the single authoritative development-agent instruction file (how to work); `CNAME` configures the GitHub Pages custom domain.
