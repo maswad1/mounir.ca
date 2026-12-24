@@ -17,7 +17,7 @@ Build an authentic personal portfolio showing Mounir Aswad’s whole life: profe
 | #2 Professional / Elegant Hero Light | `SELECTED_Mockup-02-Elegant-Hero-Light-Seneca.png` | Grey suit and purple tie | Provisional first-visit default |
 | #4 Personal / Full Background Overlay | `SELECTED_Mockup-04-Full-Background-Overlay-Seneca.png` | Seated white shirt and dark vest | Alternate selectable homepage |
 
-Both files were verified in `Mounir.ca/01 - assets-originals/Mockups` on 2026-12-24. That folder contains the original seven reference PNGs, including the two selected Seneca variants. Treat the PNGs as visual design references, not production portraits or entire finished pages. Preserve them unchanged. The illustrated faces in mockups are not the owner; use his two approved authentic portraits as separate assets. The direction and ability to switch are confirmed; exact final typography, spacing and composition will be reviewed in the implemented preview. The two selected reference PNGs were not verified in GitHub; provide Codex with authorized access to them before finishing the design. Do not publish a private reference file without approval.
+Both files were verified in `Mounir.ca/01 - assets-originals/Mockups` on 2026-12-24. That folder contains the original seven reference PNGs, including the two selected Seneca variants. Treat the PNGs as visual design references, not production portraits or entire finished pages. Preserve them unchanged. The illustrated faces in mockups are not the owner; use his two approved authentic portraits as separate assets. The direction and ability to switch are confirmed; exact final typography, spacing and composition will be reviewed in the implemented preview. GitHub's `project-management/design-mockups/` directory currently contains only a placeholder; both selected reference PNGs still need authorized transfer there so Codex has the original designs. Do not publish a private reference file without approval.
 
 **Switch behavior and acceptance criteria**
 - Provide an obvious but elegant, accessible Professional/Personal switch. Both designs must be working implementations with an actual reversible switch, not merely screenshots.
@@ -60,8 +60,8 @@ Owner approved 2026-12-24. Build an optional interactive practice tool using the
 
 | Image category | Current verified state / next action |
 | --- | --- |
-| Homepage design mockups | Two selected Seneca variants verified in Drive Mockups; GitHub reference transfer not verified. Build both from the references. |
-| Homepage portraits | Two genuine portraits approved; source files in Drive originals. Actual GitHub paths/bytes not verified; expected sample names `portrait-professional.webp` and `portrait-personal.webp`. Verify actual destination before copying approved optimized variants. |
+| Homepage design mockups | Two selected Seneca variants verified in Drive Mockups; GitHub `project-management/design-mockups/` is empty except for its placeholder. Obtain approval to copy both reference PNGs to that public repository; build both from the references. |
+| Homepage portraits | Both approved genuine photos verified in Drive and GitHub with matching SHA hashes. Their actual format is WebP (original extension misleadingly `.jpg`); repository paths standardized to `src/assets/images/portraits/portrait-professional.webp` and `src/assets/images/portraits/portrait-personal.webp` without changing image bytes. Original Drive copies preserved. |
 | Cycling | All nine distinct images (01–09) verified on main in `src/assets/images/cycling/`; exclude duplicate photo 11; no reupload. |
 | Meditation | Owner-selected `src/assets/images/meditation/meditation-nature-bodhi-tree-leaves.png` verified in Drive and GitHub with matching bytes. Other nature references remain in Drive unless separately approved. |
 | Professional journey / leadership / technology / community | Select appropriate authentic, public-safe visuals one category at a time; do not assume every picture is already sourced or approved. |
@@ -84,7 +84,7 @@ Maintain this as one concise project-level plan, with one accountable owner per 
 
 | Priority | Owner | Next action / state |
 | --- | --- | --- |
-| High | ChatGPT | Confirm repository locations of the two selected homepage reference mockups and real portraits; transfer approved missing files or make design references accessible to Codex without publishing private material. |
+| High | ChatGPT | Both real portraits verified; obtain authorization to copy the two selected reference mockups to GitHub so Codex has the designs. Proceed with the remaining photo categories one at a time. |
 | High | Codex | Inspect repository source, framework/build/CI; scaffold a non-public reviewable preview on a feature branch. Implement BOTH homepage styles and switch, using live text for Seneca quote and shared internal pages. Test style switching and responsive/accessibility. |
 | High | Mounir | Compare working homepage designs, confirm final default and public copy/asset permissions. Confirm missing facts and approved contact details when requested, one decision at a time. |
 | Medium | ChatGPT | Continue remaining photo categories and page content one at a time with Mounir’s approval; verify public-safe facts from authorized sources. |
