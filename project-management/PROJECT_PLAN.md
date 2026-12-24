@@ -80,16 +80,16 @@ Owner approved 2026-12-24. Build an optional interactive practice tool using the
 
 ## 6. Current priorities and ownership
 
-Maintain this as one concise project-level plan. Codex records only actual development state and immediate next development action in `CODEX_PROGRESS.md`. Resolve issues promptly; do not create a second technical progress log here.
+Maintain this as one concise project-level plan, with one accountable owner per action. Codex records only actual development state and immediate next development action in `CODEX_PROGRESS.md`. Resolve issues promptly; do not create a second technical progress log here.
 
 | Priority | Owner | Next action / state |
 | --- | --- | --- |
 | High | ChatGPT | Confirm repository locations of the two selected homepage reference mockups and real portraits; transfer approved missing files or make design references accessible to Codex without publishing private material. |
 | High | Codex | Inspect repository source, framework/build/CI; scaffold a non-public reviewable preview on a feature branch. Implement BOTH homepage styles and switch, using live text for Seneca quote and shared internal pages. Test style switching and responsive/accessibility. |
 | High | Mounir | Compare working homepage designs, confirm final default and public copy/asset permissions. Confirm missing facts and approved contact details when requested, one decision at a time. |
-| Medium | ChatGPT + Mounir | Continue remaining photo categories and page content one at a time, verify public-safe facts from authorized sources. |
+| Medium | ChatGPT | Continue remaining photo categories and page content one at a time with Mounir’s approval; verify public-safe facts from authorized sources. |
 | Medium | Codex | Build shared pages, approved meditation tool and privacy route; optimize website asset loading, verify tests and accessibility. |
-| Medium | ChatGPT + Codex | Verify GitHub Pages live build, DNS/root/www/HTTPS before release. |
-| Medium | ChatGPT + Mounir | Complete authorized backup setup and verify successful backup; not operational yet. |
+| Medium | ChatGPT | Coordinate with Codex to verify GitHub Pages live build, DNS/root/www/HTTPS before release. |
+| High | ChatGPT | Coordinate any required owner authorization to complete backup setup and verify successful backup; not operational yet. |
 
 Codex works through feature branches and PRs, with owner approval before merge or release. See `AGENTS.md` for working rules. No changes to unrelated repositories, DNS, credentials or public deployment without authorization.
