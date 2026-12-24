@@ -6,7 +6,7 @@
 
 Source folder: Mounir.ca in the owner's Google Drive. Use authorized Drive access; do not publish private file IDs or personal/corporate source records.
 
-- `01 - assets-originals/Mockups` — seven homepage concept/reference PNGs reported in the prior inventory; the two selected Seneca variants (#2 Professional and #4 Personal) are verified in Drive and both are to be implemented per PROJECT_PLAN.md.
+- `01 - assets-originals/Mockups` — seven homepage concept/reference PNGs reported in the prior inventory; the original visual references are verified in Drive; consult PROJECT_PLAN.md for the current selected designs rather than duplicating the selection here.
 - `01 - assets-originals/Pictures` — source photographs, including Cycle and Meditation; verify current subfolders and original resolution before use.
 - `01 - notes` — `Mounir.ca — Project Structure & Links` (short GitHub index) and `Mounir.ca — Chat Pickup` (disposable session handoff).
 - Portfolio Master and résumé — existing Drive source records; confirm publication permission and reconcile facts into `MOUNIR_ABOUT.md`.
