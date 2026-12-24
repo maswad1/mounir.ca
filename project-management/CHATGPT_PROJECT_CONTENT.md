@@ -1,6 +1,6 @@
 > **Maintained by:** ChatGPT  
 > **Update when:** When content/design requirements change  
-> **Last reviewed:** 2026-12-23 (requirements reviewed; visual mockups and photos still need owner approval)
+> **Last reviewed:** 2026-12-24 (selected gallery assets verified; privacy route recorded)
 
 # Mounir.ca — Project Content
 
@@ -32,4 +32,15 @@
 - Owner approved the recent grey-suit/purple-tie portrait as the professional homepage portrait and the seated white-shirt/dark-vest photograph as the personal homepage alternative.
 - Name the selected website images consistently (e.g. `portrait-professional.webp` and `portrait-personal.webp`), with the source originals preserved. Do not overwrite or delete any existing photos.
 - Owner wants the Drive assets collection and GitHub website assets to align as selected photos are approved. Review and brainstorm from originals first; only later, with explicit approval, clean out unused assets. No cleanup is authorized now.
-- **Asset transfer still pending:** uploaded chat images have not yet been copied into Google Drive or GitHub. Do not claim they are in either folder until verified. Codex must use actual approved image bytes rather than mockup-generated faces.
+- **Asset transfer:** the two descriptively named portrait candidates were located in the Drive originals folder. Their exact GitHub paths and bytes have not been verified; do not claim their transfer is complete. Codex must use actual approved image bytes rather than mockup-generated faces.
+
+## Cycling and meditation gallery selections — 2026-12-24
+
+- Cycling: use all nine distinct selected photographs (01–09) verified on main in `src/assets/images/cycling/`. Exclude the duplicate photo 11. Preserve descriptive filenames and avoid presenting numeric file ordering as gallery content.
+- Meditation: the approved nature image is `src/assets/images/meditation/meditation-nature-bodhi-tree-leaves.png`; use it as the chosen meditation visual, preserving original proportions and accessible text treatment. Other reference nature images remain in Drive unless separately approved.
+- Keep original photos in Drive and optimize approved copies for the site; do not publish unrelated personal photographs.
+
+## Privacy
+
+- Include a dedicated `/privacy` route, accessible through the shared site navigation/footer in both homepage styles.
+- Draft the privacy notice against the actual site implementation and approved contact details; do not invent analytics, tracking, cookies, retention, or sharing practices. Obtain owner review before public launch.
