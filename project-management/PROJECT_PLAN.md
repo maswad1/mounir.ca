@@ -1,0 +1,95 @@
+# Mounir.ca — Master Project Plan
+
+> **Maintained by:** ChatGPT with Mounir's decisions; all collaborators read this plan.  
+> **Last reviewed:** 2026-12-24  
+> **Purpose:** The single shared source of truth for what we are building, approved requirements, major decisions, asset readiness and the next project priorities. Update this file when the plan changes; do not maintain a separate requirements or status plan. Codex maintains only its rolling technical handoff in `CODEX_PROGRESS.md`. Working rules are in root `AGENTS.md`; the other files are supporting references, not parallel plans.
+
+## 1. Project goal
+
+Build an authentic personal portfolio showing Mounir Aswad’s whole life: professional journey, ethical leadership, technology, cycling, meditation, community, and personal development. The site should be professional, welcoming, responsive, accessible and easy for the owner to evolve. Codex implements the website; Mounir approves decisions, public content and release. GitHub repository: https://github.com/maswad1/mounir.ca.
+
+## 2. Homepage — two selectable designs (confirmed)
+
+**Build BOTH selected homepage designs. Do not choose one and discard the other.**
+
+| Design | Reference mockup in Google Drive | Portrait | Role |
+| --- | --- | --- | --- |
+| #2 Professional / Elegant Hero Light | `SELECTED_Mockup-02-Elegant-Hero-Light-Seneca.png` | Grey suit and purple tie | Provisional first-visit default |
+| #4 Personal / Full Background Overlay | `SELECTED_Mockup-04-Full-Background-Overlay-Seneca.png` | Seated white shirt and dark vest | Alternate selectable homepage |
+
+Both files were verified in `Mounir.ca/01 - assets-originals/Mockups` on 2026-12-24. That folder contains the original seven reference PNGs, including the two selected Seneca variants. Treat the PNGs as visual design references, not production portraits or entire finished pages. Preserve them unchanged. The illustrated faces in mockups are not the owner; use his two approved authentic portraits as separate assets. The direction and ability to switch are confirmed; exact final typography, spacing and composition will be reviewed in the implemented preview. The two selected reference PNGs were not verified in GitHub; provide Codex with authorized access to them before finishing the design. Do not publish a private reference file without approval.
+
+**Switch behavior and acceptance criteria**
+- Provide an obvious but elegant, accessible Professional/Personal switch. Both designs must be working implementations with an actual reversible switch, not merely screenshots.
+- Switch the homepage presentation only — composition, image treatment, color/visual style as appropriate. The internal pages, shared navigation, content and functionality are identical; do not build duplicate versions of internal pages.
+- Remember the chosen homepage style when visitors return to the homepage or refresh (proposed simple local preference, no account needed). On first visit, #2 is the provisional default until Mounir compares the working designs. Reflect actual preference storage in the privacy notice if used.
+- Build both in maintainable shared components with independently defined presentation, so future homepage styles can be added without duplicating content.
+- Test both styles and switching on mobile, tablet and desktop, with keyboard navigation, visible focus, legible contrast and reduced-motion support.
+
+**Hero quote:** “It is not that we have a short time to live, but that we waste a lot of it.” — Seneca.
+Render wording as real selectable HTML, never baked into a mockup image. Ensure the quote is prominent near the authentic portrait; use appropriate font size, line spacing, contrast and subtle overlay if needed without obscuring the face, navigation, other important images or the switch. Review final typography and photographic crop in both live previews.
+
+## 3. Shared site pages and required content
+
+| Page | Direction |
+| --- | --- |
+| About Me | Whole-person profile; use owner-reviewed interview material and approved public facts. |
+| Professional Journey | Career from oilfield engineering through software, telecom and people leadership. Verify dates, credentials and claims against authorized source records. |
+| Leadership | Ethical character, intention, attitude, collaboration and Mounir's interpretations/practical applications of Stephen Covey's Seven Habits; include a dedicated Seven Habits deep dive. |
+| Technology / Projects | Showcase approved public projects, descriptions and links. No confidential information. |
+| Cycling / Fitness | “The Road to Freedom”; all nine distinct selected cycling photos. Preserve descriptive names; do not display numeric ordering as gallery content. |
+| Meditation / Personal Growth | “The Journey Within”; Mounir's personal approach to Zen-inspired practice and the approved interactive tool described below. |
+| Community | Approved personal values, volunteering and Syrian awareness/community involvement. Use verified, public-safe material. |
+| Contact | Only use the owner's approved public contact channel. |
+| Privacy | Dedicated `/privacy` route accessible from the shared navigation/footer in both homepage styles. Describe the actual implementation, including local design preference storage if used; do not invent analytics, cookies, retention, tracking or sharing practices. Obtain owner review before release. |
+
+Use [MOUNIR_ABOUT.md](MOUNIR_ABOUT.md) for interview source material and biography drafts, rather than duplicating the interviews here. Use placeholder copy/images during scaffolding when approval or facts are missing. The same pages and content serve both homepage styles.
+
+### Meditation — The Journey Within: approved interactive practice tool
+
+Owner approved 2026-12-24. Build an optional interactive practice tool using the Bodhi leaves image as a calm visual backdrop with readable controls and accessible contrast.
+
+- Explain Mounir's personal Zen-inspired counting: 1-1 through 1-10, then 2-1 through 2-10, and so on. If attention wanders, notice it, estimate the remembered count and resume rather than requiring restart; present it as a personal practice.
+- Customizable timer: suggested editable 20-minute default, start, pause/resume and reset. The recommendation is personal, not a clinical threshold.
+- Optional breath count: advance inner count through ten and then the outer set; permit correction and continuation. Allow a session without interacting or following an imposed breath rhythm.
+- Optional gentle silent breathing animation, independently disableable; respect reduced motion. No sound, forced breath holds or fixed breathing pace.
+- Keyboard operation, meaningful labels, legible time/count, visible focus and responsive design; no account or collection of personal session data required.
+- Test timer controls, nested transitions, count correction, animation/reduced motion, mobile/tablet/desktop. Keep the same tool shared by both homepage designs. This is a requirement, not a claim of completed implementation.
+
+## 4. Asset plan and readiness
+
+| Image category | Current verified state / next action |
+| --- | --- |
+| Homepage design mockups | Two selected Seneca variants verified in Drive Mockups; GitHub reference transfer not verified. Build both from the references. |
+| Homepage portraits | Two genuine portraits approved; source files in Drive originals. Actual GitHub paths/bytes not verified; expected sample names `portrait-professional.webp` and `portrait-personal.webp`. Verify actual destination before copying approved optimized variants. |
+| Cycling | All nine distinct images (01–09) verified on main in `src/assets/images/cycling/`; exclude duplicate photo 11; no reupload. |
+| Meditation | Owner-selected `src/assets/images/meditation/meditation-nature-bodhi-tree-leaves.png` verified in Drive and GitHub with matching bytes. Other nature references remain in Drive unless separately approved. |
+| Professional journey / leadership / technology / community | Select appropriate authentic, public-safe visuals one category at a time; do not assume every picture is already sourced or approved. |
+
+**Asset rules:** Preserve original high-resolution photos in Google Drive; commit only approved optimized website copies to GitHub. Use crisp responsive crops/variants and WebP/AVIF with fallback where appropriate, preserving identity and approved composition. Avoid upscaling poor originals; flag needed replacements or AI enhancement for approval. Verify display on mobile/tablet/desktop and high-density screens. Do not overwrite/delete originals, use generated mockup portraits as actual photos, or publish unrelated/private photos. No cleanup of unused originals without explicit approval.
+
+**Transfer readiness:** Five-photo automated on-demand transfer tested on an isolated historical-base branch (PR #10 documentation merged). All upload SHA hashes matched originals; three independent readbacks succeeded, two large 9.52 and 12.06 MB files had readback transport limits but their committed paths were verified. Never merge the test branch `test/drive-batch-transfer-2026-12-24` into main. The exact reusable method is in [CHATGPT_TECHNICAL_SETUP.md](CHATGPT_TECHNICAL_SETUP.md), not repeated here. No scheduled synchronization established. [CHATGPT_GOOGLE_DRIVE_REFERENCE.md](CHATGPT_GOOGLE_DRIVE_REFERENCE.md) identifies source folders.
+
+## 5. Source of truth and release readiness
+
+- GitHub is the single website source of truth: repository code, approved content, optimized assets and project plan. Drive holds original photos, private reference materials and independent backups; do not recreate the deleted Drive SRC snapshot or competing editable source.
+- GitHub Pages/custom domain deployment is intended, not independently verified. Namespro confirmed GitHub-related routing records; actual DNS/root/www/HTTPS and build/deployment still require verification. No DNS changes authorized; technical facts live in [CHATGPT_TECHNICAL_SETUP.md](CHATGPT_TECHNICAL_SETUP.md).
+- GitHub-to-Drive daily mirror was prepared in draft PR #1 but is not operational. Google authorization, Actions secret and folder variable, merge and successful verification needed; see technical reference.
+- Repository instructions and documentation consolidation completed. Codex may start scaffolding and non-public previews with placeholders on a separate feature branch, but the actual website framework, build, tests and deployment remain to be inspected. Do not assume a live website exists.
+- Public launch requires owner review of the real working designs, portrait/remaining image permissions, final first-person About/leadership claims, public contact information, verified career/public project facts, privacy notice, responsive/accessibility and deployment checks. Never publish unapproved personal or confidential source records.
+
+## 6. Current priorities and ownership
+
+Maintain this as one concise project-level plan. Codex records only actual development state and immediate next development action in `CODEX_PROGRESS.md`. Resolve issues promptly; do not create a second technical progress log here.
+
+| Priority | Owner | Next action / state |
+| --- | --- | --- |
+| High | ChatGPT | Confirm repository locations of the two selected homepage reference mockups and real portraits; transfer approved missing files or make design references accessible to Codex without publishing private material. |
+| High | Codex | Inspect repository source, framework/build/CI; scaffold a non-public reviewable preview on a feature branch. Implement BOTH homepage styles and switch, using live text for Seneca quote and shared internal pages. Test style switching and responsive/accessibility. |
+| High | Mounir | Compare working homepage designs, confirm final default and public copy/asset permissions. Confirm missing facts and approved contact details when requested, one decision at a time. |
+| Medium | ChatGPT + Mounir | Continue remaining photo categories and page content one at a time, verify public-safe facts from authorized sources. |
+| Medium | Codex | Build shared pages, approved meditation tool and privacy route; optimize website asset loading, verify tests and accessibility. |
+| Medium | ChatGPT + Codex | Verify GitHub Pages live build, DNS/root/www/HTTPS before release. |
+| Medium | ChatGPT + Mounir | Complete authorized backup setup and verify successful backup; not operational yet. |
+
+Codex works through feature branches and PRs, with owner approval before merge or release. See `AGENTS.md` for working rules. No changes to unrelated repositories, DNS, credentials or public deployment without authorization.

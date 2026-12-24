@@ -5,7 +5,7 @@
 > **Purpose:** A concise rolling snapshot for resuming development. Replace stale entries; no accumulated log. Follow root `AGENTS.md`.
 
 ## Current state
-- Project requirements and approved asset references are in `CHATGPT_PROJECT_CONTENT.md`; owner-level decisions and readiness are in `CHATGPT_PROJECT_STATUS.md`.
+- Read `PROJECT_PLAN.md` as the single shared plan for requirements, approved assets, owner-level decisions, readiness and priorities.
 - Actual website framework, source implementation, build and deployment have not been verified in the prior Codex records. Inspect the repository and CI before claiming progress. Retain root configuration, including `CNAME`; domain/hosting information is in `CHATGPT_TECHNICAL_SETUP.md`.
 
 ## Most recent verified checks
