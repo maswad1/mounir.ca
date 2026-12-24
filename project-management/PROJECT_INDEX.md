@@ -10,6 +10,5 @@ Website code belongs outside `project-management/`. This folder contains the pro
 - [CHATGPT_PROJECT_GUIDELINES.md](CHATGPT_PROJECT_GUIDELINES.md) — Ownership and publication rules.
 - [CODEX_CHANGELOG.md](CODEX_CHANGELOG.md) — Codex implementation change history.
 - [CODEX_IMPLEMENTATION_NOTES.md](CODEX_IMPLEMENTATION_NOTES.md) — Architecture and implementation notes.
-- [AGENT_INSTRUCTIONS.md](AGENT_INSTRUCTIONS.md) — Detailed development agent instructions.
 
-`CNAME` and a short `AGENTS.md` remain at the root for GitHub Pages and Codex.
+Root files: [AGENTS.md](../AGENTS.md) is the single authoritative development-agent instruction file (how to work); `CNAME` configures the GitHub Pages custom domain.
