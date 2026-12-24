@@ -1,10 +1,10 @@
 > **Maintained by:** ChatGPT  
 > **Update when:** After substantive project work or changed blockers  
-> **Last reviewed:** 2026-12-23 (repository structure verified; image/publication readiness remains open)
+> **Last reviewed:** 2026-12-24 (cycling and meditation asset inventory verified; transfer workflow tested)
 
 # Mounir.ca — Project Status
 
-Last reviewed: 2026-12-23. Repository: maswad1/mounir.ca; branch: main.
+Last reviewed: 2026-12-24. Repository: maswad1/mounir.ca; branch: main.
 
 ## Goal
 Build a personal portfolio site using Codex, with switchable homepage designs (#2 Professional/Elegant Light initially selected; #4 Personal/Photographic alternative) sharing the same internal pages. Codex should perform most implementation work.
@@ -18,6 +18,12 @@ Build a personal portfolio site using Codex, with switchable homepage designs (#
 - Namespro support ticket 790547096, replies dated Dec 12–14, confirms `mounir.ca`, `abir.ca`, and `freesyrians.ca` have four apex A records and one www CNAME associated with GitHub; screenshots of zone records were supplied at `https://www.namespro.ca/tmp/img/20261214-130322-F7ZfLp.png` (mounir.ca), `https://www.namespro.ca/tmp/img/20261214-130357-5DRdTP.png` (abir.ca), and `https://www.namespro.ca/tmp/img/20261214-130322-8o8RXG.png` (freesyrians.ca). Exact values in screenshots, authoritative nameservers, live website resolution and HTTPS still require independent verification. No DNS changes authorized.
 - Namespro also confirms `freesyrians.ca` email MX `mailroot8.namespro.ca`, SPF `v=spf1 a mx include:_spf.mailroots.namespro.ca ~all`, DMARC `v=DMARC1; p=none;`, and configured forwarding of `info@freesyrians.ca` to `maswad@gmail.com`. Delivery/sending not independently tested. `freesyrians.msoftsolutions.com` has no DNS records and is not resolvable. **Decision 2026-12-17: not needed; retired from project plans.** No DNS removal or changes required; leave nonexistent subdomain alone. This does not affect `freesyrians.ca` or `msoftsolutions.com`. Do not recreate or configure it unless Mounir explicitly requests it. `msoftsolutions.com` root/www forward to `https://mouniraswad.blogspot.com/`. `dailyhubapp.ca` and `thedailyhubapp.com` are parked without custom records.
 - Namespro expiry dates: `dailyhubapp.ca` 2027-10-16; `msoftsolutions.com` 2027-11-08; `thedailyhubapp.com` 2028-10-27; `freesyrians.ca` 2029-01-09; `abir.ca` 2032-06-05; `mounir.ca` 2033-01-06.
+
+## Asset readiness — 2026-12-24
+- All nine selected cycling images (01–09) are confirmed in `src/assets/images/cycling/` on main, including the eight added after commit 90358c7906d449a5eeb4234fc31696e837d452bf. The duplicate photo 11 is not part of the approved set. Do not reupload existing files.
+- Owner-selected Bodhi tree leaves meditation image is present in both Drive and GitHub at `src/assets/images/meditation/meditation-nature-bodhi-tree-leaves.png`. The downloaded original and repository object match byte-for-byte.
+- Verified connector-based streamed Drive download, local Git object hash calculation, and GitHub binary blob creation on an already-present cycling image. No duplicate file was created. Large images (cycling 01 and 08) exceeded the binary readback connector's transport capacity; their committed paths were verified via the commit comparison. See technical setup for the reusable batch procedure and remaining limitations.
+- Remaining work: test an actual new multi-asset transfer on an approved batch with commit and branch readback; optimize images for the website as needed; build and verify the /privacy route. No site deployment or automatic file synchronization has been performed.
 
 ## Source of Truth and Backups
 - **GitHub is the single source of truth** for website source code, published content, implementation instructions, and optimized approved images. Codex works against GitHub. Avoid two separately editable masters.
