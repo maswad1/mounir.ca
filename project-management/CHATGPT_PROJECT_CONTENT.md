@@ -1,6 +1,6 @@
 > **Maintained by:** ChatGPT  
 > **Update when:** When content/design requirements change  
-> **Last reviewed:** 2026-12-23 (requirements reviewed; visual mockups and photos still need owner approval)
+> **Last reviewed:** 2026-12-24 (asset inventory and privacy route requirement reviewed)
 
 # Mounir.ca — Project Content
 
@@ -32,4 +32,9 @@
 - Owner approved the recent grey-suit/purple-tie portrait as the professional homepage portrait and the seated white-shirt/dark-vest photograph as the personal homepage alternative.
 - Name the selected website images consistently (e.g. `portrait-professional.webp` and `portrait-personal.webp`), with the source originals preserved. Do not overwrite or delete any existing photos.
 - Owner wants the Drive assets collection and GitHub website assets to align as selected photos are approved. Review and brainstorm from originals first; only later, with explicit approval, clean out unused assets. No cleanup is authorized now.
-- **Asset transfer still pending:** uploaded chat images have not yet been copied into Google Drive or GitHub. Do not claim they are in either folder until verified. Codex must use actual approved image bytes rather than mockup-generated faces.
+- **Asset inventory:** two portrait candidate files are present in both Drive and GitHub; ensure the final hero uses the approved portrait rather than the mockup-generated faces. Nine selected cycling photos and the selected Bodhi leaves image are byte-for-byte verified in both locations.
+
+## Privacy page
+- Include a dedicated `/privacy` route and a clearly labeled Privacy link in the site footer, accessible in both homepage styles and on mobile.
+- Codex must ensure the route is directly accessible after deployment, including page refresh on the configured host.
+- Draft the policy based on the actual site's data collection, forms, analytics, cookies, hosting and contact method. Do not imply practices that have not been verified. Obtain owner approval before publishing the policy or introducing data collection.
