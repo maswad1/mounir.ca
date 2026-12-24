@@ -1,6 +1,6 @@
 > **Maintained by:** ChatGPT  
 > **Update when:** After substantive project work or changed blockers  
-> **Last reviewed:** 2026-12-24 (cycling and meditation asset inventory verified; transfer workflow tested)
+> **Last reviewed:** 2026-12-24 (cycling/meditation inventory verified; batch transfer tested end-to-end)
 
 # Mounir.ca — Project Status
 
@@ -22,8 +22,9 @@ Build a personal portfolio site using Codex, with switchable homepage designs (#
 ## Asset readiness — 2026-12-24
 - All nine selected cycling images (01–09) are confirmed in `src/assets/images/cycling/` on main, including the eight added after commit 90358c7906d449a5eeb4234fc31696e837d452bf. The duplicate photo 11 is not part of the approved set. Do not reupload existing files.
 - Owner-selected Bodhi tree leaves meditation image is present in both Drive and GitHub at `src/assets/images/meditation/meditation-nature-bodhi-tree-leaves.png`. The downloaded original and repository object match byte-for-byte.
-- Verified connector-based streamed Drive download, local Git object hash calculation, and GitHub binary blob creation on an already-present cycling image. No duplicate file was created. Large images (cycling 01 and 08) exceeded the binary readback connector's transport capacity; their committed paths were verified via the commit comparison. See technical setup for the reusable batch procedure and remaining limitations.
-- Remaining work: test an actual new multi-asset transfer on an approved batch with commit and branch readback; optimize images for the website as needed; build and verify the /privacy route. No site deployment or automatic file synchronization has been performed.
+- Tested a repeatable on-demand batch workflow on an isolated historical-base branch (`test/drive-batch-transfer-2026-12-24`), adding five previously approved images to missing destinations across two commits. All five returned GitHub blob SHAs matched the streamed Drive originals; three destination files (up to 5.10 MB) passed fresh byte readback. The 9.52 MB and 12.06 MB files uploaded successfully and their paths were verified in the committed branch comparison, but binary fetch readback hit transport limits. See technical setup for the exact method.
+- The test branch is for audit only: never merge it into main, where these photos already exist. Main and original Drive files were unchanged. The method is suitable for on-demand agent-run transfers, not a continuously scheduled sync.
+- Remaining work: optimize approved website images as needed, obtain approval for any new assets, and build and verify the /privacy route. No deployment or scheduled synchronization has been performed.
 
 ## Source of Truth and Backups
 - **GitHub is the single source of truth** for website source code, published content, implementation instructions, and optimized approved images. Codex works against GitHub. Avoid two separately editable masters.

@@ -1,6 +1,6 @@
 > **Maintained by:** ChatGPT  
 > **Update when:** When verified Namespro, DNS, hosting, or technical decisions change  
-> **Last reviewed:** 2026-12-24 (asset transfer procedure tested; live DNS/deployment not reverified)
+> **Last reviewed:** 2026-12-24 (five-asset batch transfer tested; live DNS/deployment not reverified)
 
 # Mounir.ca — Technical setup
 
@@ -42,4 +42,26 @@ Use this workflow for Mounir.ca and future website repositories, substituting th
 - Two existing approved images were streamed from Drive, downloaded, and hashed locally. The Bodhi leaves PNG (2,074,086 bytes) and cycling photo 06 (268,165 bytes) both matched their respective GitHub blob SHAs exactly.
 - The local bytes of cycling photo 06 were encoded and submitted to GitHub `create_blob`. The returned SHA matched the existing blob, proving the small binary ingestion step is repeatable; no duplicate destination path or new photo commit was needed.
 - The existing 2026-12-24 main-branch comparison confirms all nine selected cycling paths plus the Bodhi PNG. The two largest cycling files could not be read back through the binary connector owing to transport errors, but are present in the committed change list.
-- End-to-end automated transfer of **new** multiple assets, including large files and tree/commit/ref advancement, has not yet been tested in this session. The earlier successful single-photo commit is documented in the Chat Pickup. This procedure is ready for the next owner-approved batch, but should not yet be described as a fully automated proven pipeline.
+- The earlier single-image transfer was followed by the isolated multi-file trial below.
+
+### End-to-end batch test — 2026-12-24
+
+**Verified:** five selected cycling images already present on main were transferred from Drive to missing destinations on a historical-base test branch. No new personal content was published. The branch is an audit artifact only; never merge it into main.
+
+- Test branch: `test/drive-batch-transfer-2026-12-24`.
+- Historical parent: `90358c7906d449a5eeb4234fc31696e837d452bf`.
+- Three-image commit: `8324f9ebab36099fc5e69e4dc24207bdfb5f29c6`.
+- Two-large-image commit: `cde7f2746a937b027f58485505bd519852834d41`.
+- Branch comparison: exactly five intended added paths in two commits; no unrelated changes. Main remained unchanged.
+
+| Cycling photo | Bytes | Blob SHA matched local | Fresh destination readback |
+| --- | ---: | --- | --- |
+| 06 — Friends bridge | 268,165 | Yes | Yes |
+| 04 — Open road with friend | 1,835,034 | Yes | Yes |
+| 07 — Group three riders | 5,104,221 | Yes | Yes |
+| 08 — Beach break | 9,517,214 | Yes | Transport limit; committed path verified |
+| 01 — Hero bike and sky | 12,061,502 | Yes | Transport limit; committed path verified |
+
+**Reliable agent execution details:** use streamed Drive fetch and a temporary local download for each approved source; check byte count and Git object SHA. For larger binary uploads, read the local file in 196,608-byte (192 KiB) chunks, each divisible by three, and base64-encode each chunk without line wrapping (e.g. `dd if=FILE bs=196608 skip=INDEX count=1 status=none | base64 -w0`). Validate each encoded length against 4 × ceil(chunk byte count / 3), concatenate the ordered chunks in memory, and send the complete base64 string in a single GitHub create_blob call. Do not upload chunks as separate blobs. This avoids truncation of shell tool output. Submit binary blobs sequentially; compare each returned SHA to `git hash-object FILE` before forming the tree. For the tested connector, create_tree accepted the verified parent commit SHA as base_tree_sha; the resulting tree SHA was then usable as the next tree base. Create commit, compare against intended parent before advancing the feature ref, and update ref with expected prior SHA and force=false. Verify the final branch comparison and readback; for large files the exact blob SHA and committed path are evidence of successful upload, but do not claim independent byte readback if the fetch transport fails. Remove temporary images when finished.
+
+No manual user uploads were needed. This verifies the batch transfer mechanism on an isolated branch through 12.06 MB uploads. It is reusable by a connected agent for owner-approved website assets; scheduled background sync, new previously unseen binary assets, and independent readback of the two largest files remain unverified.
