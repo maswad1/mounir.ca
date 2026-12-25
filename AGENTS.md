@@ -2,7 +2,7 @@
 
 > **Maintained by:** ChatGPT (Codex may propose changes via PR)  
 > **Update when:** Ownership, handoff rules, or development workflow changes  
-> **Last reviewed:** 2026-12-24
+> **Last reviewed:** 2026-12-25
 
 This root file is the single authoritative instruction file for development agents working on mounir.ca. At the start of a session, read [PROJECT_PLAN.md](project-management/standard/PROJECT_PLAN.md), the one shared plan for what to build, owner decisions, asset readiness and project priorities. Open supporting references only as needed; [ABOUT.md](project-management/standard/ABOUT.md) includes the repository file map. Read [CODEX_PROGRESS.md](project-management/standard/CODEX_PROGRESS.md) for the last verified development state and immediate next action. Read [ABOUT.md](project-management/standard/ABOUT.md) for site purpose and [PORTFOLIO.md](project-management/project-specific/PORTFOLIO.md) for personal content. Consult technical setup and asset references as needed. Inspect actual source code and recent commits before edits.
 
@@ -20,7 +20,7 @@ This root file is the single authoritative instruction file for development agen
 - Inspect actual framework, build, and hosting before implementation; preserve any required framework entry points. This is the owner-approved organizational standard for this repository and a template for future website projects; do not change other repositories without authorization.
 
 ## Development
-Implement the owner-approved content, design, features and image requirements in [PROJECT_PLAN.md](project-management/standard/PROJECT_PLAN.md). Do not duplicate feature requirements in this file. Build responsive, accessible pages, optimize approved original images, and test layouts/navigation. Mockups are references, not complete webpages. Do not publish unapproved personal content or confidential records.
+Implement the owner-approved content, design, features and image requirements in [PROJECT_PLAN.md](project-management/standard/PROJECT_PLAN.md). Do not duplicate feature requirements in this file. Build responsive, accessible pages, optimize approved original images, and test layouts/navigation. Mockups are references, not complete webpages. Do not publish unapproved personal content or confidential records. This repository is public, including its files, branches and history. Do not commit private source interviews, account details, private Drive links/IDs, sensitive employer or family details, or credentials anywhere in the repository. ChatGPT maintains the raw interview archive privately in Drive and supplies sanitized excerpts through PORTFOLIO.md.
 
 Work on feature branches and submit PRs. For routine documentation updates and specific asset changes already approved by Mounir, complete verification and merge without requesting duplicate approval. Do not merge unapproved implementation changes, make major decisions, or deploy without Mounir's approval. Do not change DNS, external accounts, secrets, or unrelated repositories without authorization. Do not claim tests or deployments without verification. Update only documentation affected by meaningful changes. Consult `PROJECT_PLAN.md` and `TECHNICAL_SETUP.md` for backup, hosting and deployment readiness; do not assume they are operational.
 
