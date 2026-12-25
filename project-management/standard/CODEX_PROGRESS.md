@@ -1,18 +1,14 @@
 # Mounir.ca — Codex progress
 
-> **Maintained by:** Codex
-> **Last refreshed:** 2026-12-24 — documentation consolidated by ChatGPT; implementation not independently verified.
-> **Purpose:** A concise rolling snapshot for resuming development. Replace stale entries; no accumulated log. Follow root `AGENTS.md`.
+> **Maintained by** Codex · Refreshed 2026-12-25 · `feature/portfolio` from `082235e`
+> Replace this snapshot after meaningful implementation work or a changed blocker.
 
 ## Current state
-- Read `PROJECT_PLAN.md` as the single shared plan for requirements, approved assets, owner-level decisions, readiness and priorities.
-- Actual website framework, source implementation, build and deployment have not been verified in the prior Codex records. Inspect the repository and CI before claiming progress. Retain root configuration, including `CNAME`; domain/hosting information is in `TECHNICAL_SETUP.md`.
+- Both homepage styles and 11 shared interior routes are implemented. Professional is the default. The preview uses public-safe draft copy, approved media, original decorative illustrations and a fictional Daily Hub example.
+- Node 24 · `npm ci`, `npm run build`, `npm run preview`. Only `dist/` is for Pages. The PR workflow runs checks without deploying. No merge, deployment or DNS change.
 
-## Most recent verified checks
-- The prior implementation records document planning, not a verified website build or deployment. No build, test or deployment was run for this documentation consolidation.
-
-## Current blocker
-- None confirmed; inspect the actual repository before identifying implementation blockers.
+## Verified checks
+- The build generated 12 static routes. Checked internal links, asset exclusions, both styles and preference persistence in Chromium at 390, 768 and 1440 px. Full regression run in progress.
 
 ## Immediate next action
-- Inspect `main`, existing source, build configuration and CI. Establish the actual implementation state and proceed with the next approved requirement on a reviewable feature branch. Update this file with verified results and the next action.
+- Finish the regression run and submit for owner review. The network policy blocked live LinkedIn and apex/www HTTPS checks. No public contact channel is confirmed. Keep `LINKEDIN_VERIFIED` unset until the CV-listed profile is verified and approved. Confirm Pages configuration before any release.
