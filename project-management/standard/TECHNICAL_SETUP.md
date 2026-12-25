@@ -1,6 +1,6 @@
 > **Maintained by:** ChatGPT  
 > **Update when:** When verified Namespro, DNS, hosting, or technical decisions change  
-> **Last reviewed:** 2026-12-24 (five-asset batch transfer tested; live DNS/deployment not reverified)
+> **Last reviewed:** 2026-12-24 (Namespro correspondence and main source structure rechecked; live DNS/deployment not independently verified)
 
 # Mounir.ca — Technical setup
 
@@ -19,10 +19,10 @@ Namespro confirmed applying the requested changes on 2026-11-19 (ticket 79054587
 - 185.199.111.153
 And www CNAME: maswad1.github.io.
 
-Preserve existing mail/MX and other email-related DNS records. Do not change DNS without authorization. On 2026-12-13, Namespro confirmed four apex A records and one www CNAME associated with GitHub (ticket 790547096), and domain expiry 2033-01-06. The latest reply did not enumerate exact record values or confirm HTTPS. Independent live DNS, GitHub Pages deployment, root/www routing and HTTPS verification remain outstanding. No DNS changes made during this documentation update.
+Preserve existing mail/MX and other email-related DNS records. Do not change DNS without authorization. On 2026-12-13, Namespro confirmed four apex A records and one www CNAME associated with GitHub (ticket 790547096), and domain expiry 2033-01-06. The 2026-12-14 reply supplied DNS screenshots for the three GitHub domains; it did not enumerate exact record values in text or confirm HTTPS. On 2026-12-24, the Nov 19 and Dec 13–14 replies were rechecked. A live DNS lookup could not be completed in the current environment, and GitHub Pages settings require authenticated access (the unauthenticated settings page returned 404). Independent live DNS, GitHub Pages deployment, root/www routing and HTTPS verification remain outstanding. No DNS changes made during this documentation update.
 
 ## Implementation
-Codex will implement the site according to [PROJECT_PLAN.md](PROJECT_PLAN.md), which owns all homepage design decisions. Framework/build pipeline and deployed files are not yet established. Owner-approved repository layout: use `src/` for code only, keep framework-required configuration and `CNAME` at root, and reference approved website media from root `assets/images/` and `assets/videos/`. The selected mockups are in `assets/images/mockups/`; exclude these reference files and administrative documentation from public build output. Configure the eventual framework to resolve these canonical assets without duplicating them. Inspect actual repository contents before implementation. Confirm actual repository configuration before updating this section.
+Codex will implement the site according to [PROJECT_PLAN.md](PROJECT_PLAN.md), which owns all homepage design decisions. Main repository inspected 2026-12-24: only `src/README.md` is present in `src/`, with no framework/build configuration or application source at root. Framework/build pipeline and deployed files are not yet established. This does not block Codex implementation on a feature branch. Owner-approved repository layout: use `src/` for code only, keep framework-required configuration and `CNAME` at root, and reference approved website media from root `assets/images/` and `assets/videos/`. The selected mockups are in `assets/images/mockups/`; exclude these reference files and administrative documentation from public build output. Configure the eventual framework to resolve these canonical assets without duplicating them. Inspect actual repository contents before implementation. Confirm actual repository configuration before updating this section.
 
 ## Reusable Google Drive → GitHub asset transfer procedure
 
