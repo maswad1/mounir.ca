@@ -1,13 +1,12 @@
-> **Maintained by:** Mounir + ChatGPT  
+> **Maintained by:** ChatGPT (Mounir supplies, verifies and approves personal content)  
 > **Update when:** When Mounir supplies, verifies, or approves personal information  
 > **Last reviewed:** 2026-12-23 (reviewed for publication readiness; interview statements remain draft)
 
-# Mounir.ca — About and website content draft
+# Mounir.ca — Mounir Aswad portfolio and interview source
 
 These are draft interpretations of the owner's interview, not final public copy. Verify personal facts before publishing.
 
-## Project Vision
-Mounir.ca is intended to present Mounir Aswad as a whole person: his professional journey and leadership philosophy alongside technology projects, cycling, meditation, personal growth, and community involvement. The site should connect these dimensions in a clear, authentic, and welcoming personal portfolio, with information and personal claims verified before publication. This is a working vision for review, not approved public-facing copy.
+Site purpose is in [ABOUT.md](../standard/ABOUT.md). Current design, site structure, approved features and asset decisions are in [PROJECT_PLAN.md](../standard/PROJECT_PLAN.md). The historical interview record below preserves earlier ideas; newer approved decisions in the master plan take precedence.
 
 ## Cycling — The Road to Freedom
 Cycling represents freedom: open, wide roads, the sky and the road ahead. Prefers road cycling to trails, with attention fully on riding and a sense of distance from routine challenges. Has ridden from Mississauga to Niagara Falls several times, approximately annually, with friends and attention to safety. Cycle photographs are in Drive Assets/Pictures/Cycle.
@@ -20,9 +19,6 @@ Leadership must be grounded in ethics and character. Stephen Covey's Seven Habit
 
 ## Professional Journey
 Use the Portfolio Master and authorized 06 Work and Career materials to build a factual timeline from oilfield work through technology, telecommunications and leadership. Do not disclose confidential company information or infer unverified dates/achievements.
-
-## Site structure
-About Me; Professional Journey; Leadership and dedicated Seven Habits; Technology/Projects; Cycling/Fitness; Meditation/Personal Growth; Community; Contact. Homepage templates #2 and #4 share destination pages.
 
 ## Interview record and design decisions — 2026-12-12
 
