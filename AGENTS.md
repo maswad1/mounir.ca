@@ -8,9 +8,9 @@ This root file is the single authoritative instruction file for development agen
 
 ## Ownership
 - Mounir approves public personal information, major decisions, merges, and deployments.
-- ChatGPT maintains `PROJECT_PLAN.md`, the supporting `CHATGPT_*` references, `MOUNIR_ABOUT.md` drafts subject to Mounir's approval, project navigation, and these agent instructions.
+- ChatGPT maintains `PROJECT_PLAN.md`, the supporting `CHATGPT_*` technical/governance references, `MOUNIR_ABOUT.md` drafts subject to Mounir's approval, project navigation, and these agent instructions.
 - Codex maintains website code, tests and the single rolling `project-management/CODEX_PROGRESS.md` file. Flag hosting/domain changes for ChatGPT to document in `CHATGPT_TECHNICAL_SETUP.md`.
-- GitHub is the source of truth. Google Drive holds original assets, references, and backups when configured.
+- GitHub is the source of truth for website code and requirements. Google Drive holds original assets, references, and backups when configured; its source-location reference is now a dedicated section of the owner's private `Mounir.ca/01 - notes/Mounir.ca — Project Structure & Links` document. Use authorized access when needed; do not maintain a separate Drive reference file.
 
 ## Source code layout
 - Prefer `src/` for website application source code. Codex should create it when implementation begins, and keep application components, pages, and styles there where supported by the chosen framework.
@@ -24,7 +24,7 @@ Implement the owner-approved content, design, features and image requirements in
 Work on feature branches and submit PRs. For routine documentation updates and specific asset changes already approved by Mounir, complete verification and merge without requesting duplicate approval. Do not merge unapproved implementation changes, make major decisions, or deploy without Mounir's approval. Do not change DNS, external accounts, secrets, or unrelated repositories without authorization. Do not claim tests or deployments without verification. Update only documentation affected by meaningful changes. Consult `PROJECT_PLAN.md` and `CHATGPT_TECHNICAL_SETUP.md` for backup, hosting and deployment readiness; do not assume they are operational.
 
 ## Documentation discipline
-Maintain one source of truth per purpose: this file for how agents work, `PROJECT_PLAN.md` for all requirements, design decisions, asset readiness and project-level priorities, `CODEX_PROGRESS.md` for the current development handoff, and the other specialized files only for their stated purpose. Consult `PROJECT_INDEX.md` for navigation. Update only the document affected by a change; do not mirror requirements across files.
+Maintain one source of truth per purpose: this file for how agents work, `PROJECT_PLAN.md` for all requirements, design decisions, asset readiness and project-level priorities, `CODEX_PROGRESS.md` for the current development handoff, and the other specialized files only for their stated purpose. Consult `PROJECT_INDEX.md` for navigation. Update only the document affected by a change; do not mirror requirements across files. After each meaningful ChatGPT project modification, review `PROJECT_PLAN.md`, the owner's Chat Pickup and Project Structure & Links (including Google Drive reference), and `MOUNIR_ABOUT.md`; update affected content only. Codex maintains `CODEX_PROGRESS.md` after its own implementation work.
 
 ## Codex progress handoff
 
