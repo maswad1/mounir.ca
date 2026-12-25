@@ -36,7 +36,7 @@ Render wording as real selectable HTML, never baked into a mockup image. Ensure 
 | About Me | Whole-person profile; use owner-reviewed interview material and approved public facts. |
 | Professional Journey | Career from oilfield engineering through software, telecom and people leadership. Reuse the approved grey-suit portrait and present the career progression as a responsive, accessible HTML timeline. Verify dates, credentials and claims against authorized source records. |
 | Leadership | Ethical character, intention, attitude, collaboration and Mounir's interpretations/practical applications of Stephen Covey's Seven Habits; include a dedicated Seven Habits deep dive. Use the approved conceptual shared-journey visual; it represents leadership through teamwork and mutual growth, not Mounir or his actual colleagues. |
-| Technology / Projects | Showcase approved public projects, descriptions and links. No confidential information. |
+| Technology / Projects | A curated set of public-safe project cards and short case studies connecting technology with time saved, practical outcomes and human benefit. See the draft shortlist below. |
 | Cycling / Fitness | “The Road to Freedom”; all nine distinct selected cycling photos. Preserve descriptive names; do not display numeric ordering as gallery content. |
 | Meditation / Personal Growth | “The Journey Within”; Mounir's personal approach to Zen-inspired practice and the approved interactive tool described below. |
 | Community | Approved personal values, volunteering and Syrian awareness/community involvement. Use verified, public-safe material. |
@@ -44,6 +44,18 @@ Render wording as real selectable HTML, never baked into a mockup image. Ensure 
 | Privacy | Dedicated `/privacy` route accessible from the shared navigation/footer in both homepage styles. Describe the actual implementation, including local design preference storage if used; do not invent analytics, cookies, retention, tracking or sharing practices. Obtain owner review before release. |
 
 Use [MOUNIR_ABOUT.md](MOUNIR_ABOUT.md) for interview source material and biography drafts, rather than duplicating the interviews here. Use placeholder copy/images during scaffolding when approval or facts are missing. The same pages and content serve both homepage styles.
+
+### Technology / Projects — draft portfolio direction
+
+Reviewed the current Professional CV and Professional Portfolio Master in Google Drive on 2026-12-24, alongside the existing owner interview notes. Use these private references to verify the professional narrative; do not copy the CV, contact information, certificate identifiers, internal project artifacts or performance reviews into the website or repository. Historical credentials should not imply active certification without current proof.
+
+**Proposed case-study groupings (draft for owner review before publication):**
+- Enterprise software and systems integration — application development, reusable application tooling and database migration; emphasize practical problem solving and modernization.
+- Solution architecture and technical project leadership — coordinating enterprise bids, translating requirements into feasible solution designs and leading cross-functional estimation. Use generic descriptions; no customer names, internal bid values or diagrams without explicit publication clearance.
+- Operational transformation and automation — telecom process improvement, reporting, audit and cost-control workflows. Describe approach and outcomes at a public-safe level, with no confidential metrics or system screenshots.
+- Personal and community technology — candidate projects include FreeSyrians.ca, the in-development mounir.ca and Abir.ca websites, and a personal productivity app (Daily Hub, proposed for review with demonstration-only data). Verify actual availability and ownership before linking; distinguish developed/ongoing from launched work. Do not disclose private records or internal app data.
+
+Use a compact case-study structure: problem, owner's role, approach, verified public-safe outcome, and lesson. Show authentic approved public-site previews or clearly marked illustrative/synthetic demo visuals where useful; use typographic project cards or abstract icons for enterprise projects rather than private screenshots. No generic stock-photo gallery needed. These are candidate themes, not final approved case studies or images. Final project selection, visuals and metrics require owner review.
 
 ### Meditation — The Journey Within: approved interactive practice tool
 
@@ -66,7 +78,8 @@ Owner approved 2026-12-24. Build an optional interactive practice tool using the
 | Meditation | Owner-selected `src/assets/images/meditation/meditation-nature-bodhi-tree-leaves.png` verified in Drive and GitHub with matching bytes. Other nature references remain in Drive unless separately approved. |
 | Professional Journey | Reuse `src/assets/images/portraits/portrait-professional.webp` with a visual career timeline; no duplicate photo needed. Owner approved 2026-12-24. |
 | Leadership | Owner approved conceptual visual direction 2026-12-24. Generated illustration selected for that direction: `src/assets/images/portfolio/leadership-shared-journey.webp`, optimized from the original PNG kept in [Drive/Pictures/Leadership](https://drive.google.com/drive/folders/1AgT_hzzgiuq1nref4GBUQGrsU5P7fU8t). A group walking forward together toward sunrise symbolizes guidance, cooperation and growth. Do not present it as a real workplace image or identify the people as Mounir or his team. |
-| Technology / projects and community | Next asset categories; select appropriate authentic, public-safe visuals one category at a time. |
+| Technology / Projects | Reviewed the CV and portfolio. Draft visual direction: real approved public-site previews, safe synthetic demonstrations and simple project cards; no confidential workplace screenshots. Confirm candidate projects and individual visuals before publication. |
+| Community | Remaining image category; select public-safe visuals. |
 
 **Asset rules:** Preserve original high-resolution photos in Google Drive; commit only approved optimized website copies to GitHub. Use crisp responsive crops/variants and WebP/AVIF with fallback where appropriate, preserving identity and approved composition. Avoid upscaling poor originals; flag needed replacements or AI enhancement for approval. Verify display on mobile/tablet/desktop and high-density screens. Do not overwrite/delete originals, use generated mockup portraits as actual photos, or publish unrelated/private photos. No cleanup of unused originals without explicit approval.
 
