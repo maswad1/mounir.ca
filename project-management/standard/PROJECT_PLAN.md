@@ -40,7 +40,7 @@ Render wording as real selectable HTML, never baked into a mockup image. Ensure 
 | Cycling / Fitness | “The Road to Freedom”; all nine distinct selected cycling photos. Preserve descriptive names; do not display numeric ordering as gallery content. |
 | Meditation / Personal Growth | “The Journey Within”; Mounir's personal approach to Zen-inspired practice and the approved interactive tool described below. |
 | Community | Approved personal values, volunteering and Syrian awareness/community involvement. Use verified, public-safe material. |
-| Contact | Only use the owner's approved public contact channel. |
+| Contact | Only use the owner's approved public contact channel. Include the owner-approved public LinkedIn profile link on Professional Journey (or Contact, as a secondary placement) once the exact URL has been verified. The owner suggested this addition on 2026-12-24; do not invent a URL, publish a broken link or hold up the initial preview if the link is not yet available. |
 | Privacy | Dedicated `/privacy` route accessible from the shared navigation/footer in both homepage styles. Describe the actual implementation, including local design preference storage if used; do not invent analytics, cookies, retention, tracking or sharing practices. Obtain owner review before release. |
 
 Use [PORTFOLIO.md](../project-specific/PORTFOLIO.md) for interview source material and biography drafts, rather than duplicating the interviews here. Use placeholder copy/images during scaffolding when approval or facts are missing. The same pages and content serve both homepage styles.
