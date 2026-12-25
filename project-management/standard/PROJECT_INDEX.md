@@ -18,6 +18,7 @@ Use the standard repository layout across future sites, with each site's own pro
 - [CNAME](../../CNAME) — Custom-domain configuration.
 - [src/](../../src/) — Website code only.
 - [assets/images/](../../assets/images/) — Approved website images, organized by category; [mockups/](../../assets/images/mockups/) contains design references only, not public content.
+- [Oilfield Engineering images](../../assets/images/oilfield-engineering/) — dedicated historical career image category.
 - [assets/videos/](../../assets/videos/) — Approved website video derivatives.
 
 Private Google Drive (`Mounir.ca/01 - notes`): **Mounir.ca — Project Structure & Links** contains the clickable file map and consolidated Google Drive source-location reference. **Mounir.ca — Chat Pickup** is ChatGPT's temporary conversation handoff. Use authorized Drive access. No separate Drive reference file is maintained in GitHub.
