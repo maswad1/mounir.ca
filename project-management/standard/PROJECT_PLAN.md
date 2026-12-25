@@ -55,17 +55,18 @@ Mounir approved on 2026-12-24 a dedicated clickable square/card **inside Profess
 - On the detail page, optionally show `assets/videos/portfolio/oilfield-engineering-archive-clip.mp4` (8 seconds, silent, 882 × 720), an excerpt of the owner's recent montage showing archival photographs of a Schlumberger vehicle and the Euphrates Dam. Label it as an archival photo montage, not period video footage; provide equivalent descriptive text, native playback controls, no autoplay, and lazy-load/preload none. It retains original Arabic captions. The full original also includes contemporary material unrelated to the oilfield career and unreviewed audio; do not embed or publish it. Both unchanged full originals are preserved in [Drive/Pictures/Oilfield Engineering](https://drive.google.com/drive/folders/1fofWCwc3OK2f4dJ5oWmTO15LgX8-Jov2).
 - Keep the detail page accessible, mobile-friendly and connected to the main career timeline with a clear return link. No separate homepage navigation square; preserve both approved homepage mockups.
 
-### Technology / Projects — draft portfolio direction
+### Technology / Projects — approved page direction (2026-12-24)
 
-Reviewed the current Professional CV and Professional Portfolio Master in Google Drive on 2026-12-24, alongside the existing owner interview notes. Use these private references to verify the professional narrative; do not copy the CV, contact information, certificate identifiers, internal project artifacts or performance reviews into the website or repository. Historical credentials should not imply active certification without current proof.
+**Central message:** “Technology should give people their time back.” Mounir approved the four sections below. Keep them on the shared Technology & Projects page, available from both homepage styles. Use the professional and technology interview material and CV-derived career reference in [PORTFOLIO.md](../project-specific/PORTFOLIO.md) to prepare owner-reviewable case studies.
 
-**Proposed case-study groupings (draft for owner review before publication):**
-- Enterprise software and systems integration — application development, reusable application tooling and database migration; emphasize practical problem solving and modernization.
-- Solution architecture and technical project leadership — coordinating enterprise bids, translating requirements into feasible solution designs and leading cross-functional estimation. Use generic descriptions; no customer names, internal bid values or diagrams without explicit publication clearance.
-- Operational transformation and automation — telecom process improvement, reporting, audit and cost-control workflows. Describe approach and outcomes at a public-safe level, with no confidential metrics or system screenshots.
-- Personal and community technology — candidate projects include FreeSyrians.ca, the in-development mounir.ca and Abir.ca websites, and a personal productivity app (Daily Hub, proposed for review with demonstration-only data). Verify actual availability and ownership before linking; distinguish developed/ongoing from launched work. Do not disclose private records or internal app data.
+| Section | Scope and examples |
+| --- | --- |
+| Software Innovation | Programming, reusable tooling, systems integration, application performance improvement, solution architecture and technical project leadership. Use the owner-recalled application launch improvement as a candidate case study only; verify dates, metrics and scope before publication. |
+| Business Automation | Telecom operational transformation, process improvement, reporting, audit and cost controls; emphasize practical outcomes and people’s time saved. No internal metrics, customer names, confidential screenshots or private artifacts. |
+| Artificial Intelligence | Mounir's philosophy and practical AI-assisted learning, automation and analytics. Describe public-safe examples such as acquiring new reporting skills without showing employer data or implying endorsement. |
+| My Digital Projects | Daily Hub, FreeSyrians.ca, Abir.ca and Mounir.ca. Distinguish development from launch; verify current availability, project role and publication permissions. Daily Hub previews must use synthetic/demo data only. |
 
-Use a compact case-study structure: problem, owner's role, approach, verified public-safe outcome, and lesson. Show authentic approved public-site previews or clearly marked illustrative/synthetic demo visuals where useful; use typographic project cards or abstract icons for enterprise projects rather than private screenshots. No generic stock-photo gallery needed. These are candidate themes, not final approved case studies or images. Final project selection, visuals and metrics require owner review.
+Use compact case studies: problem, Mounir's role, approach, verified public-safe outcome and lesson. Use actual approved public project previews where appropriate, otherwise clearly labeled synthetic/illustrative visuals and text-led cards. Avoid generic stock-photo galleries. Final project preview selection, detailed claims and metrics still require review. The full private CV and professional source records remain in Google Drive, not the public GitHub repository; a concise CV-derived reference in PORTFOLIO.md is available to Codex. Historical credentials should not imply active certification.
 
 ### Meditation — The Journey Within: approved interactive practice tool
 
@@ -110,10 +111,10 @@ Maintain this as one concise project-level plan, with one accountable owner per 
 
 | Priority | Owner | Next action / state |
 | --- | --- | --- |
-| High | ChatGPT | Both homepage mockups, real portraits, cycling and meditation images ready. Professional Journey / Leadership visual direction completed; owner approved an oilfield engineering detail page and supplied the historical photo and video; optimized assets are ready, final captions and public preview require review. Community's three approved images are ready; additional owner-approved pictures may be added later. Finalize Technology / Projects preview selection. |
+| High | ChatGPT | Both homepage mockups, real portraits, cycling and meditation images ready. Professional Journey / Leadership visual direction completed; owner approved an oilfield engineering detail page and supplied the historical photo and video; optimized assets are ready, final captions and public preview require review. Community's three approved images are ready; additional owner-approved pictures may be added later. Finalize approved Technology / Projects preview selection. |
 | High | Codex | Inspect repository source, framework/build/CI; scaffold a non-public reviewable preview on a feature branch. Implement BOTH homepage styles and switch, using live text for Seneca quote and shared internal pages. Test style switching and responsive/accessibility. |
 | High | Mounir | Compare working homepage designs, confirm final default and public copy/asset permissions. Confirm missing facts and approved contact details when requested, one decision at a time. |
-| Medium | ChatGPT | Finalize remaining Technology / Projects visuals and page content one at a time with Mounir’s approval; verify public-safe facts from authorized sources. |
+| Medium | ChatGPT | Finalize the Technology / Projects visuals and case-study content one at a time with Mounir’s approval; verify public-safe facts from authorized sources. |
 | Medium | Codex | Build shared pages, approved meditation tool and privacy route; optimize website asset loading, verify tests and accessibility. |
 | Medium | ChatGPT | Coordinate with Codex to verify GitHub Pages live build, DNS/root/www/HTTPS before release. |
 | High | ChatGPT | Coordinate any required owner authorization to complete backup setup and verify successful backup; not operational yet. |

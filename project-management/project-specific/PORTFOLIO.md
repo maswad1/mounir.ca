@@ -1,6 +1,6 @@
 > **Maintained by:** ChatGPT (Mounir supplies, verifies and approves personal content)  
 > **Update when:** When Mounir supplies, verifies, or approves personal information  
-> **Last reviewed:** 2026-12-24 (professional profile link preference added; interview statements remain draft)
+> **Last reviewed:** 2026-12-24 (CV-derived career reference added; interview statements remain draft)
 
 # Mounir.ca — Mounir Aswad portfolio and interview source
 
@@ -21,6 +21,23 @@ Leadership must be grounded in ethics and character. Stephen Covey's Seven Habit
 Use the Portfolio Master and authorized 06 Work and Career materials to build a factual timeline from oilfield work through technology, telecommunications and leadership. Do not disclose confidential company information or infer unverified dates/achievements.
 
 **Owner update — 2026-12-24:** Mounir shared an authentic photo and recent montage of archival photographs from his oilfield engineering period. Keep these as supporting personal historical material; verify identities, dates and locations before naming individuals or making precise claims. He also requested that his public LinkedIn profile be linked from his personal portfolio website. Exact profile URL remains unconfirmed (not found in the current authorized Professional CV or Professional Portfolio Master); record the verified public URL here once established. Website placement and implementation are specified only in the Master Plan.
+
+### CV-derived career reference — reviewed 2026-12-24
+
+The current Professional CV and Professional Portfolio Master were reviewed as private source records. The following career sequence is a concise reference for Codex's draft public biography and technology case studies; confirm titles/timing and final wording with Mounir rather than implying independent verification. Do not upload or quote the full private résumé, identifiers, contact details, internal bid records, customer names or confidential performance data.
+
+| Period (CV source) | Role / experience |
+| --- | --- |
+| 1991–1995 | Senior Wireline Field Engineer, Schlumberger Wireline & Testing — international field operations, engineering, crew supervision and technical/safety readiness. |
+| 1997–2000 | Application Developer / Systems Consultant — enterprise application development. |
+| 2000–2009 | Systems Specialist, Development & Integration — enterprise software, architecture, integration and performance improvements. |
+| 2009–2015 | Team Lead, Custom Solutions – IT / Solution Architect — complex requirements, solution design, estimation and cross-functional coordination; included a concurrent acting manager/team lead assignment in internet/voice billing in 2011–2012. |
+| 2015–2016 | Carrier Relations Manager — telecom carrier and vendor relationships. |
+| Nov 2016–present (CV timing, confirm) | Manager, Access Management, Disconnects & Telco Audit — telecom operations, people leadership, service delivery and continuous improvement. |
+
+Education reported in the CV: B.Sc., Computer Science (State University of New York, Empire State College). Historical credentials include Six Sigma Black Belt (2017), PMP originally awarded in 2015, TM Forum frameworks, and Microsoft software-development credentials. Confirm accuracy and current status before presenting credentials as active.
+
+Technology philosophy: Mounir links early software work, systems improvement, operational automation and modern AI-assisted projects to giving people more time for valuable work. Personal digital projects include Daily Hub, FreeSyrians.ca, Abir.ca and Mounir.ca, with development/launch status to be verified for public copy. The approved website structure and visual decisions belong in PROJECT_PLAN.md, not this portfolio source reference.
 
 ## Interview record and design decisions — 2026-12-12
 
