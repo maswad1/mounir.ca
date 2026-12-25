@@ -1,6 +1,6 @@
 > **Maintained by:** ChatGPT  
 > **Update when:** When verified Namespro, DNS, hosting, or technical decisions change  
-> **Last reviewed:** 2026-12-24 (Namespro correspondence and main source structure rechecked; live DNS/deployment not independently verified)
+> **Last reviewed:** 2026-12-25 (public-safe technical reference; live DNS/deployment not independently verified)
 
 # Mounir.ca — Technical setup
 
@@ -12,14 +12,14 @@
 - Intended custom domain: mounir.ca (owner-reported).
 
 ## DNS configuration — registrar confirmed
-Namespro confirmed applying the requested changes on 2026-11-19 (ticket 790545874). Requested GitHub Pages apex A records:
+Namespro confirmed applying the requested changes on 2026-11-19. Requested GitHub Pages apex A records:
 - 185.199.108.153
 - 185.199.109.153
 - 185.199.110.153
 - 185.199.111.153
 And www CNAME: maswad1.github.io.
 
-Preserve existing mail/MX and other email-related DNS records. Do not change DNS without authorization. On 2026-12-13, Namespro confirmed four apex A records and one www CNAME associated with GitHub (ticket 790547096), and domain expiry 2033-01-06. The 2026-12-14 reply supplied DNS screenshots for the three GitHub domains; it did not enumerate exact record values in text or confirm HTTPS. On 2026-12-24, the Nov 19 and Dec 13–14 replies were rechecked. A live DNS lookup could not be completed in the current environment, and GitHub Pages settings require authenticated access (the unauthenticated settings page returned 404). Independent live DNS, GitHub Pages deployment, root/www routing and HTTPS verification remain outstanding. No DNS changes made during this documentation update.
+Preserve existing mail/MX and other email-related DNS records. Do not change DNS without authorization. On 2026-12-13, Namespro confirmed four apex A records and one www CNAME associated with GitHub, and domain expiry 2033-01-06. The 2026-12-14 reply supplied DNS screenshots for the three GitHub domains; it did not enumerate exact record values in text or confirm HTTPS. On 2026-12-24, the Nov 19 and Dec 13–14 replies were rechecked. A live DNS lookup could not be completed in the current environment, and GitHub Pages settings require authenticated access (the unauthenticated settings page returned 404). Independent live DNS, GitHub Pages deployment, root/www routing and HTTPS verification remain outstanding. No DNS changes made during this documentation update.
 
 ## Implementation
 Codex will implement the site according to [PROJECT_PLAN.md](PROJECT_PLAN.md), which owns all homepage design decisions. Main repository inspected 2026-12-24: only `src/README.md` is present in `src/`, with no framework/build configuration or application source at root. Framework/build pipeline and deployed files are not yet established. This does not block Codex implementation on a feature branch. Owner-approved repository layout: use `src/` for code only, keep framework-required configuration and `CNAME` at root, and reference approved website media from root `assets/images/` and `assets/videos/`. The selected mockups are in `assets/images/mockups/`; exclude these reference files and administrative documentation from public build output. Configure the eventual framework to resolve these canonical assets without duplicating them. Inspect actual repository contents before implementation. Confirm actual repository configuration before updating this section.
@@ -66,10 +66,8 @@ Use this workflow for Mounir.ca and future website repositories, substituting th
 
 No manual user uploads were needed. This verifies the batch transfer mechanism on an isolated branch through 12.06 MB uploads. It is reusable by a connected agent for owner-approved website assets; scheduled background sync, new previously unseen binary assets, and independent readback of the two largest files remain unverified.
 
-## Retained registrar and backup reference (from former project status)
+## Backup and private registrar references
 
-The following confirmed registrar correspondence is preserved for reference, not a new authorization to change any domain. This repository is for mounir.ca only.
-- Namespro support ticket 790547096, replies dated Dec 12–14, confirms `mounir.ca`, `abir.ca`, and `freesyrians.ca` have four apex A records and one www CNAME associated with GitHub; screenshots of zone records were supplied at `https://www.namespro.ca/tmp/img/20261214-130322-F7ZfLp.png` (mounir.ca), `https://www.namespro.ca/tmp/img/20261214-130357-5DRdTP.png` (abir.ca), and `https://www.namespro.ca/tmp/img/20261214-130322-8o8RXG.png` (freesyrians.ca). Exact values in screenshots, authoritative nameservers, live website resolution and HTTPS still require independent verification. No DNS changes authorized.
-- Namespro also confirms `freesyrians.ca` email MX `mailroot8.namespro.ca`, SPF `v=spf1 a mx include:_spf.mailroots.namespro.ca ~all`, DMARC `v=DMARC1; p=none;`, and configured forwarding of `info@freesyrians.ca` to `maswad@gmail.com`. Delivery/sending not independently tested. `freesyrians.msoftsolutions.com` has no DNS records and is not resolvable. **Decision 2026-12-17: not needed; retired from project plans.** No DNS removal or changes required; leave nonexistent subdomain alone. This does not affect `freesyrians.ca` or `msoftsolutions.com`. Do not recreate or configure it unless Mounir explicitly requests it. `msoftsolutions.com` root/www forward to `https://mouniraswad.blogspot.com/`. `dailyhubapp.ca` and `thedailyhubapp.com` are parked without custom records.
-- Namespro expiry dates: `dailyhubapp.ca` 2027-10-16; `msoftsolutions.com` 2027-11-08; `thedailyhubapp.com` 2028-10-27; `freesyrians.ca` 2029-01-09; `abir.ca` 2032-06-05; `mounir.ca` 2033-01-06.
-- GitHub-to-Drive daily mirror workflow and `BACKUP_SETUP.md` prepared on branch `feature/automated-repository-backup`, draft PR #1 (https://github.com/maswad1/mounir.ca/pull/1). Not operational: authorize rclone/Google Drive, configure GitHub Actions secret and destination folder variable, review/merge PR, and verify a successful backup. Preserve existing Drive folders and contents.
+- Complete Namespro correspondence, account screenshots and other-domain details remain in the owner's private Gmail and Drive Project Structure & Links document. Do not put account screenshots, support links, private email forwarding destinations or unrelated domain administration records into this public repository.
+- GitHub-to-Drive daily mirror workflow was prepared in draft PR #1 (https://github.com/maswad1/mounir.ca/pull/1). The Drive backup folder was verified empty on 2026-12-25. Not operational: authorize rclone/Google Drive, configure the GitHub Actions secret and destination folder variable, review and merge the workflow, and verify a successful manual backup. Never commit tokens or credentials.
+- This review sanitizes current files; earlier Git commits, branches and pull requests may retain prior content. Coordinate any repository-wide history cleanup separately with the owner and check Pages implications before changing visibility. Do not force-rewrite history or change repository visibility without explicit owner approval.
