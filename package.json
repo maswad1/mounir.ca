@@ -8,6 +8,7 @@
   "scripts": {
     "build": "node build.mjs",
     "preview": "serve dist -l 3000",
+    "review": "node scripts/review.mjs",
     "test": "playwright test"
   },
   "devDependencies": {
