@@ -1,6 +1,6 @@
 > **Maintained by:** ChatGPT (Mounir supplies, verifies and approves personal content)  
 > **Update when:** When Mounir supplies, verifies, or approves personal information  
-> **Last reviewed:** 2026-12-23 (reviewed for publication readiness; interview statements remain draft)
+> **Last reviewed:** 2026-12-24 (professional profile link preference added; interview statements remain draft)
 
 # Mounir.ca — Mounir Aswad portfolio and interview source
 
@@ -19,6 +19,8 @@ Leadership must be grounded in ethics and character. Stephen Covey's Seven Habit
 
 ## Professional Journey
 Use the Portfolio Master and authorized 06 Work and Career materials to build a factual timeline from oilfield work through technology, telecommunications and leadership. Do not disclose confidential company information or infer unverified dates/achievements.
+
+**Owner update — 2026-12-24:** Mounir shared an authentic photo and recent montage of archival photographs from his oilfield engineering period. Keep these as supporting personal historical material; verify identities, dates and locations before naming individuals or making precise claims. He also requested that his public LinkedIn profile be linked from his personal portfolio website. Exact profile URL remains unconfirmed (not found in the current authorized Professional CV or Professional Portfolio Master); record the verified public URL here once established. Website placement and implementation are specified only in the Master Plan.
 
 ## Interview record and design decisions — 2026-12-12
 
