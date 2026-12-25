@@ -34,7 +34,7 @@ Render wording as real selectable HTML, never baked into a mockup image. Ensure 
 | Page | Direction |
 | --- | --- |
 | About Me | Whole-person profile; use owner-reviewed interview material and approved public facts. |
-| Professional Journey | Career from oilfield engineering through software, telecom and people leadership. Reuse the approved grey-suit portrait and present the career progression as a responsive, accessible HTML timeline. Verify dates, credentials and claims against authorized source records. |
+| Professional Journey | Career from oilfield engineering through software, telecom and people leadership. Reuse the approved grey-suit portrait and present the career progression as a responsive, accessible HTML timeline, including a dedicated clickable oilfield engineering card and detail page described below. Verify dates, credentials and claims against authorized source records. |
 | Leadership | Ethical character, intention, attitude, collaboration and Mounir's interpretations/practical applications of Stephen Covey's Seven Habits; include a dedicated Seven Habits deep dive. Use the approved conceptual shared-journey visual; it represents leadership through teamwork and mutual growth, not Mounir or his actual colleagues. |
 | Technology / Projects | A curated set of public-safe project cards and short case studies connecting technology with time saved, practical outcomes and human benefit. See the draft shortlist below. |
 | Cycling / Fitness | “The Road to Freedom”; all nine distinct selected cycling photos. Preserve descriptive names; do not display numeric ordering as gallery content. |
@@ -44,6 +44,15 @@ Render wording as real selectable HTML, never baked into a mockup image. Ensure 
 | Privacy | Dedicated `/privacy` route accessible from the shared navigation/footer in both homepage styles. Describe the actual implementation, including local design preference storage if used; do not invent analytics, cookies, retention, tracking or sharing practices. Obtain owner review before release. |
 
 Use [MOUNIR_ABOUT.md](MOUNIR_ABOUT.md) for interview source material and biography drafts, rather than duplicating the interviews here. Use placeholder copy/images during scaffolding when approval or facts are missing. The same pages and content serve both homepage styles.
+
+### Professional Journey — My Oilfield Engineering Years (approved)
+
+Mounir approved on 2026-12-24 a dedicated clickable square/card **inside Professional Journey**, not an additional homepage tile. Title: **My Oilfield Engineering Years**. Link it to a dedicated detail page (proposed route: `/professional-journey/oilfield-engineering`), shared by both homepage designs.
+
+- Feature his 1991–1995 Schlumberger Wireline & Testing field engineering career, international assignments, responsibilities, technical learning, safety and leadership under demanding conditions. Confirm specific locations, titles, timelines and achievements against his authorized CV, Professional Portfolio Master and historical records; avoid unsupported claims.
+- Include the formative leadership lesson from the cement-bond-log experience documented in MOUNIR_ABOUT.md, as an owner-reviewed personal story about informed judgment, rather than a technical procedure.
+- Use authentic approved historical photos if available; show a clearly identified illustrative visual or placeholder if not. Two Schlumberger-related image candidates were found in Drive; provenance, subjects and publication rights are not yet verified. Do not use or label them as photos of the owner before confirmation.
+- Keep the detail page accessible, mobile-friendly and connected to the main career timeline with a clear return link. No separate homepage navigation square; preserve both approved homepage mockups.
 
 ### Technology / Projects — draft portfolio direction
 
@@ -99,7 +108,7 @@ Maintain this as one concise project-level plan, with one accountable owner per 
 
 | Priority | Owner | Next action / state |
 | --- | --- | --- |
-| High | ChatGPT | Both homepage mockups, real portraits, cycling and meditation images ready. Professional Journey / Leadership visual direction completed; continue remaining photo categories, starting with Technology / Projects. |
+| High | ChatGPT | Both homepage mockups, real portraits, cycling and meditation images ready. Professional Journey / Leadership visual direction completed; owner approved an oilfield engineering detail page, with photo rights/provenance to confirm. Technology / Projects draft reviewed; continue Community image selection. |
 | High | Codex | Inspect repository source, framework/build/CI; scaffold a non-public reviewable preview on a feature branch. Implement BOTH homepage styles and switch, using live text for Seneca quote and shared internal pages. Test style switching and responsive/accessibility. |
 | High | Mounir | Compare working homepage designs, confirm final default and public copy/asset permissions. Confirm missing facts and approved contact details when requested, one decision at a time. |
 | Medium | ChatGPT | Continue remaining photo categories and page content one at a time with Mounir’s approval; verify public-safe facts from authorized sources. |
