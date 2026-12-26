@@ -1,18 +1,16 @@
 # Mounir.ca — Codex progress
 
-> **Maintained by:** Codex
-> **Last refreshed:** 2026-12-24 — documentation consolidated by ChatGPT; implementation not independently verified.
-> **Purpose:** A concise rolling snapshot for resuming development. Replace stale entries; no accumulated log. Follow root `AGENTS.md`.
+> **Maintained by** Codex · 2026-12-26 · [PR #31](https://github.com/maswad1/mounir.ca/pull/31) · `feature/portfolio`
+> Replace this checkpoint at each milestone, before pausing or handing off, and when a blocker changes.
 
 ## Current state
-- Read `PROJECT_PLAN.md` as the single shared plan for requirements, approved assets, owner-level decisions, readiness and priorities.
-- Actual website framework, source implementation, build and deployment have not been verified in the prior Codex records. Inspect the repository and CI before claiming progress. Retain root configuration, including `CNAME`; domain/hosting information is in `TECHNICAL_SETUP.md`.
+- Mounir approved merging PR #31 and publishing through GitHub Pages, with Professional as the default and unverified contact links disabled. The manual Pages workflow builds, checks and uploads only `dist/` from `main`. PR #31 is open and the portfolio has yet to deploy.
+- Recover from `feature/portfolio` on GitHub. With Node 24, run `npm ci`, `npm run build` and `npm run preview` (port 3000). Only `dist/` is for Pages.
+- With Chromium and `zip` installed, `npm run review` after the build recreates the portable review ZIP, deployment ZIP and 17 screenshots in ignored `review-output/`. The workspace archive `Mounir.ca-PR31-review-archive.zip` contains both packages, screenshots, test results and a checksum manifest. Generated review files stay outside the public repository and site.
 
-## Most recent verified checks
-- The prior implementation records document planning, not a verified website build or deployment. No build, test or deployment was run for this documentation consolidation.
-
-## Current blocker
-- None confirmed; inspect the actual repository before identifying implementation blockers.
+## Verified checks
+- All 10 Playwright tests passed locally and in [GitHub Actions](https://github.com/maswad1/mounir.ca/actions/runs/51857083637) at `d169b07`. Coverage includes axe, layouts, keyboard and storage, galleries, navigation, search, timer, counting and reduced motion. Checked video playback and all 12 routes. GitHub Actions also passed at the review checkpoint [1905b63](https://github.com/maswad1/mounir.ca/actions/runs/51858065543). A fresh GitHub clone at that commit installed from the lockfile, built all 12 routes and regenerated both ZIPs and all 17 screenshots. Every ZIP member matched the saved packages byte for byte. The production build passed local checks for 12 pages, the Professional default, contact links and exclusion of project files.
 
 ## Immediate next action
-- Inspect `main`, existing source, build configuration and CI. Establish the actual implementation state and proceed with the next approved requirement on a reviewable feature branch. Update this file with verified results and the next action.
+- The Pages settings API returned HTTP 403 on the source change. The repository owner needs to select **GitHub Actions** under **Settings → Pages → Build and deployment → Source**, and enable **Enforce HTTPS**. The current source is the root of `main`, which would expose project files if the portfolio were merged as configured.
+- After confirming those settings and green PR checks, merge PR #31 and dispatch the Pages workflow from `main`. Confirm DNS resolution, HTTPS redirects and live routes in the deployment run. The Cloud network returned HTTP 403 for direct apex and www HTTPS checks.
