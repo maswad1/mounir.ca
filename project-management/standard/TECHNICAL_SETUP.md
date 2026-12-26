@@ -1,6 +1,6 @@
 > **Maintained by:** ChatGPT  
 > **Update when:** When verified Namespro, DNS, hosting, or technical decisions change  
-> **Last reviewed:** 2026-12-25 (public-safe technical reference; live DNS/deployment not independently verified)
+> **Last reviewed:** 2026-12-26 (initial production launch; public-safe technical reference)
 
 # Mounir.ca — Technical setup
 
@@ -8,8 +8,8 @@
 - Domain: mounir.ca.
 - Registrar/DNS provider: Namespro.ca (confirmed by registrar on 2026-12-13).
 - Source repository: https://github.com/maswad1/mounir.ca; branch main.
-- Intended hosting: GitHub Pages, deployed from main/root (owner-reported; not independently verified).
-- Intended custom domain: mounir.ca (owner-reported).
+- Hosting: GitHub Pages using GitHub Actions; publish only the generated `dist/` artifact from approved `main`. The owner changed Pages Source from branch/root to GitHub Actions on 2026-12-26.
+- Custom domain: https://mounir.ca/; first deployment on 2026-12-26 at `30c5b8c` (PR #31). ChatGPT independently opened the live homepage; Codex reports verification of all 12 routes, redirects and HTTPS. See [CODEX_PROGRESS.md](CODEX_PROGRESS.md) for current release state.
 
 ## DNS configuration — registrar confirmed
 Namespro confirmed applying the requested changes on 2026-11-19. Requested GitHub Pages apex A records:
@@ -19,10 +19,12 @@ Namespro confirmed applying the requested changes on 2026-11-19. Requested GitHu
 - 185.199.111.153
 And www CNAME: maswad1.github.io.
 
-Preserve existing mail/MX and other email-related DNS records. Do not change DNS without authorization. On 2026-12-13, Namespro confirmed four apex A records and one www CNAME associated with GitHub, and domain expiry 2033-01-06. The 2026-12-14 reply supplied DNS screenshots for the three GitHub domains; it did not enumerate exact record values in text or confirm HTTPS. On 2026-12-24, the Nov 19 and Dec 13–14 replies were rechecked. A live DNS lookup could not be completed in the current environment, and GitHub Pages settings require authenticated access (the unauthenticated settings page returned 404). Independent live DNS, GitHub Pages deployment, root/www routing and HTTPS verification remain outstanding. No DNS changes made during this documentation update.
+Preserve existing mail/MX and other email-related DNS records. Do not change DNS without authorization. On 2026-12-13, Namespro confirmed four apex A records and one www CNAME associated with GitHub, and domain expiry 2033-01-06. The 2026-12-14 reply supplied DNS screenshots for the three GitHub domains; it did not enumerate exact record values in text or confirm HTTPS. On 2026-12-24, the Nov 19 and Dec 13–14 replies were rechecked. On 2026-12-26 the owner's authenticated Pages settings showed a successful DNS check. Codex subsequently reported both hostnames resolving to GitHub Pages, HTTP and www redirects to the HTTPS apex, and HTTPS enforcement enabled with an approved certificate. ChatGPT independently opened the HTTPS apex. No DNS changes made during this documentation update.
 
 ## Implementation
-Codex will implement the site according to [PROJECT_PLAN.md](PROJECT_PLAN.md), which owns all homepage design decisions. Main repository inspected 2026-12-24: only `src/README.md` is present in `src/`, with no framework/build configuration or application source at root. Framework/build pipeline and deployed files are not yet established. This does not block Codex implementation on a feature branch. Owner-approved repository layout: use `src/` for code only, keep framework-required configuration and `CNAME` at root, and reference approved website media from root `assets/images/` and `assets/videos/`. The selected mockups are in `assets/images/mockups/`; exclude these reference files and administrative documentation from public build output. Configure the eventual framework to resolve these canonical assets without duplicating them. Inspect actual repository contents before implementation. Confirm actual repository configuration before updating this section.
+The site was implemented and launched through PR #31. Use Node 24, `npm ci`, `npm run build`, `npm run preview` (port 3000), and `npm test` with Chromium installed. `npm run review` regenerates the review/deployment packages and screenshots (Chromium and `zip` required). The reusable Codex Cloud environment is named `mounir.ca` and checks out `maswad1/mounir.ca`.
+
+For future approved releases, run **Deploy portfolio to GitHub Pages** from `main`, verify the production build and live verification step, then update the rolling Codex progress checkpoint. The initial release workflow is https://github.com/maswad1/mounir.ca/actions/runs/51967401231. Only `dist/` is deployed; mockups, original media, administrative documentation and review artifacts remain outside the public site output. The release checks covered project-document URLs returning 404. Repository visibility is separate from website output; do not commit private information.
 
 ## Reusable Google Drive → GitHub asset transfer procedure
 
