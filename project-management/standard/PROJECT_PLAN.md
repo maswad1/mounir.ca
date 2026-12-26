@@ -14,15 +14,15 @@ See [ABOUT.md](ABOUT.md) for the high-level site identity and purpose, and [PORT
 
 | Design | Reference mockup in Google Drive | Portrait | Role |
 | --- | --- | --- | --- |
-| #2 Professional / Elegant Hero Light | `SELECTED_Mockup-02-Elegant-Hero-Light-Seneca.png` | Grey suit and purple tie | First-visit default (approved for initial launch) |
-| #3 Personal / Modern Split Photo Left | `SELECTED_Mockup-03-Modern-Split-Photo-Left.png` | Seated white shirt and dark vest (use the authentic wider crop where available) | Alternate selectable homepage |
+| #2 Professional / Elegant Hero Light | `SELECTED_Mockup-02-Elegant-Hero-Light-Seneca.png` | Grey suit and purple tie | Alternate selectable homepage |
+| #3 Personal / Modern Split Photo Left | `SELECTED_Mockup-03-Modern-Split-Photo-Left.png` | Seated white shirt and dark vest (use the authentic wider crop where available) | First-visit default (owner approved 2026-12-26) |
 
 Both files were verified in `Mounir.ca/01 - assets-originals/Mockups` on 2026-12-24. On 2026-12-25 the Drive #3 filename was marked SELECTED and the former #4 Seneca variant was relabeled REFERENCE; the image bytes and existing GitHub filenames remain unchanged. That folder contains seven reference PNGs. Mounir explicitly changed the alternate from #4 to #3 on 2026-12-24 because #3 shows his hand. #4 is no longer a selected homepage design; retain it as an unselected reference. #2 uses its Seneca variant; #3 uses the existing original reference and must incorporate the Seneca quotation as live text. Treat the PNGs as visual design references, not production portraits or entire finished pages. Preserve them unchanged. The illustrated faces in mockups are not the owner; use his two approved authentic portraits as separate assets. The direction and ability to switch are confirmed; exact final typography, spacing and composition will be reviewed in the implemented preview. Both selected PNGs are copied unchanged to `assets/images/mockups/` on GitHub; Codex now has the original references. Use #2 `SELECTED_Mockup-02-Elegant-Hero-Light-Seneca.png` and #3 `Mockup-03-Modern-Split-Photo-Left.png` from that folder. Do not publish any other private reference files without approval.
 
 **Switch behavior and acceptance criteria**
 - Provide an obvious but elegant, accessible Professional/Personal switch. For #3, preserve the wider photograph framing with the owner's hand and natural posture visible; don't crop to only his face. Validate the approved authentic portrait at desktop/tablet/mobile and seek a better original or owner's review if the reference framing cannot be achieved. Both designs must be working implementations with an actual reversible switch, not merely screenshots.
 - Switch the homepage presentation only — composition, image treatment, color/visual style as appropriate. The internal pages, shared navigation, content and functionality are identical; do not build duplicate versions of internal pages.
-- Remember the chosen homepage style when visitors return to the homepage or refresh (proposed simple local preference, no account needed). On first visit, #2 is the approved launch default; revisit the preference if Mounir requests a change. Reflect actual preference storage in the privacy notice if used.
+- Remember the chosen homepage style when visitors return to the homepage or refresh (proposed simple local preference, no account needed). On 2026-12-26, after launch, Mounir selected #3 Personal as the new first-visit default. Honor returning visitors’ saved preferences; #2 Professional remains selectable. Reflect actual preference storage in the privacy notice if used.
 - Build both in maintainable shared components with independently defined presentation, so future homepage styles can be added without duplicating content.
 - Test both styles and switching on mobile, tablet and desktop, with keyboard navigation, visible focus, legible contrast and reduced-motion support.
 
@@ -111,9 +111,9 @@ Maintain this as one concise project-level plan, with one accountable owner per 
 
 | Priority | Owner | Next action / state |
 | --- | --- | --- |
-| High | Mounir | Explore the live Professional and Personal homepage styles and shared pages; identify desired refinements, verify public copy and approve contact channel when ready. |
+| High | Mounir | Personal #3 is approved as the new default; continue exploring shared pages, identify desired refinements, verify public copy and approve contact channel when ready. |
 | High | ChatGPT | Coordinate owner-approved public copy, visual and project-preview refinements; verify LinkedIn destination before enabling. |
-| Medium | Codex | Implement approved refinements on feature branches, run checks, maintain progress checkpoints and deploy only approved releases. |
+| High | Codex | Next approved refinement: make Personal #3 the first-visit default, preserve stored choices and the Professional alternate, update related tests/copy, and verify the approved release. |
 | High | ChatGPT | Coordinate any required owner authorization to complete backup setup and verify successful backup; not operational yet. |
 
 Codex works through feature branches and PRs, with owner approval before merge or release. See `AGENTS.md` for working rules. No changes to unrelated repositories, DNS, credentials or public deployment without authorization.
