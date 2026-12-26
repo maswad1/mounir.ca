@@ -1,7 +1,7 @@
 # Mounir.ca — Master Project Plan
 
 > **Maintained by:** ChatGPT with Mounir's decisions; all collaborators read this plan.  
-> **Last reviewed:** 2026-12-25  
+> **Last reviewed:** 2026-12-26  
 > **Purpose:** The single shared source of truth for what we are building, approved requirements, major decisions, asset readiness and the next project priorities. Update this file when the plan changes; do not maintain a separate requirements or status plan. Codex maintains only its rolling technical handoff in `CODEX_PROGRESS.md`. Working rules are in root `AGENTS.md`; the other files are supporting references, not parallel plans.
 
 ## 1. Project goal
@@ -14,7 +14,7 @@ See [ABOUT.md](ABOUT.md) for the high-level site identity and purpose, and [PORT
 
 | Design | Reference mockup in Google Drive | Portrait | Role |
 | --- | --- | --- | --- |
-| #2 Professional / Elegant Hero Light | `SELECTED_Mockup-02-Elegant-Hero-Light-Seneca.png` | Grey suit and purple tie | Provisional first-visit default |
+| #2 Professional / Elegant Hero Light | `SELECTED_Mockup-02-Elegant-Hero-Light-Seneca.png` | Grey suit and purple tie | First-visit default (approved for initial launch) |
 | #3 Personal / Modern Split Photo Left | `SELECTED_Mockup-03-Modern-Split-Photo-Left.png` | Seated white shirt and dark vest (use the authentic wider crop where available) | Alternate selectable homepage |
 
 Both files were verified in `Mounir.ca/01 - assets-originals/Mockups` on 2026-12-24. On 2026-12-25 the Drive #3 filename was marked SELECTED and the former #4 Seneca variant was relabeled REFERENCE; the image bytes and existing GitHub filenames remain unchanged. That folder contains seven reference PNGs. Mounir explicitly changed the alternate from #4 to #3 on 2026-12-24 because #3 shows his hand. #4 is no longer a selected homepage design; retain it as an unselected reference. #2 uses its Seneca variant; #3 uses the existing original reference and must incorporate the Seneca quotation as live text. Treat the PNGs as visual design references, not production portraits or entire finished pages. Preserve them unchanged. The illustrated faces in mockups are not the owner; use his two approved authentic portraits as separate assets. The direction and ability to switch are confirmed; exact final typography, spacing and composition will be reviewed in the implemented preview. Both selected PNGs are copied unchanged to `assets/images/mockups/` on GitHub; Codex now has the original references. Use #2 `SELECTED_Mockup-02-Elegant-Hero-Light-Seneca.png` and #3 `Mockup-03-Modern-Split-Photo-Left.png` from that folder. Do not publish any other private reference files without approval.
@@ -22,7 +22,7 @@ Both files were verified in `Mounir.ca/01 - assets-originals/Mockups` on 2026-12
 **Switch behavior and acceptance criteria**
 - Provide an obvious but elegant, accessible Professional/Personal switch. For #3, preserve the wider photograph framing with the owner's hand and natural posture visible; don't crop to only his face. Validate the approved authentic portrait at desktop/tablet/mobile and seek a better original or owner's review if the reference framing cannot be achieved. Both designs must be working implementations with an actual reversible switch, not merely screenshots.
 - Switch the homepage presentation only — composition, image treatment, color/visual style as appropriate. The internal pages, shared navigation, content and functionality are identical; do not build duplicate versions of internal pages.
-- Remember the chosen homepage style when visitors return to the homepage or refresh (proposed simple local preference, no account needed). On first visit, #2 is the provisional default until Mounir compares the working designs. Reflect actual preference storage in the privacy notice if used.
+- Remember the chosen homepage style when visitors return to the homepage or refresh (proposed simple local preference, no account needed). On first visit, #2 is the approved launch default; revisit the preference if Mounir requests a change. Reflect actual preference storage in the privacy notice if used.
 - Build both in maintainable shared components with independently defined presentation, so future homepage styles can be added without duplicating content.
 - Test both styles and switching on mobile, tablet and desktop, with keyboard navigation, visible focus, legible contrast and reduced-motion support.
 
@@ -100,10 +100,10 @@ Owner approved 2026-12-24. Build an optional interactive practice tool using the
 ## 5. Source of truth and release readiness
 
 - GitHub is a public repository and the single website source of truth: repository code, approved content, optimized assets and project plan. Drive holds original photos, the full private interview archive, private reference materials and independent backups; do not recreate the deleted Drive SRC snapshot or competing editable source.
-- GitHub Pages/custom domain deployment is intended, not independently verified. Namespro confirmed GitHub-related routing records; actual DNS/root/www/HTTPS and build/deployment still require verification. No DNS changes authorized; technical facts live in [TECHNICAL_SETUP.md](TECHNICAL_SETUP.md).
+- The initial site was approved for launch and is live at https://mounir.ca/ as of 2026-12-26. Hosting, DNS and HTTPS details are maintained in [TECHNICAL_SETUP.md](TECHNICAL_SETUP.md); current release verification is in [CODEX_PROGRESS.md](CODEX_PROGRESS.md).
 - GitHub-to-Drive daily mirror was prepared in draft PR #1 but is not operational. Google authorization, Actions secret and folder variable, merge and successful verification needed; see technical reference.
-- Repository instructions, selected mockups, approved assets and public-safe résumé/portfolio references are ready for full Codex implementation on a reviewable feature branch. Main was checked on 2026-12-24: `src/` contains only its placeholder README; no website build configuration or app source is present on main. Codex should choose a suitable framework/build setup, implement the full approved scope and test a non-public preview. Do not wait for optional Technology previews or extra Community photos; use public-safe placeholders where necessary. Public release remains subject to owner approval and technical checks.
-- Public launch requires owner review of the real working designs, portrait/remaining image permissions, final first-person About/leadership claims, public contact information, verified career/public project facts, privacy notice, responsive/accessibility and deployment checks. Never publish unapproved personal or confidential source records.
+- Initial implementation of both homepage styles and the shared site was completed and released following owner approval. Future approved improvements should use the same feature-branch, review, test and deployment workflow. Do not block refinements on optional Technology previews or extra Community photos; use public-safe placeholders where necessary.
+- The initial launch was authorized with unverified contact links disabled and unapproved personal material excluded. Continue owner review of the live designs, photos, copy, career facts, project previews, privacy notice and contact channel as appropriate; test all future releases. Never publish unapproved personal or confidential source records.
 
 ## 6. Current priorities and ownership
 
@@ -111,12 +111,9 @@ Maintain this as one concise project-level plan, with one accountable owner per 
 
 | Priority | Owner | Next action / state |
 | --- | --- | --- |
-| High | ChatGPT | Both homepage mockups, real portraits, cycling and meditation images ready. Professional Journey / Leadership visual direction completed; owner approved an oilfield engineering detail page and supplied the historical photo and video; optimized assets are ready, final captions and public preview require review. Community's three approved images are ready; additional owner-approved pictures may be added later. Finalize approved Technology / Projects preview selection. |
-| High | Codex | Inspect current branches and main, then establish the framework/build/CI and build a non-public reviewable preview on a feature branch. Implement BOTH homepage styles and switch, using live text for Seneca quote and shared internal pages. Test style switching and responsive/accessibility. |
-| High | Mounir | Compare working homepage designs, confirm final default and public copy/asset permissions. Confirm missing facts and approved contact details when requested, one decision at a time. |
-| Medium | ChatGPT | Finalize the Technology / Projects visuals and case-study content one at a time with Mounir’s approval; verify public-safe facts from authorized sources. |
-| Medium | Codex | Build shared pages, approved meditation tool and privacy route; optimize website asset loading, verify tests and accessibility. |
-| Medium | ChatGPT | Coordinate with Codex to verify GitHub Pages live build, DNS/root/www/HTTPS before release. |
+| High | Mounir | Explore the live Professional and Personal homepage styles and shared pages; identify desired refinements, verify public copy and approve contact channel when ready. |
+| High | ChatGPT | Coordinate owner-approved public copy, visual and project-preview refinements; verify LinkedIn destination before enabling. |
+| Medium | Codex | Implement approved refinements on feature branches, run checks, maintain progress checkpoints and deploy only approved releases. |
 | High | ChatGPT | Coordinate any required owner authorization to complete backup setup and verify successful backup; not operational yet. |
 
 Codex works through feature branches and PRs, with owner approval before merge or release. See `AGENTS.md` for working rules. No changes to unrelated repositories, DNS, credentials or public deployment without authorization.
