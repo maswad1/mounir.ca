@@ -22,8 +22,8 @@ function header(page) {
       </nav>
       <button class="round search js" aria-label="Search site">${icon('search')}</button>
       ${page === 'home' ? `<div class="styles js" role="group" aria-label="Homepage style">
-        <button data-layout="professional" aria-pressed="true">Professional</button>
-        <button data-layout="personal" aria-pressed="false">Personal</button>
+        <button data-layout="professional" aria-pressed="false">Professional</button>
+        <button data-layout="personal" aria-pressed="true">Personal</button>
       </div>` : ''}
     </div></header>
     <dialog id="search" aria-label="Search site">
@@ -40,7 +40,7 @@ function layout(id, content) {
   const home = id === 'home'
   const [, name, description] = routes[id]
   return `<!doctype html>
-<html lang="en" ${home ? 'data-style="professional"' : ''}>
+<html lang="en" ${home ? 'data-style="personal"' : ''}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -50,7 +50,8 @@ function layout(id, content) {
   <script>
     document.documentElement.classList.add('enhanced')
     ${home ? `try {
-      if (localStorage.getItem('homepage-style') === 'personal') document.documentElement.dataset.style = 'personal'
+      const savedStyle = localStorage.getItem('homepage-style')
+      if (savedStyle === 'professional' || savedStyle === 'personal') document.documentElement.dataset.style = savedStyle
     } catch {}` : ''}
   </script>
   <link rel="stylesheet" href="/site.css">
