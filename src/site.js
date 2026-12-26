@@ -14,7 +14,9 @@ if (styles.length) {
     }
   }
   window.addEventListener('storage', event => {
-    if (event.key === 'homepage-style') selectStyle(event.newValue === 'personal' ? 'personal' : 'professional')
+    if (event.key === 'homepage-style' || event.key === null) {
+      selectStyle(event.newValue === 'professional' ? 'professional' : 'personal')
+    }
   })
 }
 

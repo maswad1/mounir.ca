@@ -31,7 +31,7 @@ jobs:
       - name: Check release content
         run: |
           test "$(find dist -name index.html | wc -l)" -eq 12
-          grep -Fq 'data-style="professional"' dist/index.html
+          grep -Fq 'data-style="personal"' dist/index.html
           if grep -riEq 'href="(mailto:|tel:|https://www\.linkedin\.com/)' dist --include='*.html'; then
             echo 'An unverified contact link is present.'
             exit 1
@@ -70,8 +70,8 @@ jobs:
             test "$destination" = https://mounir.ca/
           done
           curl --fail --silent --show-error --retry 5 --max-time 30 https://mounir.ca/ -o home.html
-          grep -Fq 'data-style="professional"' home.html
-          grep -Fq 'data-layout="personal"' home.html
+          grep -Fq 'data-style="personal"' home.html
+          grep -Fq 'data-layout="professional"' home.html
           for route in about professional-journey professional-journey/oilfield-engineering leadership leadership/seven-habits technology meditation cycling community contact privacy; do
             curl --fail --silent --show-error --max-time 30 "https://mounir.ca/$route/" -o "$RUNNER_TEMP/portfolio-page.html"
             if grep -iEq 'href="(mailto:|tel:|https://www\.linkedin\.com/)' "$RUNNER_TEMP/portfolio-page.html"; then
