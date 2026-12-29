@@ -6,6 +6,9 @@ permissions:
   contents: read
 jobs:
   verify:
+    defaults:
+      run:
+        working-directory: codex/tooling
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -16,7 +19,9 @@ jobs:
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: codex/tooling/package-lock.json
       - run: npm ci
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm test
+      - run: npm run review

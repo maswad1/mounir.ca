@@ -3,12 +3,16 @@ import { execFileSync } from 'node:child_process'
 import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { basename, resolve, sep } from 'node:path'
 import { chromium } from '@playwright/test'
-import config from '../playwright.config.js'
+import config from './playwright.config.js'
+import { fileURLToPath } from 'node:url'
 
-mkdirSync('codex/review-output', { recursive: true })
-const output = mkdtempSync(resolve('codex/review-output/portfolio-'))
+process.chdir(fileURLToPath(new URL('../../', import.meta.url)))
+const dist = 'codex/output/dist'
+
+mkdirSync('codex/output/review', { recursive: true })
+const output = mkdtempSync(resolve('codex/output/review/portfolio-'))
 const site = resolve(output, 'Mounir.ca')
-cpSync('dist', site, {
+cpSync(dist, site, {
   recursive: true,
   filter: file => !['CNAME', '.nojekyll'].includes(basename(file))
 })
@@ -61,6 +65,6 @@ try {
 } finally {
   await browser.close()
 }
-execFileSync('zip', ['-qr', resolve(output, 'Mounir.ca-dist.zip'), '.'], { cwd: 'dist' })
+execFileSync('zip', ['-qr', resolve(output, 'Mounir.ca-dist.zip'), '.'], { cwd: dist })
 execFileSync('zip', ['-qr', 'Mounir.ca-review.zip', 'Mounir.ca'], { cwd: output })
 console.log('Review files saved in', output)

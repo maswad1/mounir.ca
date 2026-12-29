@@ -7,8 +7,8 @@
   },
   "scripts": {
     "build": "node build.mjs",
-    "preview": "serve dist -l 3000",
-    "review": "node codex/review.mjs",
+    "preview": "serve ../output/dist -l 3000",
+    "review": "node review.mjs",
     "test": "playwright test"
   },
   "devDependencies": {

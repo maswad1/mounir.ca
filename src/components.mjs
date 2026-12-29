@@ -16,7 +16,7 @@ export const routes = {
 }
 export const href = id => routes[id][0]
 export const link = (id, label = routes[id][1]) => `<a href="${href(id)}">${label}</a>`
-export const icon = name => readFileSync(`node_modules/lucide-static/icons/${name}.svg`, 'utf8')
+export const icon = name => readFileSync(new URL(`../codex/tooling/node_modules/lucide-static/icons/${name}.svg`, import.meta.url), 'utf8')
   .replace('<svg', '<svg aria-hidden="true"')
 export const next = (id, label = routes[id][1]) =>
   `<a class="cta" href="${href(id)}">${label} ${icon('arrow-right')}</a>`

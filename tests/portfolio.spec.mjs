@@ -1,8 +1,14 @@
-import { test, expect } from '@playwright/test'
-import AxeBuilder from '@axe-core/playwright'
+import { createRequire } from 'node:module'
+import { fileURLToPath } from 'node:url'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { routes } from '../src/components.mjs'
 
+// Shared tests resolve dependencies from the single tooling package.
+const require = createRequire(new URL('../codex/tooling/package.json', import.meta.url))
+const { test, expect } = require('@playwright/test')
+const { default: AxeBuilder } = require('@axe-core/playwright')
+
+const dist = fileURLToPath(new URL('../codex/output/dist', import.meta.url))
 const widths = [390, 768, 1440]
 async function audit(page) {
   const results = await new AxeBuilder({ page }).analyze()
@@ -10,16 +16,16 @@ async function audit(page) {
 }
 
 test('artifact contains only website assets, valid internal links and domain', async () => {
-  const files = readdirSync('dist', { recursive: true })
+  const files = readdirSync(dist, { recursive: true })
   expect(files.filter(f => f === 'codex' || f.startsWith('codex/'))).toEqual([])
   expect(files.filter(f => /mockup|\.md$|\.jpe?g$|\.png$|\.git|node_modules/i.test(f))).toEqual([])
   expect(files.filter(f => f.endsWith('.html'))).toHaveLength(12)
-  expect(readFileSync('dist/CNAME', 'utf8').trim()).toBe('mounir.ca')
+  expect(readFileSync(dist + '/CNAME', 'utf8').trim()).toBe('mounir.ca')
   for (const [route] of Object.values(routes)) {
-    const html = readFileSync(`dist${route}index.html`, 'utf8')
+    const html = readFileSync(`${dist}${route}index.html`, 'utf8')
     for (const [, url] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
       if (url.startsWith('#')) expect(html).toContain(`id="${url.slice(1)}"`)
-      else if (url.startsWith('/')) expect(existsSync('dist' + url), url).toBeTruthy()
+      else if (url.startsWith('/')) expect(existsSync(dist + url), url).toBeTruthy()
       else expect(url).toBe('https://www.linkedin.com/in/mouniraswad')
     }
   }

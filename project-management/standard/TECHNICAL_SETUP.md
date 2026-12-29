@@ -8,7 +8,7 @@
 - Domain: mounir.ca.
 - Registrar/DNS provider: Namespro.ca (confirmed by registrar on 2026-12-13).
 - Source repository: https://github.com/maswad1/mounir.ca; branch main.
-- Hosting: GitHub Pages using GitHub Actions; publish only the generated `dist/` artifact from approved `main`. The owner changed Pages Source from branch/root to GitHub Actions on 2026-12-26.
+- Hosting: GitHub Pages using GitHub Actions; publish only the generated `codex/output/dist/` artifact from approved `main`. The owner changed Pages Source from branch/root to GitHub Actions on 2026-12-26.
 - Custom domain: https://mounir.ca/; first deployment on 2026-12-26 at `30c5b8c` (PR #31). ChatGPT independently opened the live homepage; Codex reports verification of all 12 routes, redirects and HTTPS. See [CODEX_PROGRESS.md](CODEX_PROGRESS.md) for current release state.
 
 ## DNS configuration — registrar confirmed
@@ -22,9 +22,9 @@ And www CNAME: maswad1.github.io.
 Preserve existing mail/MX and other email-related DNS records. Do not change DNS without authorization. On 2026-12-13, Namespro confirmed four apex A records and one www CNAME associated with GitHub, and domain expiry 2033-01-06. The 2026-12-14 reply supplied DNS screenshots for the three GitHub domains; it did not enumerate exact record values in text or confirm HTTPS. On 2026-12-24, the Nov 19 and Dec 13–14 replies were rechecked. On 2026-12-26 the owner's authenticated Pages settings showed a successful DNS check. Codex subsequently reported both hostnames resolving to GitHub Pages, HTTP and www redirects to the HTTPS apex, and HTTPS enforcement enabled with an approved certificate. ChatGPT independently opened the HTTPS apex. No DNS changes made during this documentation update.
 
 ## Implementation
-The site was implemented and launched through PR #31. Use Node 24, `npm ci`, `npm run build`, `npm run preview` (port 3000), and `npm test` with Chromium installed. `npm run review` regenerates the review/deployment packages and screenshots (Chromium and `zip` required). The reusable Codex Cloud environment is named `mounir.ca` and checks out `maswad1/mounir.ca`.
+The site was implemented and launched through PR #31. Use Node 24 and run `npm --prefix codex/tooling ci`, `npm --prefix codex/tooling run build`, `npm --prefix codex/tooling run preview` (port 3000), and `npm --prefix codex/tooling test` from the repository root with Chromium installed. `npm --prefix codex/tooling run review` regenerates the review/deployment packages and screenshots (Chromium and `zip` required). [codex/README.md](../../codex/README.md) documents exact clean-clone setup, dependency resolution and output paths. The npm package, build and Playwright configuration live in `codex/tooling/`; the CNAME build input is `codex/deployment/CNAME`, copied unchanged to the artifact root. The reusable Codex Cloud environment is named `mounir.ca` and checks out `maswad1/mounir.ca`.
 
-For future approved releases, run **Deploy portfolio to GitHub Pages** from `main`, verify the production build and live verification step, then update the rolling Codex progress checkpoint. The initial release workflow is https://github.com/maswad1/mounir.ca/actions/runs/51967401231. Only `dist/` is deployed; mockups, original media, administrative documentation and review artifacts remain outside the public site output. The release checks covered project-document URLs returning 404. Repository visibility is separate from website output; do not commit private information.
+For future approved releases, run **Deploy portfolio to GitHub Pages** from `main`, verify the production build and live verification step, then update the rolling Codex progress checkpoint. The initial release workflow is https://github.com/maswad1/mounir.ca/actions/runs/51967401231. Only `codex/output/dist/` is deployed; mockups, original media, administrative documentation and review artifacts remain outside the public site output. The release checks covered project-document URLs returning 404. Repository visibility is separate from website output; do not commit private information.
 
 ## Reusable Google Drive → GitHub asset transfer procedure
 
