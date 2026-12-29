@@ -11,6 +11,9 @@ concurrency:
 
 jobs:
   build:
+    defaults:
+      run:
+        working-directory: codex/tooling
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -24,11 +27,13 @@ jobs:
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: codex/tooling/package-lock.json
       - run: npm ci
       - run: npm run build
         env:
           LINKEDIN_VERIFIED: 'false'
       - name: Check release content
+        working-directory: codex/output
         run: |
           test "$(find dist -name index.html | wc -l)" -eq 12
           grep -Fq 'data-style="personal"' dist/index.html
@@ -37,14 +42,14 @@ jobs:
             exit 1
           fi
           test "$(cat dist/CNAME)" = mounir.ca
-          for path in AGENTS.md project-management src assets codex review-output node_modules; do
+          for path in AGENTS.md project-management src assets tests codex review-output node_modules package.json package-lock.json build.mjs playwright.config.js; do
             test ! -e "dist/$path"
           done
       - run: npx playwright install --with-deps chromium
       - run: npm test
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: codex/output/dist
 
   deploy:
     needs: build
