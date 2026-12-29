@@ -37,7 +37,7 @@ jobs:
             exit 1
           fi
           test "$(cat dist/CNAME)" = mounir.ca
-          for path in AGENTS.md project-management src assets review-output node_modules; do
+          for path in AGENTS.md project-management src assets codex review-output node_modules; do
             test ! -e "dist/$path"
           done
       - run: npx playwright install --with-deps chromium

@@ -1,16 +1,21 @@
 # Mounir.ca — Codex progress
 
-> **Maintained by** Codex · 2026-12-26
+> **Maintained by** Codex · 2026-12-29
 > Replace this checkpoint at each milestone, before pausing or handing off, and when a blocker changes.
 
 ## Current state
-- [Mounir.ca](https://mounir.ca/) defaults to Personal for visitors without a valid saved choice. Professional remains selectable. Both saved choices continue to use the existing `homepage-style` key.
-- [PR #36](https://github.com/maswad1/mounir.ca/pull/36) merged as `f200d89`. [GitHub Pages published that revision](https://github.com/maswad1/mounir.ca/actions/runs/51971141994). Unverified contact links are disabled, and Pages publishes only the generated `dist/` package.
-- Recover from `main` on GitHub. With Node 24, run `npm ci`, `npm run build` and `npm run preview`. With Chromium and `zip` installed, `npm run review` regenerates the review packages and screenshots.
+- Issue #40 implementation complete on `chore/codex-workspace-cleanup`; [PR #41](https://github.com/maswad1/mounir.ca/pull/41) awaits Mounir's approval. Scaffold `bc0d830` already contained latest `main` (`0bd8318`); no reconciliation conflicts. Implementation checkpoint: `2bde942`; this checkpoint records final local verification. GitHub CI status is available on the PR.
+- Inventory: 57 tracked files before cleanup; no tracked generated artifacts. Moved only `scripts/review.mjs` → `codex/review.mjs` and repaired `npm run review`. Generated screenshots/ZIPs now live in ignored `codex/review-output/`; baseline local output was moved there too. Legacy root output remains ignored. `codex/README.md` documents usage. No other internal helpers needed moving.
+- Shared website source, approved media, tests, root build/configuration, workflows and project documents remain in place. CODEX_PROGRESS stays here. Explicit `codex/` exclusion checks were added to the shared artifact test and Pages release-content check. No website, DNS or hosting changes; no merge or deployment performed.
 
 ## Verified checks
-- All 11 Playwright tests passed locally, in PR CI and in the deployment run. Tests cover both saved choices, first visits, cleared or blocked storage, and keyboard switching at mobile, tablet and desktop widths.
-- The live deployment check confirmed the Personal default and Professional option, reached all 12 routes, verified exclusion of the tested project documents and confirmed DNS and HTTPS redirects to `https://mounir.ca/`.
+- Node 24.22.3; baseline and post-change clean installs passed using `npm ci --cache /workspace/npm-cache`. The first attempt failed because the default npm cache path was unavailable; the workspace cache resolved it. No dependency/lockfile changes. No lint script is configured; all tracked JS/MJS files passed `node --check`, and `git diff --check` passed.
+- Baseline and final `npm run build` passed. All **87 published files match by relative path and SHA-256**, including all 12 routes, images/video, fonts, CSS and JS. Internal tools, source, mockups, documents and configuration are excluded. The exact Pages **Check release content** shell block passed locally without running deployment.
+- Full Playwright suite: **11/11 passed before (57.8s) and after (47.5s)**, covering both homepage styles, keyboard switching/persistence/blocked storage at 390/768/1440px, all 12 routes, image decoding/no HTTP or JS errors, accessibility and overflow at six widths, galleries/search/navigation and meditation controls/reduced motion. Local Chromium was used; GitHub runs its configured Playwright browser.
+- Baseline and relocated `npm run review` passed: 17 screenshots and two ZIPs each. Both ZIPs passed CRC checks and matched baseline entry names/content bytes (100 deployment entries, 99 offline-review entries; ZIP timestamps ignored). All 85 extracted review files matched. Both homepage styles at all three sizes and 10 shared-page screenshots were byte-identical. The oilfield-page screenshot differed only within the native video's animated loading spinner (x680–759/y1496–1567); all other decoded pixels matched. Website HTML/video bytes are unchanged, so no website-affecting difference was introduced.
+- Local evidence: baseline `/workspace/issue-40-baseline/`; final `codex/review-output/portfolio-GcQa53/`. Generated output is ignored and absent from tracked files and public build output. Routine serve update-check/color warnings did not affect results. The deployment workflow was inspected and its content guard tested; production deployment/live verification were intentionally not run.
 
-## Immediate next action
-- For the next approved release, run **Deploy portfolio to GitHub Pages** from `main` and check the live verification step. Leave unverified contact links disabled until separately confirmed.
+## Immediate next action and rollback
+- Mounir: review PR #41 and explicitly approve the tested revision before merge or deployment. No interactive preview is required for this organization-only revision with identical published output. Do not infer approval from passing tests. Check required PR CI before any approved merge.
+- Before merge, rollback by closing the PR; `main` is unchanged. After an approved merge, revert the cleanup commits through a reviewed PR, restoring the helper/npm/output paths and exclusion checks together; never reset or force-push shared history.
+- Last recorded production verification remains the Personal-default release (PR #36 / `f200d89`). Only after explicit approval, use the existing Pages workflow from approved `main`, verify the live result, and refresh this handoff.
