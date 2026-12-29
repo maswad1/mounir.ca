@@ -5,8 +5,8 @@ import { basename, resolve, sep } from 'node:path'
 import { chromium } from '@playwright/test'
 import config from '../playwright.config.js'
 
-mkdirSync('review-output', { recursive: true })
-const output = mkdtempSync(resolve('review-output/portfolio-'))
+mkdirSync('codex/review-output', { recursive: true })
+const output = mkdtempSync(resolve('codex/review-output/portfolio-'))
 const site = resolve(output, 'Mounir.ca')
 cpSync('dist', site, {
   recursive: true,

@@ -11,6 +11,7 @@ async function audit(page) {
 
 test('artifact contains only website assets, valid internal links and domain', async () => {
   const files = readdirSync('dist', { recursive: true })
+  expect(files.filter(f => f === 'codex' || f.startsWith('codex/'))).toEqual([])
   expect(files.filter(f => /mockup|\.md$|\.jpe?g$|\.png$|\.git|node_modules/i.test(f))).toEqual([])
   expect(files.filter(f => f.endsWith('.html'))).toHaveLength(12)
   expect(readFileSync('dist/CNAME', 'utf8').trim()).toBe('mounir.ca')
