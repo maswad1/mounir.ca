@@ -1,7 +1,7 @@
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
-import { routes } from '../src/components.mjs'
+import { routes } from '../codex/src/components.mjs'
 
 // Shared tests resolve dependencies from the single tooling package.
 const require = createRequire(new URL('../codex/tooling/package.json', import.meta.url))

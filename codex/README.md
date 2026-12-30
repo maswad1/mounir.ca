@@ -1,9 +1,10 @@
-# Codex technical workspace
+# Codex workspace
 
-Root `AGENTS.md` governs this directory. Keep website source in `src/`, approved media in `assets/`, shared application tests in `tests/`, and the rolling handoff in `project-management/standard/CODEX_PROGRESS.md`. Never commit secrets, private records or generated output.
+Root `AGENTS.md` governs this directory. Keep website source in `codex/src/`, approved media in `assets/`, shared application tests in `tests/`, and the rolling handoff in `project-management/standard/CODEX_PROGRESS.md`. Never commit secrets, private records or generated output.
 
 ## Layout
 
+- `src/`: website components, pages, styles and code, relocated from the former root source directory without duplication; approved media stay at repository-root `assets/`.
 - `tooling/`: the single npm package (`package.json` and unchanged lockfile), build script, Playwright configuration and review generator.
 - `deployment/CNAME`: build input for the unchanged public `CNAME` file (`mounir.ca`); no domain or hosting settings change.
 - `output/` (ignored): `dist/` is the complete Pages artifact; `test-results/` is Playwright output; `review/portfolio-*/` contains 17 responsive screenshots, an offline `Mounir.ca/` copy, `Mounir.ca-review.zip` and `Mounir.ca-dist.zip`. Package generation does not deploy anything.
