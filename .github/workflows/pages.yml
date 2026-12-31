@@ -42,7 +42,7 @@ jobs:
             exit 1
           fi
           test "$(cat dist/CNAME)" = mounir.ca
-          for path in AGENTS.md project-management src assets tests codex myfolder review-output node_modules package.json package-lock.json build.mjs playwright.config.js; do
+          for path in AGENTS.md project-management src assets tests codex myfolder myfolders review-output node_modules package.json package-lock.json build.mjs playwright.config.js; do
             test ! -e "dist/$path"
           done
       - run: npx playwright install --with-deps chromium
@@ -88,10 +88,13 @@ jobs:
           for path in \
             /AGENTS.md \
             /project-management/standard/PROJECT_PLAN.md \
-            /myfolder/ /codex/ \
+            /myfolder/ /myfolders/ /codex/ \
             /myfolder/project-management/standard/PROJECT_PLAN.md \
+            /myfolders/project-management/standard/PROJECT_PLAN.md \
             /myfolder/project-management/standard/CODEX_PROGRESS.md \
+            /myfolders/project-management/standard/CODEX_PROGRESS.md \
             /myfolder/assets/images/mockups/Mockup-03-Modern-Split-Photo-Left.png \
+            /myfolders/assets/images/mockups/Mockup-03-Modern-Split-Photo-Left.png \
             /codex/tests/portfolio.spec.mjs /codex/src/site.mjs /codex/tooling/package.json; do
             code=$(curl --silent --show-error --max-time 30 --output /dev/null --write-out '%{http_code}' "https://mounir.ca$path")
             test "$code" = 404
