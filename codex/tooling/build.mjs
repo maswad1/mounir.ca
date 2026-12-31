@@ -12,7 +12,7 @@ await mkdir(dist + '/media', { recursive: true })
 await mkdir(dist + '/fonts')
 await copyFile('codex/deployment/CNAME', dist + '/CNAME')
 await writeFile(dist + '/.nojekyll', '')
-await copyFile(`assets/videos/portfolio/${clip}`, `${dist}/media/${clip}`)
+await copyFile(`myfolder/assets/videos/portfolio/${clip}`, `${dist}/media/${clip}`)
 for (const file of ['site.css', 'home.css', 'site.js', 'practice.js', 'favicon.svg']) {
   await copyFile(`codex/src/${file}`, `${dist}/${file}`)
 }
@@ -29,7 +29,7 @@ await copyFile('codex/tooling/node_modules/lucide-static/LICENSE', dist + '/luci
 const images = {}
 for (const [key, file] of Object.entries(sources)) {
   // The large sky photo has a non-standard JPEG scan header but decodes fully.
-  const photo = sharp(`assets/images/${file}`, { failOn: 'error' }).autoOrient()
+  const photo = sharp(`myfolder/assets/images/${file}`, { failOn: 'error' }).autoOrient()
   const { width, height } = (await photo.metadata()).autoOrient
   const max = Math.min(1800, width)
   const variants = []
