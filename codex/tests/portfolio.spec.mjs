@@ -17,15 +17,19 @@ async function audit(page) {
 
 test('artifact contains only website assets, valid internal links and domain', async ({ request }) => {
   const files = readdirSync(dist, { recursive: true })
-  expect(files.filter(f => ['codex', 'myfolder'].some(dir => f === dir || f.startsWith(dir + '/')))).toEqual([])
+  expect(files.filter(f => ['codex', 'myfolder', 'myfolders'].some(dir => f === dir || f.startsWith(dir + '/')))).toEqual([])
   expect(files.filter(f => /mockup|\.md$|\.mjs$|\.jpe?g$|\.png$|\.git|node_modules/i.test(f))).toEqual([])
   expect(files.filter(f => f.endsWith('.html'))).toHaveLength(12)
   expect(readFileSync(dist + '/CNAME', 'utf8').trim()).toBe('mounir.ca')
+  // Keep both current and legacy owner paths unpublished.
   for (const path of [
-    '/myfolder/', '/codex/',
+    '/myfolder/', '/myfolders/', '/codex/',
     '/myfolder/project-management/standard/PROJECT_PLAN.md',
+    '/myfolders/project-management/standard/PROJECT_PLAN.md',
     '/myfolder/project-management/standard/CODEX_PROGRESS.md',
+    '/myfolders/project-management/standard/CODEX_PROGRESS.md',
     '/myfolder/assets/images/mockups/Mockup-03-Modern-Split-Photo-Left.png',
+    '/myfolders/assets/images/mockups/Mockup-03-Modern-Split-Photo-Left.png',
     '/codex/tests/portfolio.spec.mjs', '/codex/src/site.mjs', '/codex/tooling/package.json'
   ]) {
     const response = await request.get(path)
