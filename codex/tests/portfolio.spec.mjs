@@ -1,26 +1,36 @@
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
-import { routes } from '../codex/src/components.mjs'
+import { routes } from '../src/components.mjs'
 
 // Shared tests resolve dependencies from the single tooling package.
-const require = createRequire(new URL('../codex/tooling/package.json', import.meta.url))
+const require = createRequire(new URL('../tooling/package.json', import.meta.url))
 const { test, expect } = require('@playwright/test')
 const { default: AxeBuilder } = require('@axe-core/playwright')
 
-const dist = fileURLToPath(new URL('../codex/output/dist', import.meta.url))
+const dist = fileURLToPath(new URL('../output/dist', import.meta.url))
 const widths = [390, 768, 1440]
 async function audit(page) {
   const results = await new AxeBuilder({ page }).analyze()
   expect.soft(results.violations.map(v => [v.id, v.nodes.map(n => n.target)])).toEqual([])
 }
 
-test('artifact contains only website assets, valid internal links and domain', async () => {
+test('artifact contains only website assets, valid internal links and domain', async ({ request }) => {
   const files = readdirSync(dist, { recursive: true })
-  expect(files.filter(f => f === 'codex' || f.startsWith('codex/'))).toEqual([])
-  expect(files.filter(f => /mockup|\.md$|\.jpe?g$|\.png$|\.git|node_modules/i.test(f))).toEqual([])
+  expect(files.filter(f => ['codex', 'myfolder'].some(dir => f === dir || f.startsWith(dir + '/')))).toEqual([])
+  expect(files.filter(f => /mockup|\.md$|\.mjs$|\.jpe?g$|\.png$|\.git|node_modules/i.test(f))).toEqual([])
   expect(files.filter(f => f.endsWith('.html'))).toHaveLength(12)
   expect(readFileSync(dist + '/CNAME', 'utf8').trim()).toBe('mounir.ca')
+  for (const path of [
+    '/myfolder/', '/codex/',
+    '/myfolder/project-management/standard/PROJECT_PLAN.md',
+    '/myfolder/project-management/standard/CODEX_PROGRESS.md',
+    '/myfolder/assets/images/mockups/Mockup-03-Modern-Split-Photo-Left.png',
+    '/codex/tests/portfolio.spec.mjs', '/codex/src/site.mjs', '/codex/tooling/package.json'
+  ]) {
+    const response = await request.get(path)
+    expect(response.status(), path).toBe(404)
+  }
   for (const [route] of Object.values(routes)) {
     const html = readFileSync(`${dist}${route}index.html`, 'utf8')
     for (const [, url] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
