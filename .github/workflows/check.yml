@@ -20,6 +20,11 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: codex/tooling/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Backup safety and restore fixtures (no network or credentials)
+        run: python3 -m unittest discover -s ../tests -p 'test_backup.py' -v
       - run: npm ci
       - run: npm run build
       - run: npx playwright install --with-deps chromium

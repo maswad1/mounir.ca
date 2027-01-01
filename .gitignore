@@ -6,3 +6,7 @@ playwright-report/
 /codex/review-output/
 
 /codex/output/
+
+# Python backup tooling caches; never authorization material.
+__pycache__/
+*.pyc

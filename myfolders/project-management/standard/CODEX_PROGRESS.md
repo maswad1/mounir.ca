@@ -4,13 +4,15 @@
 > Replace this checkpoint at milestones and before pausing or handing off.
 
 ## Current state
-- Executing [Issue #55](https://github.com/maswad1/mounir.ca/issues/55) on `feature/automated-repository-backup`, reusing [draft PR #1](https://github.com/maswad1/mounir.ca/pull/1). Merged current main `71e0f18` into the original branch without rewriting history. Latest AGENTS.md, plan, overview, content, setup and actual workflows inspected.
-- Backup remains **not operational**. Existing dedicated Drive destination was located under the current plural owner layout and is empty. No Drive files, permissions, credentials, DNS or production deployment changed.
-- Prior release remains verified: PR #53 deployed successfully in Pages run 53036881884; Issue #52 closed and documentation PR #54 merged. Public website source and deployment remain unchanged.
+- Implementing [Issue #55](https://github.com/maswad1/mounir.ca/issues/55) on `feature/automated-repository-backup`, reusing [PR #1](https://github.com/maswad1/mounir.ca/pull/1). Original branch reconciled with main `71e0f18` without rewriting history. Latest AGENTS.md and required references read.
+- One workflow under `.github/workflows/`, helpers under `codex/tooling/`, offline tests under `codex/tests/`. Removed obsolete root BACKUP_SETUP.md; updated the existing TECHNICAL_SETUP.md. No website, Pages, DNS or Drive files/permissions changed; prior approved PR #53 deployment remains the live release.
+- Full mirror/archive with ref manifest, local strict fsck/restore, remote size/MD5/SHA-256/download/restore verification, one dated archive per UTC day, and seven-successful-day retention implemented. Only exact generated/provenance-marked direct children are candidates; recoverable trash by ID after all retained snapshots verify. Reruns verify existing files, uncertain uploads are not blindly repeated, incomplete/unrelated files are preserved. Concurrency, main-only protected environment, retries, sanitized errors and summaries included.
+- Trusted-computer helper sends dedicated-account credentials to the protected environment secret and folder variable via stdin, without printing/saving them; read-only restore-drill mode included. Existing private target was verified empty under the plural owner layout; its ID is not in repository files.
 
-## In progress and checks
-- Replace the draft's unverified accumulating archives with full mirrors, checksum/download/restore verification, one UTC daily archive and seven-successful-day retention limited to generated files in the dedicated folder. Implementation and fixture tests are next; no backup test success claimed yet.
-- GitHub secret and variable listing returned HTTP 403 (integration lacks Actions administration). Connected Drive access does not authorize an unattended Actions credential. Never paste credentials in chat or commit the destination ID.
+## Verified checks
+- All 24 offline backup safety/configuration fixtures passed in 4.5 seconds, including actual Git mirror extraction/fsck/checkout with multiple refs/history, same-day retry, failures preserving prior archives, corrupt retained archives blocking retention, pagination, exact-parent trash checks, transport retries and sanitized output.
+- Full install/build/Playwright/review and PR CI are next; no real Drive backup or scheduled success claimed.
 
-## Exact next action
-- Implement and test the reconciled workflow/helpers; update existing TECHNICAL_SETUP.md with secure restricted-account authorization instructions. Push milestones, submit PR #1 for CI/review, and wait for approval before merge. Activation additionally requires secure configuration, a successful real manual upload/download/restore, and an observed successful scheduled run. Keep Issue #55 open until verified; no Pages workflow is needed.
+## Blocker and exact next action
+- Backups are **not operational**. GitHub Actions secret/variable administration returned HTTP 403; no local rclone credential exists, and the connected Drive session cannot supply an unattended Actions credential. Follow TECHNICAL_SETUP.md on a trusted personal computer to authorize only a dedicated backup account, restrict `repository-backup` environment to main, and securely configure `GDRIVE_BACKUP_CREDENTIALS` plus repository variable `GDRIVE_BACKUP_FOLDER_ID`. Never paste credentials in chat.
+- Complete full checks, push the tested checkpoint and submit PR #1 for owner approval/CI. Do not merge before approval. After approved merge/configuration, verify a real manual upload/download/restore, same-day rerun and a real scheduled event before marking operational or closing Issue #55. No production deployment is needed.
