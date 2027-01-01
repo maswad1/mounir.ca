@@ -1,6 +1,6 @@
 > **Maintained by:** ChatGPT  
 > **Update when:** When verified Namespro, DNS, hosting, or technical decisions change  
-> **Last reviewed:** 2026-12-26 (initial production launch; public-safe technical reference)
+> **Last reviewed:** 2027-01-01 (Issue #55 backup setup; activation pending)
 
 # Mounir.ca — Technical setup
 
@@ -71,7 +71,7 @@ No manual user uploads were needed. This verifies the batch transfer mechanism o
 ## Backup and private registrar references
 
 - Complete Namespro correspondence, account screenshots and other-domain details remain in the owner's private Gmail and Drive Project Structure & Links document. Do not put account screenshots, support links, private email forwarding destinations or unrelated domain administration records into this public repository.
-- Daily full Git mirror implementation is reviewed in [PR #1](https://github.com/maswad1/mounir.ca/pull/1), reused for [Issue #55](https://github.com/maswad1/mounir.ca/issues/55). **Not operational:** secure authorization/configuration, PR approval/merge, a real manual upload/restore, and an observed successful scheduled run are still required. The current dedicated private folder was verified empty on 2027-01-01. Its ID and credentials must never appear in this public repository or its history.
+- Daily full Git mirror implementation is proposed in [PR #1](https://github.com/maswad1/mounir.ca/pull/1), reused for [Issue #55](https://github.com/maswad1/mounir.ca/issues/55). **Not operational:** secure authorization/configuration, PR approval/merge, a real manual upload/restore, and an observed successful scheduled run are still required. The current dedicated private folder was verified empty on 2027-01-01. Its ID and credentials must never appear in this public repository or its history.
 - This review sanitizes current files; earlier Git commits, branches and pull requests may retain prior content. Coordinate any repository-wide history cleanup separately with the owner and check Pages implications before changing visibility. Do not force-rewrite history or change repository visibility without explicit owner approval.
 
 

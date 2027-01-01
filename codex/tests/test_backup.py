@@ -239,6 +239,26 @@ class IntegrationTests(unittest.TestCase):
                 self.assertEqual(self.drive.trashed, [])
                 self.drive.items = original
 
+    def test_date_rollover_blocks_completion_and_retention(self):
+        self.seed([f'2027-01-{n:02}' for n in range(1, 10)])
+        with contextlib.redirect_stdout(io.StringIO()), self.assertRaises(b.BackupError):
+            b.backup(self.drive, TODAY, str(self.source),
+                     clock=iter([TODAY, TODAY + dt.timedelta(days=1)]).__next__)
+        self.assertEqual(self.drive.trashed, [])
+        self.assertEqual(self.drive.items[-1]['appProperties']['verified'], 'false')
+
+    def test_completion_metadata_change_blocks_retention(self):
+        self.seed([f'2027-01-{n:02}' for n in range(1, 10)])
+        original = self.drive.mark_verified
+
+        def changed(item):
+            original(item)
+            self.drive.items[-1]['md5Checksum'] = 'f' * 32
+
+        with patch.object(self.drive, 'mark_verified', side_effect=changed), self.assertRaises(b.BackupError):
+            self.run_backup()
+        self.assertEqual(self.drive.trashed, [])
+
     def test_archive_wrong_date_or_unsafe_member_is_rejected(self):
         with self.assertRaises(b.BackupError):
             b.verify_restore(self.archives['2027-01-10'], '2027-01-09')

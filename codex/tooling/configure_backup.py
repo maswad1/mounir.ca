@@ -33,6 +33,8 @@ def load_credential(remote, client_file):
     if not client.get('client_secret') or client.get('client_id') != config.get('client_id'):
         raise ValueError('OAuth desktop client does not match the dedicated rclone remote.')
     token = json.loads(config['token'])
+    if not token.get('refresh_token'):
+        raise ValueError('A durable refresh token is required.')
     return {'type': 'authorized_user', 'client_id': config['client_id'],
             'client_secret': client['client_secret'], 'refresh_token': token['refresh_token']}
 
@@ -52,6 +54,8 @@ def main():
                         help='Read-only real Drive download/restore drill; does not set GitHub configuration')
     args = parser.parse_args()
     try:
+        if not sys.stdin.isatty():
+            raise ValueError('Use an interactive trusted terminal for hidden input.')
         print('Use only the dedicated backup Google account; review TECHNICAL_SETUP.md first.')
         remote = input('Dedicated rclone remote name [gdrive-backup]: ').strip() or 'gdrive-backup'
         folder = getpass.getpass('Existing github-backups folder ID (hidden): ').strip()
