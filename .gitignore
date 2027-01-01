@@ -1,0 +1,8 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+/review-output/
+/codex/review-output/
+
+/codex/output/

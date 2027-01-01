@@ -1,0 +1,101 @@
+name: Deploy portfolio to GitHub Pages
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    defaults:
+      run:
+        working-directory: codex/tooling
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: codex/tooling/package-lock.json
+      - run: npm ci
+      - run: npm run build
+        env:
+          LINKEDIN_VERIFIED: 'false'
+      - name: Check release content
+        working-directory: codex/output
+        run: |
+          test "$(find dist -name index.html | wc -l)" -eq 12
+          grep -Fq 'data-style="personal"' dist/index.html
+          if grep -riEq 'href="(mailto:|tel:|https://www\.linkedin\.com/)' dist --include='*.html'; then
+            echo 'An unverified contact link is present.'
+            exit 1
+          fi
+          test "$(cat dist/CNAME)" = mounir.ca
+          for path in AGENTS.md project-management src assets tests codex myfolder myfolders review-output node_modules package.json package-lock.json build.mjs playwright.config.js; do
+            test ! -e "dist/$path"
+          done
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: codex/output/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy tested artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Verify live DNS, HTTPS, and site
+        run: |
+          getent ahostsv4 mounir.ca
+          getent ahostsv4 www.mounir.ca
+          for url in http://mounir.ca/ http://www.mounir.ca/ https://www.mounir.ca/; do
+            destination=$(curl --fail --silent --show-error --location --proto-redir '=https' --max-time 30 --output /dev/null --write-out '%{url_effective}' "$url")
+            printf '%s → %s\n' "$url" "$destination"
+            test "$destination" = https://mounir.ca/
+          done
+          curl --fail --silent --show-error --retry 5 --max-time 30 https://mounir.ca/ -o home.html
+          grep -Fq 'data-style="personal"' home.html
+          grep -Fq 'data-layout="professional"' home.html
+          for route in about professional-journey professional-journey/oilfield-engineering leadership leadership/seven-habits technology meditation cycling community contact privacy; do
+            curl --fail --silent --show-error --max-time 30 "https://mounir.ca/$route/" -o "$RUNNER_TEMP/portfolio-page.html"
+            if grep -iEq 'href="(mailto:|tel:|https://www\.linkedin\.com/)' "$RUNNER_TEMP/portfolio-page.html"; then
+              echo "An unverified contact link is present on /$route/."
+              exit 1
+            fi
+            printf 'Verified /%s/\n' "$route"
+          done
+          for path in \
+            /AGENTS.md \
+            /project-management/standard/PROJECT_PLAN.md \
+            /myfolder/ /myfolders/ /codex/ \
+            /myfolder/project-management/standard/PROJECT_PLAN.md \
+            /myfolders/project-management/standard/PROJECT_PLAN.md \
+            /myfolder/project-management/standard/CODEX_PROGRESS.md \
+            /myfolders/project-management/standard/CODEX_PROGRESS.md \
+            /myfolder/assets/images/mockups/Mockup-03-Modern-Split-Photo-Left.png \
+            /myfolders/assets/images/mockups/Mockup-03-Modern-Split-Photo-Left.png \
+            /codex/tests/portfolio.spec.mjs /codex/src/site.mjs /codex/tooling/package.json; do
+            code=$(curl --silent --show-error --max-time 30 --output /dev/null --write-out '%{http_code}' "https://mounir.ca$path")
+            test "$code" = 404
+          done
