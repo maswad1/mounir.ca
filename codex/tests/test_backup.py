@@ -18,8 +18,19 @@ import urllib.error
 spec = importlib.util.spec_from_file_location('backup', Path(__file__).parents[1] / 'tooling/backup.py')
 b = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(b)
+sys.modules['backup'] = b
 TODAY = dt.date(2027, 1, 10)
 FOLDER = 'fixture-only-folder'
+
+
+def credential(purpose='backup'):
+    value = {'type': 'authorized_user', 'client_id': 'fixture', 'client_secret': 'fixture',
+             'refresh_token': 'fixture', 'repository': b.REPOSITORY, 'purpose': purpose,
+             'scopes': [b.DRIVE_SCOPE], 'project_id': 'fixture-project'}
+    if purpose == 'isolation-test':
+        value.update(production_client_id='production-client', production_project_id='production-project',
+                     production_folder_id='production-folder')
+    return value
 
 
 def record(day, verified='true', **changes):
@@ -281,8 +292,7 @@ class IntegrationTests(unittest.TestCase):
 
 class TransportTests(unittest.TestCase):
     def drive(self):
-        return b.Drive(FOLDER, {'type': 'authorized_user', 'client_id': 'fixture',
-                               'client_secret': 'fixture', 'refresh_token': 'fixture'})
+        return b.Drive(FOLDER, credential())
 
     def test_paginated_inventory_stays_within_dedicated_parent(self):
         drive = self.drive()
@@ -344,7 +354,7 @@ class ConfigurationTests(unittest.TestCase):
         credential = {'type': 'authorized_user', 'client_id': 'client',
                       'client_secret': 'PRIVATE-SECRET', 'refresh_token': 'PRIVATE-TOKEN'}
         with patch.object(self.c, 'load_credential', return_value=credential), \
-                patch.object(self.c, 'command') as command:
+                patch.object(self.c, 'command') as command, patch.object(b, 'Drive'):
             self.c.configure('gdrive-backup', FOLDER, '/private/client.json')
         for call in command.call_args_list:
             self.assertNotIn('PRIVATE', str(call.args[0]))
@@ -355,11 +365,11 @@ class ConfigurationTests(unittest.TestCase):
         self.assertEqual(command.call_args_list[1].args[1], FOLDER)
 
     def test_load_matching_custom_client_and_refresh_token(self):
-        config = {'gdrive-backup': {'type': 'drive', 'scope': 'drive', 'client_id': 'fixture',
+        config = {'gdrive-backup': {'type': 'drive', 'scope': 'drive.file', 'client_id': 'fixture',
                   'token': json.dumps({'refresh_token': 'PRIVATE-TOKEN'})}}
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / 'client.json'
-            path.write_text(json.dumps({'installed': {'client_id': 'fixture', 'client_secret': 'PRIVATE-SECRET'}}))
+            path.write_text(json.dumps({'installed': {'client_id': 'fixture', 'client_secret': 'PRIVATE-SECRET', 'project_id': 'fixture-project'}}))
             with patch.object(self.c, 'command', return_value=json.dumps(config)):
                 credential = self.c.load_credential('gdrive-backup', path)
             self.assertEqual(credential['refresh_token'], 'PRIVATE-TOKEN')
@@ -375,6 +385,119 @@ class ConfigurationTests(unittest.TestCase):
             with self.assertRaises(ValueError) as error:
                 self.c.command(['fixture'])
         self.assertNotIn('PRIVATE', str(error.exception))
+
+
+
+class IsolationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        for name in ['configure_backup', 'probe_backup_isolation', 'authorize_backup_folder']:
+            spec = importlib.util.spec_from_file_location(name, Path(__file__).parents[1] / f'tooling/{name}.py')
+            module = importlib.util.module_from_spec(spec)
+            sys.modules[name] = module
+            spec.loader.exec_module(module)
+            setattr(cls, name, module)
+
+    def plan(self):
+        return {'test_folder_id': FOLDER, 'production_folder_id': 'production-folder',
+                'production_client_id': 'production-client', 'production_project_id': 'production-project',
+                'negative_controls': [{'category': c, 'id': f'fixture-{c}', 'disposable': True}
+                                      for c in sorted(self.probe_backup_isolation.CATEGORIES)]}
+
+    def test_old_broad_and_other_repository_credentials_rejected_before_network(self):
+        for changes in [{'scopes': ['https://www.googleapis.com/auth/drive']}, {'purpose': 'isolation-test'},
+                        {'repository': 'other/repository'}, {'project_id': ''}]:
+            with self.subTest(changes=changes), patch.object(b.Drive, 'raw') as raw, self.assertRaises(b.BackupError):
+                b.Drive(FOLDER, dict(credential(), **changes))
+            raw.assert_not_called()
+
+    def test_provider_effective_scope_required_not_local_config_label(self):
+        for scope in ['', 'https://www.googleapis.com/auth/drive',
+                      b.DRIVE_SCOPE + ' https://www.googleapis.com/auth/drive.readonly']:
+            drive = b.Drive(FOLDER, credential())
+            with self.subTest(scope=scope), patch.object(drive, 'raw', return_value=(
+                    {'access_token': 'NEVER-PRINT', 'scope': scope}, {})) as raw, self.assertRaises(b.BackupError):
+                drive.metadata(FOLDER)
+            self.assertEqual(raw.call_count, 1)
+            self.assertEqual(raw.call_args.args[1], 'https://oauth2.googleapis.com/token')
+            self.assertNotIn('scope', b.urllib.parse.parse_qs(raw.call_args.args[2].decode()))
+
+    def test_narrow_token_refresh_and_cache(self):
+        drive = b.Drive(FOLDER, credential())
+        with patch.object(drive, 'raw', return_value=({'access_token': 'fixture', 'scope': b.DRIVE_SCOPE}, {})) as raw:
+            self.assertEqual(drive.access_token(), 'fixture')
+            self.assertEqual(drive.access_token(), 'fixture')
+            self.assertEqual(raw.call_count, 1)
+
+    def test_unfiltered_visibility_rejects_sibling_even_when_parent_list_would_hide_it(self):
+        drive = b.Drive(FOLDER, credential())
+        with patch.object(drive, 'metadata', return_value={'mimeType': 'application/vnd.google-apps.folder'}), \
+                patch.object(drive, 'list', return_value=[{'id': 'sibling', 'name': 'private-file'}]) as listing:
+            with self.assertRaises(b.BackupError):
+                drive.check_folder()
+            listing.assert_called_once_with(query='trashed = false')
+
+    def test_test_credential_project_client_and_folder_must_differ_from_production(self):
+        probe = self.probe_backup_isolation
+        with self.assertRaises(b.BackupError):
+            probe.validate_plan(self.plan(), credential())
+        for field, same in [('production_client_id', 'fixture'), ('production_project_id', 'fixture-project'),
+                            ('production_folder_id', FOLDER)]:
+            plan = self.plan()
+            plan[field] = same
+            with self.subTest(field=field), self.assertRaises(b.BackupError):
+                probe.validate_plan(plan, credential('isolation-test'))
+
+    def test_disposable_negative_controls_required_and_distinct(self):
+        probe = self.probe_backup_isolation
+        for change in ['real', 'missing', 'same']:
+            plan = self.plan()
+            if change == 'real':
+                plan['negative_controls'][0]['disposable'] = False
+            elif change == 'missing':
+                plan['negative_controls'].pop()
+            else:
+                plan['negative_controls'][0]['id'] = FOLDER
+            with self.subTest(change=change), self.assertRaises(b.BackupError):
+                probe.validate_plan(plan, credential('isolation-test'))
+
+    def test_generic_denials_are_not_false_isolation_evidence(self):
+        probe = self.probe_backup_isolation
+        for status in [401, 403, 429, 503]:
+            with self.subTest(status=status), self.assertRaises(b.BackupError):
+                probe.expect_not_found(lambda: (_ for _ in ()).throw(b.DriveHTTPError(status)))
+        probe.expect_not_found(lambda: (_ for _ in ()).throw(b.DriveHTTPError(404)))
+        with self.assertRaises(b.BackupError):
+            probe.expect_not_found(lambda: {})
+
+    def test_negative_probe_stops_before_upload_if_any_read_or_write_succeeds(self):
+        probe = self.probe_backup_isolation
+        for succeed in ['read', 'write']:
+            drive = unittest.mock.Mock(folder=FOLDER)
+            drive.list.return_value = []
+            drive.metadata.side_effect = [b.DriveHTTPError(404),
+                                         {} if succeed == 'read' else b.DriveHTTPError(404)]
+            drive.request.return_value = {}
+            with self.subTest(succeed=succeed), self.assertRaises(b.BackupError):
+                probe.run_probe(drive, self.plan())
+            drive.upload.assert_not_called()
+            drive.trash.assert_not_called()
+
+    def test_scope_loader_rejects_broad_rclone_before_secret_writes(self):
+        c = self.configure_backup
+        config = {'remote': {'type': 'drive', 'scope': 'drive', 'client_id': 'fixture'}}
+        with patch.object(c, 'command', return_value=json.dumps(config)) as command, self.assertRaises(ValueError):
+            c.configure('remote', FOLDER, '/fixture/missing-client.json')
+        command.assert_called_once_with(['rclone', 'config', 'dump'])
+
+    def test_picker_is_folder_only_origin_bound_and_safe_json(self):
+        html = self.authorize_backup_folder.picker_html('token</script>', 'key', '123', FOLDER,
+                                                       'http://127.0.0.1:8765', '/random-callback')
+        self.assertNotIn('token</script>', html)
+        self.assertIn('setOrigin(cfg.origin)', html)
+        self.assertIn('setSelectFolderEnabled(true)', html)
+        self.assertIn("setSelectableMimeTypes('application/vnd.google-apps.folder')", html)
+        self.assertIn('selected === cfg.expected', html)
 
 
 if __name__ == '__main__':

@@ -2,7 +2,7 @@
 """Owner-run secure setup: rclone OAuth -> protected GitHub secret through stdin.
 
 Run on a trusted personal computer, never in Actions. Does not print or write
-credentials or folder IDs. Requires a dedicated-account rclone remote, custom
+credentials or folder IDs. Requires a repository-specific drive.file rclone remote, custom
 OAuth client, and an already configured restricted GitHub environment.
 """
 import argparse
@@ -25,17 +25,21 @@ def command(args, data=None):
     return result.stdout
 
 
-def load_credential(remote, client_file):
+def load_credential(remote, client_file, purpose='backup'):
     config = json.loads(command(['rclone', 'config', 'dump']))[remote]
-    if config.get('type') != 'drive' or config.get('scope') != 'drive':
-        raise ValueError('Expected the documented dedicated-account Drive remote and drive scope.')
+    if config.get('type') != 'drive' or config.get('scope') != 'drive.file':
+        raise ValueError('Expected the documented repository-specific drive.file Drive remote and drive.file scope.')
     client = json.loads(Path(client_file).read_text())['installed']
     if not client.get('client_secret') or client.get('client_id') != config.get('client_id'):
         raise ValueError('OAuth desktop client does not match the dedicated rclone remote.')
     token = json.loads(config['token'])
     if not token.get('refresh_token'):
         raise ValueError('A durable refresh token is required.')
-    return {'type': 'authorized_user', 'client_id': config['client_id'],
+    if not client.get('project_id'):
+        raise ValueError('A separate repository OAuth project is required.')
+    return {'type': 'authorized_user', 'repository': REPOSITORY, 'purpose': purpose,
+            'scopes': ['https://www.googleapis.com/auth/drive.file'], 'project_id': client['project_id'],
+            'client_id': config['client_id'],
             'client_secret': client['client_secret'], 'refresh_token': token['refresh_token']}
 
 
@@ -43,6 +47,10 @@ def configure(remote, folder, client_file):
     if not re.fullmatch(r'[A-Za-z0-9_-]+', folder):
         raise ValueError('Enter only the destination folder ID.')
     credential = load_credential(remote, client_file)
+    import backup
+    # Readiness validation only: no test uploads, mutation or retention with a
+    # production token. Provider scope check happens before any Drive request.
+    backup.Drive(folder, credential).check_folder()
     command(['gh', 'secret', 'set', 'GDRIVE_BACKUP_CREDENTIALS', '--repo', REPOSITORY,
              '--env', 'repository-backup'], json.dumps(credential))
     command(['gh', 'variable', 'set', 'GDRIVE_BACKUP_FOLDER_ID', '--repo', REPOSITORY], folder)
@@ -50,16 +58,26 @@ def configure(remote, folder, client_file):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--authorize-folder', action='store_true',
+                        help='Use Google Picker to authorize only the intended existing folder; no GitHub writes')
     parser.add_argument('--verify', type=dt.date.fromisoformat, metavar='YYYY-MM-DD',
                         help='Read-only real Drive download/restore drill; does not set GitHub configuration')
     args = parser.parse_args()
     try:
         if not sys.stdin.isatty():
             raise ValueError('Use an interactive trusted terminal for hidden input.')
-        print('Use only the dedicated backup Google account; review TECHNICAL_SETUP.md first.')
-        remote = input('Dedicated rclone remote name [gdrive-backup]: ').strip() or 'gdrive-backup'
+        print('Use only the approved development account and repository-specific OAuth app; review TECHNICAL_SETUP.md first.')
+        remote = input('Repository-specific drive.file rclone remote name [gdrive-mounir-ca]: ').strip() or 'gdrive-mounir-ca'
         folder = getpass.getpass('Existing github-backups folder ID (hidden): ').strip()
         client_file = input('Downloaded OAuth desktop client JSON path (outside the repository): ').strip()
+        if args.authorize_folder:
+            import backup
+            from authorize_backup_folder import authorize
+            drive = backup.Drive(folder, load_credential(remote, client_file))
+            key = getpass.getpass('Project-specific restricted Picker API key (hidden): ').strip()
+            number = getpass.getpass('Same OAuth project numeric project number (hidden): ').strip()
+            authorize(drive, key, number)
+            return 0
         if args.verify:
             import backup
             drive = backup.Drive(folder, load_credential(remote, client_file))

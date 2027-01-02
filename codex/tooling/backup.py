@@ -22,10 +22,17 @@ PREFIX = 'mounir-ca-git-mirror-'
 NAME = re.compile(r'^mounir-ca-git-mirror-(\d{4}-\d{2}-\d{2})\.tar\.gz$')
 FIELDS = 'id,name,mimeType,parents,trashed,size,md5Checksum,appProperties'
 API = 'https://www.googleapis.com/drive/v3/files'
+DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file'
 
 
 class BackupError(Exception):
     """Public-safe failure; never include provider responses or credentials."""
+
+
+class DriveHTTPError(BackupError):
+    def __init__(self, status):
+        super().__init__('Drive request denied or failed; no further retention.')
+        self.status = status
 
 
 def require(condition, message):
@@ -129,11 +136,26 @@ def retention_plan(items, folder, today):
 
 
 class Drive:
-    def __init__(self, folder, credential):
+    def __init__(self, folder, credential, purpose='backup'):
         require(re.fullmatch(r'[A-Za-z0-9_-]+', folder), 'Missing or invalid destination variable.')
         require(credential.get('type') == 'authorized_user', 'Use restricted authorized-user credentials.')
         require(all(credential.get(k) for k in ('client_id', 'client_secret', 'refresh_token')),
                 'OAuth credential is incomplete.')
+        require(purpose in ('backup', 'isolation-test') and credential.get('purpose') == purpose,
+                'Credential purpose mismatch; never use the backup token for isolation tests.')
+        require(credential.get('repository') == REPOSITORY, 'Credential belongs to another repository.')
+        require(credential.get('scopes') == [DRIVE_SCOPE], 'Only drive.file scope is allowed.')
+        require(credential.get('project_id'), 'Use a separate OAuth project for this repository.')
+        if purpose == 'isolation-test':
+            require(credential.get('production_client_id') and
+                    credential['client_id'] != credential['production_client_id'],
+                    'Isolation tests require a separate test-only OAuth client.')
+            require(credential.get('production_project_id') and
+                    credential['project_id'] != credential['production_project_id'],
+                    'Isolation tests require a separate test-only OAuth project.')
+            require(credential.get('production_folder_id') and
+                    folder != credential['production_folder_id'],
+                    'Isolation tests must not use the production backup destination.')
         self.folder = folder
         self.credential = credential
         self.token = None
@@ -142,6 +164,7 @@ class Drive:
     @staticmethod
     def raw(method, url, data=None, headers=None, attempts=4, destination=None):
         for attempt in range(attempts):
+            status = None
             try:
                 request = urllib.request.Request(url, data=data, headers=headers or {}, method=method)
                 with urllib.request.urlopen(request, timeout=180) as response:
@@ -153,11 +176,15 @@ class Drive:
                     payload = response.read()
                     return (json.loads(payload) if payload else {}), response.headers
             except urllib.error.HTTPError as error:
-                retry = error.code in (429, 500, 502, 503, 504)
+                status = error.code
+                error.close()
+                retry = status in (429, 500, 502, 503, 504)
             except (urllib.error.URLError, TimeoutError, OSError):
                 retry = True
             if not retry or attempt == attempts - 1:
-                raise BackupError('Drive request failed; check authorization/quota/network. No further retention.')
+                if status is not None:
+                    raise DriveHTTPError(status)
+                raise BackupError('Drive network request failed; no further retention.')
             time.sleep(2 ** attempt)
 
     def access_token(self):
@@ -168,6 +195,10 @@ class Drive:
                                    urllib.parse.urlencode(form).encode(),
                                    {'Content-Type': 'application/x-www-form-urlencoded'})
             require(response.get('access_token'), 'OAuth refresh returned no access token.')
+            # Inspect the provider's actual refreshed grant, not a local config
+            # label. Do not downscope a broad refresh token to disguise its grant.
+            require(set(response.get('scope', '').split()) == {DRIVE_SCOPE},
+                    'Provider did not confirm drive.file-only authorization; revoke and reauthorize.')
             self.token = response['access_token']
             self.expiry = time.time() + int(response.get('expires_in', 3600)) - 60
         return self.token
@@ -187,11 +218,22 @@ class Drive:
         item = self.metadata(self.folder)
         require(item['mimeType'] == 'application/vnd.google-apps.folder' and not item.get('trashed'),
                 'Destination is not an active folder.')
+        # Deliberately UNFILTERED by parent: a path filter is not isolation.
+        # A fresh repository-specific app should see only the selected folder
+        # and its own generated archives. Unexpected grants stop all writes.
+        for visible in self.list(query='trashed = false'):
+            if visible['id'] == self.folder:
+                continue
+            p = visible.get('appProperties', {})
+            require(NAME.fullmatch(visible.get('name', '')) and
+                    p.get('format') == FORMAT and p.get('repository') == REPOSITORY and
+                    visible.get('parents') == [self.folder],
+                    'OAuth app can see unexpected files; revoke unintended grants before activation.')
 
-    def list(self):
+    def list(self, query=None):
         items, page = [], None
         while True:
-            params = {'q': f"'{self.folder}' in parents and trashed = false",
+            params = {'q': query or f"'{self.folder}' in parents and trashed = false",
                       'fields': f'nextPageToken,files({FIELDS})', 'pageSize': 1000}
             if page:
                 params['pageToken'] = page
