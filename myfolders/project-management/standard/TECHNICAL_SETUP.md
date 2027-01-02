@@ -111,6 +111,7 @@ Create a **different test-only Google Cloud project**, Desktop client and `drive
 
 ```json
 {
+  "owner_verified_existing_controls": true,
   "test_folder_id": "PRIVATE_TEST_FOLDER_ID",
   "production_folder_id": "PRIVATE_PRODUCTION_FOLDER_ID",
   "production_client_id": "PRIVATE_PRODUCTION_CLIENT_ID",
@@ -124,7 +125,7 @@ Create a **different test-only Google Cloud project**, Desktop client and `drive
 }
 ```
 
-The controls must be **existing, owner-created disposable fixtures** representing the sibling folder, another project's backup artifact, isolated test spreadsheet and personal Drive. They must not be authorized to/opened with the test app. Use harmless canaries, not genuine backups, originals or a working personal spreadsheet: negative mutation tests intentionally attempt a description update and could change a disposable control if authorization is wrong. IDs must all differ from the test destination and production destination. The production folder itself is an extra **read-only** negative control; it is never updated. Do not grant the development account extra personal data access just to run a test.
+Independently confirm every control and production-folder ID exists through the owner's normal authorized Drive UI/connection before setting `owner_verified_existing_controls=true`: a 404 for a nonexistent or mistyped ID proves nothing. The controls must be **existing, owner-created disposable fixtures** representing the sibling folder, another project's backup artifact, isolated test spreadsheet and personal Drive. They must not be authorized to/opened with the test app. Use harmless canaries, not genuine backups, originals or a working personal spreadsheet: negative mutation tests intentionally attempt a description update and could change a disposable control if authorization is wrong. IDs must all differ from the test destination and production destination. The production folder itself is an extra **read-only** negative control; it is never updated. Do not grant the development account extra personal data access just to run a test.
 
 Run `python3 codex/tooling/probe_backup_isolation.py --authorize-folder` to authorize **only the disposable test folder** via its test project's Picker; then run `python3 codex/tooling/probe_backup_isolation.py`. It prompts for the separate test remote, test client JSON and private plan, never the production refresh token. It first validates actual provider scope and unfiltered visibility, requires 404 for metadata reads of protected controls, and requires 404 for description updates to the explicitly disposable controls. Generic 403/quota/auth/network errors are **inconclusive**, never isolation success. Any accessible control stops the test before an upload. No bytes of protected files are downloaded, and no real backup/personal original receives a mutation request.
 

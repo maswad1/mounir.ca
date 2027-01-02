@@ -21,6 +21,8 @@ CATEGORIES = {'sibling_folder', 'other_project_backup', 'test_spreadsheet', 'per
 
 
 def validate_plan(plan, credential):
+    b.require(plan.get('owner_verified_existing_controls') is True,
+              'Owner must independently verify control existence; 404 for a mistyped ID proves nothing.')
     controls = plan.get('negative_controls', [])
     b.require({c.get('category') for c in controls} == CATEGORIES and len(controls) == len(CATEGORIES),
               'Provide one owner-approved disposable control per required category.')

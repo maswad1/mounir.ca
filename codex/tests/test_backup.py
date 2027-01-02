@@ -1,4 +1,4 @@
-"""Offline safety fixtures: no Drive credentials, network, or real deletions."""
+"""Offline safety fixtures: no real credentials, external services, or real deletions; loopback callback only."""
 import contextlib
 import copy
 import datetime as dt
@@ -374,6 +374,10 @@ class ConfigurationTests(unittest.TestCase):
                 credential = self.c.load_credential('gdrive-backup', path)
             self.assertEqual(credential['refresh_token'], 'PRIVATE-TOKEN')
             self.assertEqual(credential['client_secret'], 'PRIVATE-SECRET')
+            self.assertEqual(credential['scopes'], [b.DRIVE_SCOPE])
+            self.assertEqual(credential['repository'], b.REPOSITORY)
+            self.assertEqual(credential['purpose'], 'backup')
+            self.assertEqual(credential['project_id'], 'fixture-project')
             config['gdrive-backup']['client_id'] = 'other-client'
             with patch.object(self.c, 'command', return_value=json.dumps(config)), self.assertRaises(ValueError):
                 self.c.load_credential('gdrive-backup', path)
@@ -399,7 +403,8 @@ class IsolationTests(unittest.TestCase):
             setattr(cls, name, module)
 
     def plan(self):
-        return {'test_folder_id': FOLDER, 'production_folder_id': 'production-folder',
+        return {'owner_verified_existing_controls': True, 'test_folder_id': FOLDER,
+                'production_folder_id': 'production-folder',
                 'production_client_id': 'production-client', 'production_project_id': 'production-project',
                 'negative_controls': [{'category': c, 'id': f'fixture-{c}', 'disposable': True}
                                       for c in sorted(self.probe_backup_isolation.CATEGORIES)]}
@@ -498,6 +503,97 @@ class IsolationTests(unittest.TestCase):
         self.assertIn('setSelectFolderEnabled(true)', html)
         self.assertIn("setSelectableMimeTypes('application/vnd.google-apps.folder')", html)
         self.assertIn('selected === cfg.expected', html)
+
+
+
+class ProbeLifecycleTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        IsolationTests.setUpClass()
+
+    def modules(self):
+        return sys.modules['probe_backup_isolation'], sys.modules['authorize_backup_folder']
+
+    def test_synthetic_upload_restore_and_exact_current_run_recoverable_trash(self):
+        probe, _ = self.modules()
+
+        class FixtureDrive(FakeDrive):
+            def list(self, query=None):
+                items = super().list()
+                return items + [{'id': FOLDER}] if query else items
+
+            def metadata(self, file_id):
+                for item in self.items:
+                    if item['id'] == file_id:
+                        return copy.deepcopy(item)
+                raise b.DriveHTTPError(404)
+
+            def request(self, *args, **kwargs):
+                raise b.DriveHTTPError(404)
+
+        with tempfile.TemporaryDirectory() as temp, contextlib.redirect_stdout(io.StringIO()) as out:
+            drive = FixtureDrive(Path(temp))
+            probe.run_probe(drive, IsolationTests().plan())
+        self.assertEqual(drive.uploads, 1)
+        self.assertEqual(drive.trashed, [drive.items[0]['id']])
+        self.assertEqual(drive.items[0]['appProperties']['purpose'], 'isolation-test')
+        self.assertEqual(drive.items[0]['appProperties']['verified'], 'true')
+        self.assertIn('Git restore/recoverable trash', out.getvalue())
+        self.assertNotIn(FOLDER, out.getvalue())
+
+    def test_control_existence_attestation_required(self):
+        probe, _ = self.modules()
+        plan = IsolationTests().plan()
+        plan['owner_verified_existing_controls'] = False
+        with self.assertRaises(b.BackupError):
+            probe.validate_plan(plan, credential('isolation-test'))
+
+    def test_picker_failure_or_wrong_selection_never_proceeds_to_folder_check(self):
+        _, picker = self.modules()
+        drive = unittest.mock.Mock(folder=FOLDER)
+        drive.access_token.return_value = 'fixture-token'
+        with patch.object(picker.webbrowser, 'open', return_value=False), contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaises(b.BackupError):
+                picker.authorize(drive, 'fixture-key', '123')
+        drive.check_folder.assert_not_called()
+
+    def test_picker_loopback_callback_requires_nonce_origin_and_exact_folder(self):
+        _, picker = self.modules()
+        import threading
+        import urllib.request
+        import urllib.error
+        from urllib.parse import urlsplit
+        checks = []
+        threads = []
+        drive = unittest.mock.Mock(folder=FOLDER)
+        drive.access_token.return_value = 'fixture-token'
+
+        def browser(url):
+            def worker():
+                origin = f'http://{urlsplit(url).netloc}'
+                for address, headers, expected in [
+                    (origin + '/wrong', {'Origin': origin}, 403),
+                    (url, {'Origin': 'https://untrusted.invalid'}, 403),
+                    (url, {'Origin': origin}, 200),
+                ]:
+                    request = urllib.request.Request(address, data=json.dumps({'selected': FOLDER}).encode(),
+                                                      headers=headers, method='POST')
+                    try:
+                        with urllib.request.urlopen(request, timeout=5) as response:
+                            checks.append(response.status == expected)
+                    except urllib.error.HTTPError as error:
+                        checks.append(error.code == expected)
+            thread = threading.Thread(target=worker)
+            thread.start()
+            threads.append(thread)
+            return True
+
+        with patch.object(picker.webbrowser, 'open', side_effect=browser), contextlib.redirect_stdout(io.StringIO()):
+            picker.authorize(drive, 'fixture-key', '123', timeout=10)
+        for thread in threads:
+            thread.join(timeout=5)
+        self.assertEqual(checks, [True, True, True])
+        drive.check_folder.assert_called_once()
 
 
 if __name__ == '__main__':

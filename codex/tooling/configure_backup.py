@@ -58,9 +58,10 @@ def configure(remote, folder, client_file):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--authorize-folder', action='store_true',
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--authorize-folder', action='store_true',
                         help='Use Google Picker to authorize only the intended existing folder; no GitHub writes')
-    parser.add_argument('--verify', type=dt.date.fromisoformat, metavar='YYYY-MM-DD',
+    mode.add_argument('--verify', type=dt.date.fromisoformat, metavar='YYYY-MM-DD',
                         help='Read-only real Drive download/restore drill; does not set GitHub configuration')
     args = parser.parse_args()
     try:
